@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>FlowBuilder v3</title>
+<title>FlowBuilder</title>
+<meta name="flowbuilder-version" content="1.0">
+<meta name="flowbuilder-build" content="B014">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@400;700&family=Montserrat:wght@400;700&family=Lato:wght@400;700&family=Poppins:wght@400;600&family=Playfair+Display:wght@400;700&family=Source+Code+Pro:wght@400;600&family=Raleway:wght@400;700&family=Nunito:wght@400;700&family=Prompt:wght@400;700&family=Sarabun:wght@400;700&family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&family=Mitr:wght@400;700&family=Chakra+Petch:wght@400;700&family=Chonburi&family=Bai+Jamjuri:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#13151a;--panel:#1a1d24;--panel2:#22262f;--panel3:#2a303c;
@@ -22,18 +24,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 #root{display:flex;flex-direction:column;height:100vh}
 
 /* TOOLBAR */
-#toolbar{height:46px;flex-shrink:0;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1px;padding:0 6px;overflow:hidden}
-.tb-grp{display:flex;align-items:center;gap:1px}
+#toolbar{height:52px;flex-shrink:0;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1px;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#toolbar::-webkit-scrollbar{height:4px}
+#toolbar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.tb-grp{display:flex;align-items:center;gap:1px;flex-shrink:0}
 .tb-sep{width:1px;height:26px;background:var(--border);margin:0 6px;flex-shrink:0}
-.tb-btn{height:30px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--text2);cursor:pointer;font-size:12px;font-family:var(--font);display:flex;align-items:center;gap:5px;white-space:nowrap;transition:all .12s;flex-shrink:0}
+.tb-btn{height:42px;min-width:38px;padding:3px 6px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--text2);cursor:pointer;font-size:12px;font-family:var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;transition:all .12s;flex-shrink:0}
 .tb-btn:hover{background:var(--panel2);border-color:var(--border);color:var(--text)}
 .tb-btn.on{background:var(--accent)22;border-color:var(--accent)80;color:var(--accent)}
 .tb-btn.danger-btn:hover{color:var(--danger)}
 .tb-btn svg{width:14px;height:14px;flex-shrink:0}
 #zoom-val{font-size:11px;color:var(--text2);min-width:40px;text-align:center;flex-shrink:0}
+.tb-label{font-size:8.5px;line-height:1;white-space:nowrap}
 
 /* MAIN */
-#main{display:flex;flex:1;overflow:hidden}
+#main{display:flex;flex:1;overflow:hidden;position:relative}
 
 /* LEFT PANEL */
 #sp{width:148px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:5px}
@@ -59,7 +64,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 #pp::-webkit-scrollbar{width:3px}
 #pp::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
 .ps{padding:10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+.ps-row{display:flex;border-bottom:1px solid var(--border)}
+.ps-row .ps-half{flex:1 1 50%;width:50%;min-width:0;max-width:50%;padding:8px;border-bottom:none;gap:5px;box-sizing:border-box}
+.ps-row .ps-half:first-child{border-right:1px solid var(--border)}
+.ps-row .ph{margin-bottom:1px}
+.ps-row .pr{min-width:0}
+.ps-row .pl{width:14px;font-size:10px;flex-shrink:0}
+.ps-row .pi{padding:3px 5px;font-size:11px;width:0;min-width:0}
 .ph{font-size:9px;text-transform:uppercase;letter-spacing:.9px;color:var(--text3)}
+.ph.collapsible{cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;padding:2px 0;margin:-2px 0}
+.ph.collapsible:hover{color:var(--text2)}
+.ph .chev{font-size:8px;color:var(--text3);transition:transform .15s;margin-left:6px;flex-shrink:0}
+.ph .chev.rot{transform:rotate(-90deg)}
+.ps-body{display:flex;flex-direction:column;gap:6px}
+.ps-body.hidden{display:none}
+.ps-row .ps-body{gap:5px}
 .pr{display:flex;align-items:center;gap:6px}
 .pl{font-size:10px;color:var(--text2);width:20px;flex-shrink:0;text-align:right}
 .pi{flex:1;background:var(--panel2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;padding:3px 6px;outline:none;font-family:var(--font)}
@@ -77,6 +96,9 @@ textarea.pi{resize:vertical;min-height:36px}
 .cd.custom-btn{display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--panel3);border:1px solid var(--border2)}
 .color-custom-wrap{display:flex;align-items:center;gap:4px;margin-top:4px}
 .color-custom-wrap input[type=color]{width:28px;height:24px;border:1px solid var(--border2);border-radius:4px;background:transparent;cursor:pointer;padding:1px}
+.cd-wrap{position:relative;display:inline-block}
+.cd-rm{position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--danger);color:#fff;border:1.5px solid var(--panel2);font-size:9px;line-height:11px;padding:0;cursor:pointer;text-align:center}
+.cd-rm:hover{background:#ff6666}
 
 /* Align */
 .ag{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
@@ -89,18 +111,38 @@ textarea.pi{resize:vertical;min-height:36px}
 #sb{height:22px;flex-shrink:0;background:var(--panel);border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 10px;font-size:10px;color:var(--text3)}
 #sb b{color:var(--text2);font-weight:500}
 
+/* SPLASH INTRO */
+#splash{
+  position:fixed;inset:0;z-index:3000;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%, #1a2030 0%, var(--bg) 70%);
+  opacity:1;transition:opacity .8s cubic-bezier(.4,0,.2,1);
+}
+#splash.splash-fade{opacity:0}
+#splash.splash-done{display:none}
+.splash-icon{display:flex;flex-direction:column;align-items:center;gap:14px;
+  transform:scale(.7);opacity:0;
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1), opacity .5s ease;
+}
+.splash-icon.splash-in{transform:scale(1);opacity:1}
+.splash-icon.splash-out{transform:scale(2.5);opacity:0;
+  transition:transform 1s cubic-bezier(.4,0,.2,1), opacity .85s ease .1s;
+}
+.splash-word{font-family:'Segoe UI',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--text2)}
+
 /* INLINE EDITOR */
 #inline-ed{
   position:fixed;
   z-index:600;
   display:none;
+  flex-direction:column;
   pointer-events:all;
 }
 #inline-ta{
   display:block;
   width:100%;
-  height:100%;
-  background:rgba(30,37,53,0.97);
+  flex:1;
+  background:rgba(30,37,53,0.95);
   border:2px solid #5b8ef0;
   border-radius:6px;
   color:#dde3f0;
@@ -133,43 +175,215 @@ textarea.pi{resize:vertical;min-height:36px}
 .port-hl{animation:portPulse .6s ease-in-out infinite alternate}
 @keyframes portPulse{from{r:7;opacity:.7}to{r:10;opacity:1}}
 
-/* Edit hint badge */
-.edit-hint{font-size:9px;color:var(--accent);opacity:0.7;text-align:center;padding:4px 0 0;pointer-events:none}
+/* ===== GROUPS / RESPONSIBLE TEAMS ===== */
+.legend-mini{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.legend-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff;cursor:pointer;border:2px solid transparent;transition:all .12s;flex-shrink:0}
+.legend-dot:hover{transform:translateY(-1px) scale(1.08)}
+.legend-dot.active{border-color:#fff;box-shadow:0 0 0 2px var(--accent)80}
+.shape-dim{opacity:.16;transition:opacity .18s}
+.conn-dim{opacity:.12;transition:opacity .18s}
 
-/* Font selector */
-.font-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px}
-.font-btn{background:var(--panel2);border:1px solid var(--border);border-radius:4px;padding:5px 4px;cursor:pointer;font-size:11px;color:var(--text2);transition:all .1s;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.font-btn:hover{border-color:var(--accent)80;color:var(--text);background:var(--accent)12}
-.font-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent)18}
+#groups-panel{position:fixed;background:var(--panel2);border:1px solid var(--border2);border-radius:10px;padding:10px;z-index:550;width:262px;box-shadow:var(--shadow);display:none;max-height:74vh;overflow-y:auto}
+#groups-panel.show{display:block}
+#groups-panel .gp-hd{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin:8px 0 5px}
+#groups-panel .gp-hd:first-child{margin-top:0}
+#groups-panel .gp-hint{font-size:9.5px;color:var(--text3);padding:0 1px 4px;line-height:1.4}
+.gp-row{display:flex;align-items:center;gap:5px;background:var(--panel3);border:1px solid var(--border);border-radius:6px;padding:5px 6px;margin-bottom:5px;flex-wrap:wrap}
+.gp-row input[type=color]{width:20px;height:20px;border:none;border-radius:5px;padding:0;background:transparent;cursor:pointer;flex-shrink:0}
+.gp-row input.gp-code{width:30px;background:var(--panel);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:10px;padding:3px 4px;text-align:center;flex-shrink:0}
+.gp-row input.gp-label{flex:1;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;padding:3px 6px}
+.gp-row button{flex-shrink:0;background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:11px;padding:3px 5px;border-radius:4px}
+.gp-row button:hover{color:var(--accent);background:var(--panel)}
+.gp-row button.gp-del:hover{color:var(--danger)}
+.gp-row .gp-count{font-size:8.5px;color:var(--text3);flex-shrink:0;min-width:10px;text-align:center}
+.gp-add{display:flex;gap:5px;align-items:center;margin-top:2px}
+.gp-add input[type=color]{width:20px;height:20px;border:none;border-radius:5px;padding:0;background:transparent;cursor:pointer;flex-shrink:0}
+.gp-add input[type=text]{background:var(--panel);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;padding:4px 6px}
+#gp-new-code{width:30px;text-align:center;flex-shrink:0}
+#gp-new-label{flex:1;min-width:0}
+.gp-addbtn{width:100%;margin-top:7px;padding:6px;background:var(--accent)22;border:1px solid var(--accent)80;color:var(--accent);border-radius:6px;font-size:11px;cursor:pointer;font-family:var(--font)}
+.gp-addbtn:hover{background:var(--accent)38}
+
+/* Group flow summary — shown in right panel while a group is focused */
+#pp-groupflow{display:none}
+.gf-box{padding:10px}
+.gf-title{font-size:11.5px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.gf-swatch{width:13px;height:13px;border-radius:50%;flex-shrink:0}
+.gf-step{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:10.5px;color:var(--text2);line-height:1.4}
+.gf-step b{color:var(--text);font-size:11px;margin-right:3px}
+.gf-flow{font-size:9.5px;color:var(--text3);margin-top:4px;border-top:1px dashed var(--border);padding-top:4px}
+.gf-empty{font-size:10.5px;color:var(--text3);padding:6px 2px}
+.gf-clear{width:100%;margin-top:2px;padding:6px;background:var(--panel3);border:1px solid var(--border);color:var(--text2);border-radius:6px;font-size:10.5px;cursor:pointer;font-family:var(--font)}
+.gf-clear:hover{color:var(--danger);border-color:var(--danger)80}
+
+/* ===== COMPACT TOOLBAR MODE ===== */
+#toolbar.compact .tb-label,#toolbar.compact #zoom-val{display:none}
+#toolbar.compact .tb-btn{padding:3px 5px;min-width:30px}
+#toolbar.compact .tb-sep{margin:0 3px}
+
+/* ===== PAGE TABS (multi-page / sub-flow) ===== */
+#page-tabs{flex-shrink:0;min-height:30px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:4px;padding:3px 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#page-tabs::-webkit-scrollbar{height:3px}
+#page-tabs::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+#page-tabs:empty{display:none}
+.pgtab{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:6px;background:var(--panel2);border:1px solid transparent;color:var(--text2);font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .12s}
+.pgtab:hover{background:var(--panel3);color:var(--text)}
+.pgtab.active{background:var(--accent)22;border-color:var(--accent)80;color:var(--accent)}
+.pgtab-rm{margin-left:2px;color:var(--text3);font-size:11px;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+.pgtab-rm:hover{color:var(--danger);background:#e8555520}
+.pgtab-rm.confirm{color:#fff;background:var(--danger)}
+.pgtab-add{width:24px;padding:0;justify-content:center;font-size:14px;font-weight:600}
+.pgtab-back{background:transparent;color:var(--text2);border:1px dashed var(--border2)}
+.pgtab-back:hover{color:var(--accent);border-color:var(--accent)80}
+.pgtab-sep{width:1px;height:18px;background:var(--border);flex-shrink:0;margin:0 2px}
+.pgtab-input{background:var(--panel);border:1px solid var(--accent);border-radius:4px;color:var(--text);font-size:11px;padding:2px 5px;width:100px;outline:none}
+.pglink-badge{cursor:pointer}
+
+/* ===== LEFT NAV TOGGLE ===== */
+#sp{transition:width .15s,padding .15s,opacity .15s}
+#sp.collapsed{width:0!important;padding:0!important;opacity:0;overflow:hidden;border-right:none}
+#nav-toggle{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:60;width:14px;height:44px;background:var(--panel2);border:1px solid var(--border);border-left:none;border-radius:0 6px 6px 0;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px}
+#nav-toggle:hover{color:var(--text);background:var(--panel3)}
+
+/* ===== THEME PRESETS (chrome only — shape colors are untouched) ===== */
+body.theme-soft{
+  --bg:#f4f2fb;--panel:#ffffff;--panel2:#f1eefb;--panel3:#e8e3f7;
+  --border:#ddd6f3;--border2:#c9bdec;
+  --text:#332f44;--text2:#6c637f;--text3:#a99fc2;
+  --shadow:0 6px 20px #b7a9e050;
+}
+body.theme-soft #cw{background-image:radial-gradient(circle,#d8cff099 1px,transparent 1px)}
+body.theme-natural{
+  --bg:#f3f6ee;--panel:#fbfdf7;--panel2:#eef3e4;--panel3:#e2ebd4;
+  --border:#d3e0c0;--border2:#aec98e;
+  --text:#33402a;--text2:#65775a;--text3:#94a986;
+  --shadow:0 6px 20px #7fa14e40;
+}
+body.theme-natural #cw{background-image:radial-gradient(circle,#c9dcae99 1px,transparent 1px)}
+body.theme-earthtone{
+  --bg:#f2ebe0;--panel:#fbf6ee;--panel2:#ece0cc;--panel3:#e0cfae;
+  --border:#d8c3a0;--border2:#b99968;
+  --text:#4a3826;--text2:#7a6248;--text3:#ab8f6c;
+  --shadow:0 6px 20px #8a633120;
+}
+body.theme-earthtone #cw{background-image:radial-gradient(circle,#d9c19f99 1px,transparent 1px)}
+body.theme-dark{ /* default palette — same as base :root, kept explicit for clarity */ }
+
+/* ===== FIND & REPLACE MODAL ===== */
+#find-modal{position:fixed;top:56px;right:220px;background:var(--panel2);border:1px solid var(--border2);border-radius:10px;padding:10px;z-index:560;width:290px;box-shadow:var(--shadow);display:none}
+#find-modal.show{display:block}
+#find-modal .fm-row{display:flex;gap:5px;margin-bottom:6px}
+#find-modal input{flex:1;background:var(--panel);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;padding:5px 7px;outline:none;font-family:var(--font)}
+#find-modal input:focus{border-color:var(--accent)80}
+.fm-btns{display:flex;gap:5px;margin-bottom:6px}
+.fm-btns button{flex:1;background:var(--panel3);border:1px solid var(--border);color:var(--text2);border-radius:5px;padding:5px;font-size:10.5px;cursor:pointer;font-family:var(--font)}
+.fm-btns button:hover{color:var(--text);border-color:var(--accent)80}
+.fm-btns button.primary{background:var(--accent)22;border-color:var(--accent)80;color:var(--accent)}
+#fm-results{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
+.fm-hit{background:var(--panel3);border:1px solid var(--border);border-radius:5px;padding:5px 7px;font-size:10.5px;color:var(--text2);cursor:pointer}
+.fm-hit:hover{border-color:var(--accent)80;color:var(--text)}
+.fm-hit b{color:var(--accent)}
+.fm-empty{font-size:10.5px;color:var(--text3);padding:6px 2px;text-align:center}
+
+/* ===== GROUP VIEW MODAL (overview of ALL groups at once) ===== */
+#groupview-modal{position:fixed;inset:0;background:#000000a0;z-index:700;display:none;align-items:center;justify-content:center}
+#groupview-modal.show{display:flex}
+.gv-panel{background:var(--panel2);border:1px solid var(--border2);border-radius:12px;padding:16px;width:min(760px,90vw);max-height:82vh;overflow-y:auto;box-shadow:var(--shadow)}
+.gv-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gv-title{font-size:14px;font-weight:700;color:var(--text)}
+.gv-close{background:transparent;border:none;color:var(--text2);font-size:16px;cursor:pointer;padding:2px 8px}
+.gv-close:hover{color:var(--danger)}
+.gv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){.gv-grid{grid-template-columns:1fr}}
+.gv-group{background:var(--panel3);border:1px solid var(--border);border-radius:8px;padding:10px}
+.gv-group-hd{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--text);margin-bottom:7px}
+.gv-swatch{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.gv-step{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:5px 7px;margin-bottom:5px;font-size:10.5px;color:var(--text2)}
+.gv-step b{color:var(--text);margin-right:4px}
+.gv-empty-all{font-size:11px;color:var(--text3);text-align:center;padding:20px}
+
+/* ===== DUAL TEXT (title + subtitle) SHAPE TOGGLE IN PROPS ===== */
+.dual-toggle{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2);cursor:pointer}
+
+/* ===== DUAL INLINE EDITOR (Title + Detail) — labeled popup style ===== */
+#inline-ed-dual{position:fixed;z-index:600;display:none;flex-direction:column;gap:3px;background:var(--panel2,#22262f);border:1px solid var(--border2,#404a5c);border-radius:10px;box-shadow:0 8px 28px #000000a0,0 0 0 3px rgba(91,142,240,0.18);padding:12px;box-sizing:border-box;width:270px}
+#inline-ed-dual .ied-hd{font-size:10.5px;color:var(--text2,#7e8ba3);margin:5px 0 3px;font-weight:600}
+#inline-ed-dual .ied-hd:first-child{margin-top:0}
+#inline-ed-dual textarea{width:100%;background:#151820;border:1px solid #3a4152;border-radius:6px;color:#dde3f0;font-family:'Segoe UI',system-ui,sans-serif;padding:7px 9px;outline:none;resize:vertical;text-align:left;box-sizing:border-box;line-height:1.4;font-size:13px}
+#inline-ed-dual textarea:focus{border-color:#5b8ef0}
+#inline-ta-title{font-weight:700}
+#inline-ta-sub{font-weight:400}
+#inline-ed .ied-fontctl,#inline-ed-dual .ied-fontctl{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:5px;background:#151820;border:1px solid #3a4152;border-radius:6px;padding:4px 6px}
+.ied-fontctl button{background:#2a303c;border:1px solid #404a5c;color:#dde3f0;border-radius:5px;width:26px;height:22px;font-size:11px;font-weight:700;cursor:pointer;line-height:1}
+.ied-fontctl button:hover{background:#5b8ef033;border-color:#5b8ef080;color:#5b8ef0}
+.ied-fontctl span{font-size:11px;color:#9aa5bd;min-width:34px;text-align:center}
+#inline-ed-dual .ied-btns{display:flex;gap:6px;margin-top:8px}
+#inline-ed-dual .ied-btns button{flex:1;padding:7px;border-radius:6px;font-size:11.5px;cursor:pointer;font-family:var(--font);border:1px solid transparent}
+#inline-ed-dual .ied-ok{background:#5b8ef022;border-color:#5b8ef080!important;color:#5b8ef0}
+#inline-ed-dual .ied-ok:hover{background:#5b8ef038}
+#inline-ed-dual .ied-cancel{background:#2a303c;border-color:#404a5c!important;color:#7e8ba3}
+#inline-ed-dual .ied-cancel:hover{color:#dde3f0}
+
+/* ===== CONNECTION LABEL INLINE EDITOR (replaces prompt() dialog) ===== */
+#inline-ed-conn{position:fixed;z-index:600;display:none;flex-direction:column;gap:3px;background:var(--panel2,#22262f);border:1px solid var(--border2,#404a5c);border-radius:10px;box-shadow:0 8px 28px #000000a0,0 0 0 3px rgba(91,142,240,0.18);padding:12px;box-sizing:border-box;width:230px}
+#inline-ed-conn .ied-hd{font-size:10.5px;color:var(--text2,#7e8ba3);margin:0 0 4px;font-weight:600}
+#inline-ed-conn input{width:100%;background:#151820;border:1px solid #3a4152;border-radius:6px;color:#dde3f0;font-family:'Segoe UI',system-ui,sans-serif;padding:7px 9px;outline:none;box-sizing:border-box;font-size:13px}
+#inline-ed-conn input:focus{border-color:#5b8ef0}
+#inline-ed-conn .ied-btns{display:flex;gap:6px;margin-top:8px}
+#inline-ed-conn .ied-btns button{flex:1;padding:7px;border-radius:6px;font-size:11.5px;cursor:pointer;font-family:var(--font);border:1px solid transparent}
+#inline-ed-conn .ied-ok{background:#5b8ef022;border-color:#5b8ef080!important;color:#5b8ef0}
+#inline-ed-conn .ied-ok:hover{background:#5b8ef038}
+#inline-ed-conn .ied-cancel{background:#2a303c;border-color:#404a5c!important;color:#7e8ba3}
+#inline-ed-conn .ied-cancel:hover{color:#dde3f0}
+
+/* ===== PROPERTIES PANEL — inline Title/Detail fields (shown when dual mode is on) ===== */
+#pdual-fields textarea{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;padding:5px 7px;outline:none;font-family:var(--font);resize:vertical;line-height:1.4}
+#pdual-fields textarea:focus{border-color:var(--accent)80}
+#pdual-fields .pdual-lbl{font-size:9.5px;color:var(--text2);margin-bottom:2px}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-icon">
+    <svg viewBox="0 0 120 120" width="104" height="104">
+      <defs>
+        <filter id="splashGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#splashGlow)" fill="none" stroke-linecap="round">
+        <circle cx="22" cy="98" r="13" stroke="#3dd68c" stroke-width="4.5"/>
+        <line x1="33" y1="90" x2="56" y2="64" stroke="#5b8ef0" stroke-width="4.5"/>
+        <rect x="44" y="42" width="30" height="24" rx="6" stroke="#5b8ef0" stroke-width="4.5"/>
+        <line x1="70" y1="46" x2="88" y2="28" stroke="#a06ef5" stroke-width="4.5"/>
+        <polygon points="96,10 112,26 96,42 80,26" stroke="#a06ef5" stroke-width="4.5" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="splash-word">FlowBuilder</div>
+  </div>
+</div>
+
 <div id="root">
 
 <!-- TOOLBAR -->
 <div id="toolbar">
   <div class="tb-grp">
     <button class="tb-btn on" id="btn-select" onclick="setTool('select')" title="Select [V]">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M2 1.5l7.5 10-2.8-1.5-.7 3.5-1.6-.4.7-3.5-2.8.7z" fill="currentColor"/></svg>Select
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M2 1.5l7.5 10-2.8-1.5-.7 3.5-1.6-.4.7-3.5-2.8.7z" fill="currentColor"/></svg><span class="tb-label">Select</span></button>
     <button class="tb-btn" id="btn-connect" onclick="setTool('connect')" title="Connect [C]">
-      <svg viewBox="0 0 14 14" fill="none"><circle cx="2.5" cy="11.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="11.5" cy="2.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><line x1="4" y1="10" x2="10" y2="4" stroke="currentColor" stroke-width="1.3"/></svg>Connect
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><circle cx="2.5" cy="11.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="11.5" cy="2.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><line x1="4" y1="10" x2="10" y2="4" stroke="currentColor" stroke-width="1.3"/></svg><span class="tb-label">Connect</span></button>
     <button class="tb-btn" id="btn-hand" onclick="setTool('hand')" title="Pan [H]">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M7 1a1 1 0 011 1v5h.8a1 1 0 011 1v1a4 4 0 01-4 4H5A4 4 0 011 9V7a.75.75 0 011.5 0v1h.5V3a.75.75 0 011.5 0v3.5H6V2a1 1 0 011-1z" fill="currentColor" opacity=".85"/></svg>Pan
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M7 1a1 1 0 011 1v5h.8a1 1 0 011 1v1a4 4 0 01-4 4H5A4 4 0 011 9V7a.75.75 0 011.5 0v1h.5V3a.75.75 0 011.5 0v3.5H6V2a1 1 0 011-1z" fill="currentColor" opacity=".85"/></svg><span class="tb-label">Pan</span></button>
   </div>
   <div class="tb-sep"></div>
   <div class="tb-grp">
     <button class="tb-btn" onclick="doUndo()" title="Undo [Ctrl+Z]">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 7.5A3.5 3.5 0 107 4H5V2.5L2 4.5 5 6.5V5h2a2.5 2.5 0 11-2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>Undo
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M3.5 7.5A3.5 3.5 0 107 4H5V2.5L2 4.5 5 6.5V5h2a2.5 2.5 0 11-2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg><span class="tb-label">Undo</span></button>
     <button class="tb-btn" onclick="doRedo()" title="Redo [Ctrl+Y]">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M10.5 7.5A3.5 3.5 0 107 4h2v-1.5L12 4.5 9 6.5V5H7A2.5 2.5 0 119.5 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>Redo
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M10.5 7.5A3.5 3.5 0 107 4h2v-1.5L12 4.5 9 6.5V5H7A2.5 2.5 0 119.5 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg><span class="tb-label">Redo</span></button>
     <button class="tb-btn" onclick="deleteSelected()" title="Delete [Del]">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M2 3.5h10M5 3.5V2.5a.5.5 0 01.5-.5h3a.5.5 0 01.5.5v1M5.5 6v4M8.5 6v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3 3.5l.7 7.5a1 1 0 001 .5h4.6a1 1 0 001-.5l.7-7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>Delete
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M2 3.5h10M5 3.5V2.5a.5.5 0 01.5-.5h3a.5.5 0 01.5.5v1M5.5 6v4M8.5 6v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3 3.5l.7 7.5a1 1 0 001 .5h4.6a1 1 0 001-.5l.7-7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg><span class="tb-label">Delete</span></button>
   </div>
   <div class="tb-sep"></div>
   <div class="tb-grp">
@@ -180,33 +394,65 @@ textarea.pi{resize:vertical;min-height:36px}
     <button class="tb-btn" onclick="zoomIn()">
       <svg viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><line x1="9.5" y1="9.5" x2="12.5" y2="12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="6" y1="3.5" x2="6" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="3.5" y1="6" x2="8.5" y2="6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
     </button>
-    <button class="tb-btn" onclick="resetZoom()">1:1</button>
+    <button class="tb-btn" onclick="resetZoom()"><span class="tb-label">1:1</span></button>
     <button class="tb-btn" onclick="fitAll()">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1h4v2H3v2H1zm8 0h4v4h-2V3h-2zM1 9h2v2h2v2H1zm10 2h-2v2h4V9h-2z" fill="currentColor" opacity=".8"/></svg>Fit
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1h4v2H3v2H1zm8 0h4v4h-2V3h-2zM1 9h2v2h2v2H1zm10 2h-2v2h4V9h-2z" fill="currentColor" opacity=".8"/></svg><span class="tb-label">Fit</span></button>
     <button class="tb-btn on" id="btn-grid" onclick="toggleGrid()">
-      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/></svg>Grid
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/><rect x="8" y="1" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/><rect x="1" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/><rect x="8" y="8" width="5" height="5" stroke="currentColor" stroke-width="1.2" rx=".5"/></svg><span class="tb-label">Grid</span></button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-grp">
+    <div class="legend-mini" id="legend-mini"></div>
+    <button class="tb-btn" id="btn-groups" onclick="toggleGroupsPanel(event)" title="กลุ่มผู้รับผิดชอบ / Responsible Groups">
+      <svg viewBox="0 0 14 14" fill="none"><circle cx="4.5" cy="4" r="2.3" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="5" r="1.8" stroke="currentColor" stroke-width="1.2"/><path d="M1 12c0-2.4 1.8-4 3.5-4s3.5 1.6 3.5 4M8 12c0-1.8 1.2-3 2.8-3s2.7 1.2 2.7 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg><span class="tb-label">Groups</span></button>
   </div>
   <div class="tb-sep"></div>
   <div class="tb-grp">
     <button class="tb-btn" onclick="doSave()">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M2 2h8l2 2v8a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1zm3 8a2 2 0 104 0 2 2 0 00-4 0zM4 2v3h5V2" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Save
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M2 2h8l2 2v8a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1zm3 8a2 2 0 104 0 2 2 0 00-4 0zM4 2v3h5V2" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="tb-label">Save</span></button>
     <button class="tb-btn" onclick="doLoad()">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M2 3h4l1.5 1.5H12a1 1 0 011 1V11a1 1 0 01-1 1H2a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Open
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M2 3h4l1.5 1.5H12a1 1 0 011 1V11a1 1 0 01-1 1H2a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="tb-label">Open</span></button>
     <button class="tb-btn" onclick="doExportSVG()">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M7 1v7M4.5 5.5L7 8l2.5-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 10v2a1 1 0 001 1h8a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>SVG
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M7 1v7M4.5 5.5L7 8l2.5-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 10v2a1 1 0 001 1h8a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="tb-label">SVG</span></button>
     <button class="tb-btn" onclick="doExportPNG()">
-      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1 8.5l3-3 2.5 2.5L9 5.5l4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG
-    </button>
+      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1 8.5l3-3 2.5 2.5L9 5.5l4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tb-label">PNG</span></button>
+    <button class="tb-btn" onclick="doExportDrawio()" title="Export to draw.io / diagrams.net">
+      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 7h6M7 4v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="tb-label">drawio</span></button>
+    <button class="tb-btn" onclick="doExportText()" title="Export เป็นข้อความสรุป (TXT) พร้อมกลุ่มและลำดับขั้นตอนความเชื่อมโยง">
+      <svg viewBox="0 0 14 14" fill="none"><rect x="2" y="1" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.2"/><line x1="4" y1="4" x2="10" y2="4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="4" y1="6.5" x2="10" y2="6.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><line x1="4" y1="9" x2="8" y2="9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg><span class="tb-label">TXT</span></button>
     <button class="tb-btn danger-btn" onclick="clearAll()">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>New
+      <svg viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="tb-label">New</span></button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-grp">
+    <button class="tb-btn" onclick="toggleFindModal()" title="ค้นหา/แทนที่ข้อความในทุกกล่อง">
+      <svg viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.3" stroke="currentColor" stroke-width="1.3"/><line x1="9.2" y1="9.2" x2="13" y2="13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="tb-label">Find</span>
+    </button>
+    <button class="tb-btn" onclick="toggleGroupViewModal()" title="มุมมองภาพรวมกลุ่มทั้งหมด">
+      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7.5" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="7.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="7.5" y="7.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg><span class="tb-label">Group View</span>
     </button>
   </div>
+  <div class="tb-sep"></div>
+  <div class="tb-grp">
+    <select id="theme-select" class="tb-btn" style="cursor:pointer" onchange="setTheme(this.value)" title="ธีมสีพื้นหลัง">
+      <option value="dark">Dark</option>
+      <option value="soft">Soft</option>
+      <option value="natural">Natural</option>
+      <option value="earthtone">Earthtone</option>
+    </select>
+    <button class="tb-btn" id="btn-compact" onclick="toggleCompact()" title="โหมดไอคอนกะทัดรัด (ซ่อนข้อความปุ่ม)">
+      <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="6" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="9" width="12" height="2" rx="1" fill="currentColor"/></svg><span class="tb-label">Compact</span>
+    </button>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-grp">
+    <button class="tb-btn danger-btn" onclick="requestExit()" title="ปิดโปรแกรม (ตรวจสอบการบันทึกก่อน)">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M5 1H2.5a1 1 0 00-1 1v10a1 1 0 001 1H5M9.5 10l3-3-3-3M4.5 7h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="tb-label">Exit</span></button>
+  </div>
 </div>
+
+<!-- PAGE TABS (multi-page / sub-flow navigation) -->
+<div id="page-tabs"></div>
 
 <!-- MAIN -->
 <div id="main">
@@ -231,60 +477,134 @@ textarea.pi{resize:vertical;min-height:36px}
     <div class="sp-it wide" draggable="true" data-type="text"><svg viewBox="0 0 18 18"><text x="2" y="15" fill="#dde3f0" font-size="15" font-weight="bold" font-family="Segoe UI">T</text></svg>Text Label</div>
     <div class="sp-it wide" draggable="true" data-type="box-empty"><svg viewBox="0 0 18 18"><rect x="1" y="3" width="16" height="12" fill="none" stroke="#7e8ba3" stroke-width="1.3"/></svg>Empty Box</div>
   </div>
+  <div class="sp-hd" style="margin-top:4px">Media</div>
+  <div class="sp-grid">
+    <div class="sp-it wide" id="sp-image-btn" onclick="pickImageFile()"><svg viewBox="0 0 18 18"><rect x="1" y="2" width="16" height="14" rx="1.5" fill="none" stroke="#f0a050" stroke-width="1.3"/><circle cx="6" cy="7" r="1.6" fill="#f0a050"/><path d="M2 13l4.5-4.5L10 12l2.5-2.5L16 13" stroke="#f0a050" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg>Insert Image…</div>
+  </div>
+  <div style="font-size:9px;color:var(--text3);padding:2px 2px;line-height:1.5">รองรับ JPG/PNG/GIF/BMP<br>วางรูป (Ctrl+V) หรือลากไฟล์ลง Canvas ได้</div>
 </div>
+<button id="nav-toggle" onclick="toggleNav()" title="ซ่อน/แสดงแผงด้านซ้าย">◀</button>
 
 <!-- CANVAS -->
 <div id="cw">
   <svg id="svg" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <!-- Arrow markers for each color -->
       <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#5b8ef0"/></marker>
       <marker id="arr-sel" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0,9 3.5,0 7" fill="#f0d050"/></marker>
     </defs>
     <g id="gc"></g>
     <g id="gs"></g>
     <g id="gt"></g>
+    <g id="gguides"></g>
   </svg>
   <div id="selbox"></div>
 </div>
 
 <!-- RIGHT: PROPS -->
 <div id="pp">
-  <div id="pp-empty" class="pp-empty">✦ Click a shape to<br>edit its properties<br><br><span style="font-size:10px;color:var(--text3)">Drag shapes from left panel<br><b style="color:var(--accent);opacity:.7">Double-click</b> to edit text inline</span></div>
+  <div id="pp-empty" class="pp-empty">✦ Click a shape to<br>edit its properties<br><br><span style="font-size:10px;color:var(--text3)">Drag shapes from left panel<br>Double-click to edit text inline</span></div>
+  <div id="pp-groupflow"></div>
   <div id="pp-shape" style="display:none">
+
     <div class="ps">
       <div class="ph">Label</div>
       <div style="font-size:10px;color:var(--text3)">Double-click shape on canvas to edit inline</div>
-    </div>
-    <div class="ps">
-      <div class="ph">Position</div>
-      <div class="pr"><span class="pl">X</span><input id="px" class="pi" type="number" oninput="applyXY()"></div>
-      <div class="pr"><span class="pl">Y</span><input id="py" class="pi" type="number" oninput="applyXY()"></div>
-    </div>
-    <div class="ps">
-      <div class="ph">Size</div>
-      <div class="pr"><span class="pl">W</span><input id="pw" class="pi" type="number" oninput="applyWH()"></div>
-      <div class="pr"><span class="pl">H</span><input id="ph2" class="pi" type="number" oninput="applyWH()"></div>
-      <div class="pr"><span class="pl" style="width:auto;font-size:10px;color:var(--text2)">Font</span><input id="pfs" class="pi" type="number" min="7" max="60" style="width:50px" oninput="applyFS()"><span style="font-size:10px;color:var(--text2);margin-left:2px">px</span></div>
+      <label class="dual-toggle" style="margin-top:4px">
+        <input type="checkbox" id="pdual-toggle" onchange="applyTextMode()">
+        เปิดใช้ข้อความ 2 ส่วน (หัวข้อตัวหนา + รายละเอียดย่อย)
+      </label>
+      <div id="pdual-fields" style="display:none;flex-direction:column;gap:6px;margin-top:6px">
+        <div>
+          <div class="pdual-lbl">หัวข้อ (ตัวหนา)</div>
+          <textarea id="pdual-title" rows="2" oninput="applyDualFields()"></textarea>
+        </div>
+        <div>
+          <div class="pdual-lbl">รายละเอียดย่อย (ถ้ามี)</div>
+          <textarea id="pdual-sub" rows="2" oninput="applyDualFields()"></textarea>
+        </div>
+      </div>
     </div>
 
-    <div class="ps" id="pp-font">
-      <div class="ph">Font Family</div>
-      <div class="font-grid" id="pp-font-grid"></div>
+    <div class="ps-row">
+      <div class="ps ps-half">
+        <div class="ph">Position</div>
+        <div class="pr"><span class="pl">X</span><input id="px" class="pi" type="number" oninput="applyXY()"></div>
+        <div class="pr"><span class="pl">Y</span><input id="py" class="pi" type="number" oninput="applyXY()"></div>
+      </div>
+      <div class="ps ps-half">
+        <div class="ph">Size</div>
+        <div class="pr"><span class="pl">W</span><input id="pw" class="pi" type="number" oninput="applyWH()"></div>
+        <div class="pr"><span class="pl">H</span><input id="ph2" class="pi" type="number" oninput="applyWH()"></div>
+      </div>
     </div>
+
+    <div class="ps">
+      <div class="ph">Font</div>
+      <div class="pr"><span class="pl" style="width:auto;font-size:10px;color:var(--text2)">Size</span><input id="pfs" class="pi" type="number" min="7" max="60" style="width:50px" oninput="applyFS()"><span style="font-size:10px;color:var(--text2);margin-left:2px">px</span></div>
+      <div class="pr"><span class="pl" style="width:auto;font-size:10px;color:var(--text2)">Line</span><input id="pls" class="pi" type="number" min="0.8" max="3" step="0.1" style="width:50px" oninput="applyLineSpacing()"><span style="font-size:10px;color:var(--text2);margin-left:2px">× spacing</span></div>
+      <div class="pr"><span class="pl" style="width:auto;font-size:10px;color:var(--text2)">Family</span>
+        <select id="pfont" class="pi" onchange="applyFontFamily()">
+          <option value="'Times New Roman',Times,serif">Times New Roman</option>
+          <option value="'Segoe UI',system-ui,sans-serif">Segoe UI</option>
+          <option value="Impact,sans-serif">Impact</option>
+          <option value="'TH Sarabun New','Segoe UI',sans-serif">TH Sarabun New (ไทย)</option>
+          <option value="'Kanit','Segoe UI',sans-serif">Kanit (ไทย)</option>
+          <option value="'Mitr','Segoe UI',sans-serif">Mitr (ไทย)</option>
+          <option value="'Chakra Petch','Segoe UI',sans-serif">Chakra Petch (ไทย)</option>
+          <option value="'Chonburi','Segoe UI',sans-serif">Chonburi (ไทย)</option>
+          <option value="'Bai Jamjuri','Segoe UI',sans-serif">Bai Jamjuri (ไทย)</option>
+          <option value="'Noto Sans Thai','Segoe UI',sans-serif">Noto Sans Thai (ไทย)</option>
+        </select>
+      </div>
+      <div class="ph" style="margin-top:4px">Font Color</div>
+      <div class="color-row" id="pp-fontcolors"></div>
+      <div class="color-custom-wrap">
+        <input type="color" id="fontcolor-custom" title="Custom font color" onchange="applyCustomFontColor()">
+        <span style="font-size:10px;color:var(--text2)">Custom</span>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div class="ph">Transparency (Opacity)</div>
+      <div class="pr"><span class="pl" style="width:auto">%</span><input id="popacity" class="pi" type="range" min="0" max="100" value="100" oninput="applyOpacity()"><span id="popacity-val" style="font-size:10px;color:var(--text2);width:30px;text-align:right">100%</span></div>
+      <div style="display:flex;gap:4px">
+        <button class="ab" style="flex:1;padding:5px;font-size:10px" onclick="bringFront()" title="Bring to Front">⬆ Front</button>
+        <button class="ab" style="flex:1;padding:5px;font-size:10px" onclick="sendBack()" title="Send to Back">⬇ Back</button>
+      </div>
+    </div>
+
+    <div class="ps" id="pp-image" style="display:none">
+      <div class="ph">Image</div>
+      <div class="pr"><span class="pl" style="width:auto;font-size:10px;color:var(--text2)">Fit</span>
+        <select id="pimg-fit" class="pi" onchange="applyImgFit()">
+          <option value="contain">Contain (แสดงทั้งรูป)</option>
+          <option value="cover">Cover (เต็มกรอบ)</option>
+        </select>
+      </div>
+      <div class="ph" style="margin-top:2px">Crop (%)</div>
+      <div class="pr"><span class="pl">L</span><input id="pimg-cl" class="pi" type="number" min="0" max="45" value="0" oninput="applyImgCrop()"></div>
+      <div class="pr"><span class="pl">T</span><input id="pimg-ct" class="pi" type="number" min="0" max="45" value="0" oninput="applyImgCrop()"></div>
+      <div class="pr"><span class="pl">R</span><input id="pimg-cr" class="pi" type="number" min="0" max="45" value="0" oninput="applyImgCrop()"></div>
+      <div class="pr"><span class="pl">B</span><input id="pimg-cb" class="pi" type="number" min="0" max="45" value="0" oninput="applyImgCrop()"></div>
+      <button class="ab" style="padding:5px;font-size:10px" onclick="replaceImage()">🔄 Replace Image…</button>
+    </div>
+
     <div class="ps" id="pp-style">
-      <div class="ph">Fill Color</div>
+      <div class="ph">Fill Color <span style="color:var(--text3);font-size:9px">(pastel)</span></div>
       <div class="color-row" id="pp-fills"></div>
       <div class="color-custom-wrap">
-        <input type="color" id="fill-custom" title="Custom fill color" onchange="applyCustomFill()">
-        <span style="font-size:10px;color:var(--text2)">Custom</span>
+        <input type="color" id="fill-custom" title="เพิ่มสี custom (สูงสุด 3)" onchange="applyCustomFill()">
+        <span style="font-size:10px;color:var(--text2)">+ Custom (สูงสุด 3)</span>
       </div>
-      <div class="ph" style="margin-top:4px">Border Color</div>
+      <div class="ph" style="margin-top:4px">Border Color <span style="color:var(--text3);font-size:9px">(โทนเข้ม)</span></div>
       <div class="color-row" id="pp-strokes"></div>
       <div class="color-custom-wrap">
-        <input type="color" id="stroke-custom" title="Custom border color" onchange="applyCustomStroke()">
-        <span style="font-size:10px;color:var(--text2)">Custom</span>
+        <input type="color" id="stroke-custom" title="เพิ่มสี custom (สูงสุด 3)" onchange="applyCustomStroke()">
+        <span style="font-size:10px;color:var(--text2)">+ Custom (สูงสุด 3)</span>
       </div>
     </div>
+
     <div class="ps">
       <div class="ph">Copy Style</div>
       <div style="display:flex;gap:4px;flex-wrap:wrap">
@@ -296,6 +616,22 @@ textarea.pi{resize:vertical;min-height:36px}
         </button>
       </div>
     </div>
+
+    <div class="ps">
+      <div class="ph">Responsible Group</div>
+      <div class="pr"><select id="pshape-group" class="pi" onchange="applyShapeGroup()"></select></div>
+      <div id="pshape-code" style="font-size:10px;color:var(--text2)"></div>
+    </div>
+
+    <div class="ps">
+      <div class="ph">Sub-flow / ลิงก์หน้า</div>
+      <div class="pr"><select id="pshape-page" class="pi" onchange="applyShapePageLink()"></select></div>
+      <div style="display:flex;gap:4px;margin-top:2px">
+        <button class="ab" id="btn-goto-page" style="flex:1;padding:5px;font-size:10px;display:none" onclick="jumpToLinkedPageFromPanel()">→ ไปหน้าที่ลิงก์</button>
+        <button class="ab" id="btn-new-subpage" style="flex:1;padding:5px;font-size:10px" onclick="createSubPageFromSelected()">+ สร้างหน้าย่อย</button>
+      </div>
+    </div>
+
     <div class="ps">
       <div class="ph">Align (multi-select)</div>
       <div class="ag">
@@ -358,16 +694,24 @@ textarea.pi{resize:vertical;min-height:36px}
   <span>Shapes: <b id="st-n">0</b></span>
   <span>Selected: <b id="st-sel">0</b></span>
   <span>Mouse: <b id="st-xy">0,0</b></span>
-  <span style="margin-left:auto;color:var(--text3)">FlowBuilder v3 · Double-click shape to edit · Press ? for shortcuts</span>
+  <span id="st-autosave" style="color:var(--text3)"></span>
+  <span style="margin-left:auto;color:var(--text3)">FlowBuilder · Press ? for shortcuts</span>
 </div>
 </div>
 
 <!-- INLINE EDITOR -->
-<div id="inline-ed"><textarea id="inline-ta" rows="2"></textarea></div>
+<div id="inline-ed">
+  <div class="ied-fontctl">
+    <button type="button" onclick="adjustFontSize(-1)" title="ลดขนาดตัวอักษร">A−</button>
+    <span id="ied-fs-val">13px</span>
+    <button type="button" onclick="adjustFontSize(1)" title="เพิ่มขนาดตัวอักษร">A+</button>
+  </div>
+  <textarea id="inline-ta" rows="2"></textarea>
+</div>
 
 <!-- CONTEXT MENU -->
 <div id="ctx">
-  <div class="ci" onclick="ctxAct('edit')">Edit Text <span class="ck">F2 / DblClick</span></div>
+  <div class="ci" onclick="ctxAct('edit')">Edit Text <span class="ck">F2</span></div>
   <div class="csep"></div>
   <div class="ci" onclick="ctxAct('copy')">Copy <span class="ck">Ctrl+C</span></div>
   <div class="ci" onclick="ctxAct('paste')">Paste <span class="ck">Ctrl+V</span></div>
@@ -380,26 +724,110 @@ textarea.pi{resize:vertical;min-height:36px}
   <div class="ci red" onclick="ctxAct('del')">Delete <span class="ck">Del</span></div>
 </div>
 
+<div id="groups-panel">
+  <div class="gp-hd">กลุ่มผู้รับผิดชอบ (Teams)</div>
+  <div class="gp-hint">คลิกจุดสีในแถบเครื่องมือ = โฟกัสเฉพาะกล่องของกลุ่มนั้น (กล่องอื่นจะจางลง) ยืนกล่องในกลุ่ม = ได้รหัสอัตโนมัติ เช่น A1, A2… กดปุ่ม 🎨 เพื่อขอแก้ไขสีตัวอักษรของ badge</div>
+  <div id="gp-list"></div>
+  <div class="gp-hd">เพิ่มกลุ่มใหม่</div>
+  <div class="gp-add">
+    <input type="color" id="gp-new-color" value="#5b8ef0">
+    <input type="text" id="gp-new-code" class="gp-code" placeholder="A" maxlength="3">
+    <input type="text" id="gp-new-label" placeholder="ชื่อกลุ่ม / Team name...">
+  </div>
+  <button class="gp-addbtn" onclick="addGroup()">+ เพิ่มกลุ่ม (Add Group)</button>
+</div>
+
+<!-- EXIT / SAVE CONFIRM MODAL -->
+<div id="exit-modal" style="display:none;position:fixed;inset:0;background:#000000a0;z-index:900;align-items:center;justify-content:center">
+  <div style="background:var(--panel2);border:1px solid var(--border2);border-radius:10px;padding:18px;width:300px;box-shadow:var(--shadow)">
+    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">บันทึกก่อนปิดหรือไม่?</div>
+    <div style="font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:14px">คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึกเป็นไฟล์ .flow ระบบมี autosave ชั่วคราวไว้ให้แล้ว แต่แนะนำให้ Save เป็นไฟล์เพื่อความปลอดภัย</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <button class="tb-btn on" style="justify-content:center" onclick="exitAction('save')">💾 Save แล้วปิด</button>
+      <button class="tb-btn" style="justify-content:center" onclick="exitAction('discard')">ปิดโดยไม่บันทึก</button>
+      <button class="tb-btn" style="justify-content:center" onclick="exitAction('cancel')">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIND & REPLACE -->
+<div id="find-modal">
+  <div class="fm-row"><input id="fm-find" type="text" placeholder="ค้นหาข้อความ..." oninput="runFind()"></div>
+  <div class="fm-row"><input id="fm-replace" type="text" placeholder="แทนที่ด้วย..."></div>
+  <div class="fm-btns">
+    <button class="primary" onclick="runFind()">🔍 ค้นหา</button>
+    <button onclick="runReplaceAll()">🔁 แทนที่ทั้งหมด</button>
+    <button onclick="toggleFindModal()">✕ ปิด</button>
+  </div>
+  <div id="fm-results"><div class="fm-empty">พิมพ์คำค้นหาด้านบน</div></div>
+</div>
+
+<!-- GROUP VIEW (overview of all groups at once) -->
+<div id="groupview-modal">
+  <div class="gv-panel">
+    <div class="gv-hd"><div class="gv-title">👥 มุมมองภาพรวมกลุ่มทั้งหมด (Group View)</div><button class="gv-close" onclick="toggleGroupViewModal()">✕</button></div>
+    <div id="gv-body" class="gv-grid"></div>
+  </div>
+</div>
+
+<!-- DUAL TEXT INLINE EDITOR (Title + Detail) -->
+<div id="inline-ed-dual">
+  <div class="ied-hd">หัวข้อ (ตัวหนา)</div>
+  <div class="ied-fontctl">
+    <button type="button" onclick="adjustFontSize(-1)" title="ลดขนาดตัวอักษร">A−</button>
+    <span id="ied-dual-fs-val">13px</span>
+    <button type="button" onclick="adjustFontSize(1)" title="เพิ่มขนาดตัวอักษร">A+</button>
+  </div>
+  <textarea id="inline-ta-title" rows="2" placeholder="พิมพ์หัวข้อ..."></textarea>
+  <div class="ied-hd">รายละเอียดย่อย (ถ้ามี)</div>
+  <textarea id="inline-ta-sub" rows="3" placeholder="พิมพ์รายละเอียด (ไม่บังคับ)..."></textarea>
+  <div class="ied-btns">
+    <button class="ied-ok" type="button" onclick="closeInlineEditDual(false)">✓ ตกลง</button>
+    <button class="ied-cancel" type="button" onclick="closeInlineEditDual(true)">✕ ยกเลิก</button>
+  </div>
+</div>
+
+<!-- CONNECTION LABEL INLINE EDITOR -->
+<div id="inline-ed-conn">
+  <div class="ied-hd">ข้อความกำกับเส้นเชื่อม (Label)</div>
+  <input id="inline-conn-input" type="text" placeholder="พิมพ์ข้อความ...">
+  <div class="ied-btns">
+    <button class="ied-ok" type="button" onclick="closeConnLabelEdit(false)">✓ ตกลง</button>
+    <button class="ied-cancel" type="button" onclick="closeConnLabelEdit(true)">✕ ยกเลิก</button>
+  </div>
+</div>
+
 <div id="toast"></div>
-<input type="file" id="file-in" accept=".flow,.json" style="display:none" onchange="onFileLoad(event)">
+<input type="file" id="file-in" accept=".flow,.json,.drawio,.xml" style="display:none" onchange="onFileLoad(event)">
+<input type="file" id="image-in" accept="image/png,image/jpeg,image/gif,image/bmp" style="display:none" onchange="onImageFileChosen(event)">
 
 <script>
 'use strict';
 // ===================================================================
 //  DATA
 // ===================================================================
+// Internal build record — NOT shown in the UI; kept for traceability only
+// (embedded in saved .flow files and logged to the console on load).
+const APP_VERSION='1.0', BUILD_VERSION='B014';
+
 let shapes=[], conns=[], sel=new Set(), idN=1;
 let zoom=1, panX=0, panY=0;
 let tool='select', showGrid=true;
 let history=[], histIdx=-1;
 let clipboard=[], copiedStyle=null;
-let drag=null, editingId=null;
+let drag=null, editingId=null, editingDual=false, editingOrigFs=13;
+let groups=[], focusGroupId=null, gIdN=1;
+let dirty=false, lastAutosaveSnap=null, autosaveTimer=null;
+let lastMouseSvgPt={x:300,y:300};
+let navOpen=true;
+let pages=[], currentPageId=null, pageIdN=1; // multi-page / sub-flow
 
 const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('svg');
 const gc=document.getElementById('gc');
 const gs=document.getElementById('gs');
 const gt=document.getElementById('gt');
+const gguides=document.getElementById('gguides');
 const cw=document.getElementById('cw');
 
 // ===================================================================
@@ -407,17 +835,27 @@ const cw=document.getElementById('cw');
 // ===================================================================
 const FILLS=[
   'none',
-  '#1a2535','#1e1a2e','#1a2a1f','#2a1a1a','#2a201a','#252018',
-  '#2e3a50','#3a2e50','#2e503a','#503a2e','#50402e','#3a3a3a',
-  '#0d2040','#200d40','#0d3020','#402020','#404020',
+  // 5 main presets requested: cream, white, light yellow, light pink, light blue
+  '#fdf6e3', // ครีม cream
+  '#ffffff', // ขาว white
+  '#fff9c4', // เหลืองอ่อน light yellow
+  '#ffd6e8', // ชมพูอ่อน light pink
+  '#d6ecff', // ฟ้าอ่อน light blue
 ];
 const STROKES=[
   'none',
-  '#5b8ef0','#a06ef5','#3dd68c','#f0a050','#e85555','#f0e050','#e2e6f0','#7e8ba3',
-  '#ffd700','#ffa500','#c0c0c0','#a8a8a8','#e8e8e8',
-  '#00ffcc','#ff00cc','#00ccff','#ccff00','#ff6600',
+  // 5 main presets requested: white, black, red, bright green, orange
+  '#ffffff', // ขาว white
+  '#000000', // ดำ black
+  '#e11d1d', // แดง red
+  '#4ade80', // เขียว(ออกสว่าง) bright/light green
+  '#f97316', // ส้ม orange
 ];
+let customFills=[], customStrokes=[]; // user-added swatches, up to 3 each, add/remove
+const FONT_COLORS=['#dde3f0','#ffffff','#111318','#5b8ef0','#3dd68c','#f0a050','#e85555','#a06ef5','#f0e050'];
 const CONN_COLORS=['#5b8ef0','#a06ef5','#3dd68c','#f0a050','#e85555','#f0e050','#e2e6f0','#ffd700','#00ffcc','#ff6600'];
+
+// Special metallic/neon fill presets (as gradient or solid approximation)
 const METALLIC_FILLS=[
   {label:'Gold',    fill:'#3a2a00', stroke:'#ffd700'},
   {label:'Silver',  fill:'#1e2226', stroke:'#c0c0c0'},
@@ -429,49 +867,38 @@ const METALLIC_FILLS=[
   {label:'Neon Y',  fill:'#1e1e00', stroke:'#ffff00'},
 ];
 
-// Font families: [display name, CSS font-family value]
-const FONTS=[
-  ['Segoe UI',      'Segoe UI,system-ui,sans-serif'],
-  ['Inter',         'Inter,sans-serif'],
-  ['Roboto',        'Roboto,sans-serif'],
-  ['Montserrat',    'Montserrat,sans-serif'],
-  ['Poppins',       'Poppins,sans-serif'],
-  ['Lato',          'Lato,sans-serif'],
-  ['Raleway',       'Raleway,sans-serif'],
-  ['Nunito',        'Nunito,sans-serif'],
-  ['Playfair',      'Playfair Display,serif'],
-  ['Code',          'Source Code Pro,monospace'],
-  ['Prompt',        'Prompt,sans-serif'],
-  ['Sarabun',       'Sarabun,sans-serif'],
-  ['Kanit',         'Kanit,sans-serif'],
-];
-
 // ===================================================================
 //  SHAPE DEFAULTS
 // ===================================================================
 const DEFS={
-  process:      {w:140,h:60, text:'Process',      fill:'#1a2535',stroke:'#5b8ef0',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
-  rounded:      {w:140,h:60, text:'Process',      fill:'#1e1a2e',stroke:'#a06ef5',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
-  diamond:      {w:120,h:80, text:'Decision?',    fill:'#2a1f10',stroke:'#f0a050',fs:12,ff:'Segoe UI,system-ui,sans-serif'},
-  oval:         {w:130,h:60, text:'Start / End',  fill:'#1a2a1f',stroke:'#3dd68c',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
-  terminal:     {w:130,h:46, text:'Start',        fill:'#1a2535',stroke:'#5b8ef0',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
-  parallelogram:{w:150,h:60, text:'Input/Output', fill:'#1a2535',stroke:'#5b8ef0',fs:12,ff:'Segoe UI,system-ui,sans-serif'},
-  hexagon:      {w:130,h:70, text:'Prepare',      fill:'#1e1a2e',stroke:'#a06ef5',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
-  cylinder:     {w:100,h:70, text:'Database',     fill:'#2a1a1a',stroke:'#e85555',fs:12,ff:'Segoe UI,system-ui,sans-serif'},
-  doc:          {w:140,h:70, text:'Document',     fill:'#1e1a2e',stroke:'#a06ef5',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
-  note:         {w:150,h:80, text:'Note...',      fill:'#2a2010',stroke:'#f0a050',fs:12,ff:'Segoe UI,system-ui,sans-serif'},
-  text:         {w:100,h:36, text:'Label',        fill:'none',   stroke:'none',   fs:14,ff:'Segoe UI,system-ui,sans-serif'},
-  'box-empty':  {w:120,h:60, text:'',             fill:'none',   stroke:'#7e8ba3',fs:13,ff:'Segoe UI,system-ui,sans-serif'},
+  process:      {w:140,h:60, text:'Process',      fill:'none',stroke:'#000000',fs:13},
+  rounded:      {w:140,h:60, text:'Process',      fill:'none',stroke:'#000000',fs:13},
+  diamond:      {w:120,h:80, text:'Decision?',    fill:'none',stroke:'#000000',fs:12},
+  oval:         {w:130,h:60, text:'Start / End',  fill:'none',stroke:'#000000',fs:13},
+  terminal:     {w:130,h:46, text:'Start',        fill:'none',stroke:'#000000',fs:13},
+  parallelogram:{w:150,h:60, text:'Input/Output', fill:'none',stroke:'#000000',fs:12},
+  hexagon:      {w:130,h:70, text:'Prepare',      fill:'none',stroke:'#000000',fs:13},
+  cylinder:     {w:100,h:70, text:'Database',     fill:'none',stroke:'#000000',fs:12},
+  doc:          {w:140,h:70, text:'Document',     fill:'none',stroke:'#000000',fs:13},
+  note:         {w:150,h:80, text:'Note...',      fill:'none',stroke:'#000000',fs:12},
+  text:         {w:100,h:36, text:'Label',        fill:'none',stroke:'none',   fs:14},
+  'box-empty':  {w:120,h:60, text:'',             fill:'none',stroke:'#000000',fs:13},
+  image:        {w:180,h:130,text:'',             fill:'none',stroke:'#000000',fs:13},
 };
 
 // ===================================================================
 //  HISTORY
 // ===================================================================
-function snap(){return JSON.stringify({shapes,conns})}
+function snap(){return JSON.stringify({shapes,conns,groups})}
+function fullSnap(){
+  syncCurrentPageIntoPages();
+  return JSON.stringify({pages,customFills,customStrokes});
+}
 function pushH(){
   history=history.slice(0,histIdx+1);
   history.push(snap()); histIdx++;
   if(history.length>200){history.shift();histIdx--}
+  markDirty();
 }
 function doUndo(){
   if(histIdx<=0) return;
@@ -482,9 +909,115 @@ function doRedo(){
   histIdx++; restore(JSON.parse(history[histIdx])); toast('Redo');
 }
 function restore(st){
-  shapes=st.shapes; conns=st.conns; sel.clear();
-  render(); syncProps();
+  shapes=st.shapes; conns=st.conns; groups=st.groups||groups; sel.clear();
+  render(); syncProps(); renderGroupsPanel(); markDirty();
 }
+
+// ===================================================================
+//  DIRTY / AUTOSAVE / EXIT CONFIRM  (persistent key-value storage)
+// ===================================================================
+function markDirty(){ dirty=true; }
+
+async function doAutosave(silent){
+  try{
+    const cur=fullSnap();
+    if(cur===lastAutosaveSnap && !silent) return; // nothing changed
+    syncCurrentPageIntoPages();
+    const payload=JSON.stringify({v:6,appVersion:APP_VERSION,build:BUILD_VERSION,pages,currentPageId,customFills,customStrokes,savedAt:Date.now()});
+    if(window.storage && window.storage.set){
+      await window.storage.set('flowbuilder:autosave', payload, false);
+    }
+    lastAutosaveSnap=cur;
+    const st=document.getElementById('st-autosave');
+    if(st) st.textContent='• Autosaved '+new Date().toLocaleTimeString();
+    if(!silent) toast('Autosaved');
+  }catch(err){ console.error('Autosave failed',err); }
+}
+
+function startAutosaveTimer(){
+  if(autosaveTimer) clearInterval(autosaveTimer);
+  autosaveTimer=setInterval(()=>{
+    if(dirty){ doAutosave(true); dirty=false; }
+  }, 5*60*1000); // every 5 minutes, only if there was activity
+}
+
+function normalizePage(pg){
+  pg.shapes=pg.shapes||[]; pg.conns=pg.conns||pg.connections||[]; pg.groups=pg.groups||[];
+  pg.conns.forEach(c=>{if(!c.style)c.style='curve';if(!c.color)c.color='#5b8ef0';if(!c.arrow)c.arrow='end';});
+  pg.shapes.forEach(s=>{
+    if(!s.fs)s.fs=13; if(s.group===undefined)s.group=null; if(s.gcode===undefined)s.gcode='';
+    if(s.opacity===undefined)s.opacity=1;
+    if(s.lineSpacing===undefined)s.lineSpacing=1.35;
+    if(s.useDual===undefined)s.useDual=false;
+    if(s.title===undefined)s.title='';
+    if(s.subtitle===undefined)s.subtitle='';
+    if(s.linkedPageId===undefined)s.linkedPageId=null;
+    if(s.type==='image'&&s.imgFit===undefined)s.imgFit='contain';
+    if(s.type==='image'&&!s.crop)s.crop={l:0,t:0,r:0,b:0};
+  });
+  pg.groups.forEach(g=>{ if(g.textColor===undefined) g.textColor='#ffffff'; });
+  if(pg.parentPageId===undefined) pg.parentPageId=null;
+}
+async function checkForAutosaveOnLoad(){
+  try{
+    if(!window.storage || !window.storage.get) return;
+    const res=await window.storage.get('flowbuilder:autosave', false);
+    if(res && res.value){
+      const data=JSON.parse(res.value);
+      const hasPages=Array.isArray(data.pages)&&data.pages.length;
+      const hasLegacyShapes=data&&data.shapes&&data.shapes.length;
+      if(data && (hasPages || hasLegacyShapes)){
+        const when = data.savedAt ? new Date(data.savedAt).toLocaleString() : '';
+        if(confirm('พบข้อมูล Autosave ล่าสุด ('+when+')\nต้องการกู้คืนหรือไม่?')){
+          if(hasPages){
+            pages=data.pages;
+            currentPageId=(data.currentPageId!=null && pages.some(p=>p.id===data.currentPageId))?data.currentPageId:pages[0].id;
+          }else{
+            pages=[{id:1,name:'Page 1',shapes:data.shapes||[],conns:data.conns||[],groups:data.groups||[],parentPageId:null}];
+            currentPageId=1;
+          }
+          pages.forEach(normalizePage);
+          pageIdN=Math.max(1,0,...pages.map(p=>p.id||0))+1;
+          const cur=pages.find(p=>p.id===currentPageId);
+          shapes=cur.shapes; conns=cur.conns; groups=cur.groups;
+          customFills=Array.isArray(data.customFills)?data.customFills.slice(0,3):[];
+          customStrokes=Array.isArray(data.customStrokes)?data.customStrokes.slice(0,3):[];
+          idN=Math.max(1,0,...pages.flatMap(p=>[...p.shapes.map(s=>s.id||0),...p.conns.map(c=>c.id||0)]))+1;
+          gIdN=Math.max(1,0,...pages.flatMap(p=>p.groups.map(g=>g.id||0)))+1;
+          sel.clear(); pushH(); render(); renderLegend(); renderGroupsPanel(); syncProps(); renderPageTabs(); fitAll();
+          toast('กู้คืนข้อมูล Autosave แล้ว');
+        }
+      }
+    }
+  }catch(err){ /* no autosave yet, ignore */ }
+}
+
+// Exit / close confirmation
+function requestExit(){
+  if(!dirty){
+    doAutosave(true);
+    toast('ไม่มีการเปลี่ยนแปลง — ปิดหน้าต่างได้เลย');
+    return;
+  }
+  document.getElementById('exit-modal').style.display='flex';
+}
+async function exitAction(kind){
+  document.getElementById('exit-modal').style.display='none';
+  if(kind==='cancel') return;
+  if(kind==='save'){ doSave(); }
+  await doAutosave(true);
+  dirty=false;
+  toast('บันทึกเรียบร้อย — ปิดแท็บ/หน้าต่างได้เลย');
+}
+window.addEventListener('beforeunload', function(e){
+  // Always keep a fresh temp autosave attempt on unload
+  doAutosave(true);
+  if(dirty){
+    e.preventDefault();
+    e.returnValue='';
+    return '';
+  }
+});
 
 // ===================================================================
 //  TOOL
@@ -496,6 +1029,7 @@ function setTool(t){
   });
   cw.className=t==='hand'?'grab':t==='connect'?'crosshair':'';
   document.getElementById('st-tool').textContent=t.charAt(0).toUpperCase()+t.slice(1);
+  // Rerender to show/hide ports
   render();
 }
 
@@ -517,6 +1051,7 @@ function applyTx(){
   gc.setAttribute('transform',t);
   gs.setAttribute('transform',t);
   gt.setAttribute('transform',t);
+  gguides.setAttribute('transform',t);
   document.getElementById('zoom-val').textContent=Math.round(zoom*100)+'%';
   if(showGrid){
     const gs2=22*zoom;
@@ -547,10 +1082,26 @@ function renderShape(s){
   const sw=isSel?2.5:1.5;
   const {x,y,w,h,type}=s;
   const f=s.fill==='none'?'transparent':s.fill;
+  const opacity=(s.opacity===undefined?1:s.opacity);
 
-  const g=el('g',{'data-sid':s.id});
+  let dimCls='';
+  if(focusGroupId!=null){
+    if(s.group===focusGroupId) dimCls='';
+    else{
+      const connected=conns.some(c=>{
+        if(c.from!==s.id&&c.to!==s.id) return false;
+        const other=shapes.find(x2=>x2.id===(c.from===s.id?c.to:c.from));
+        return other&&other.group===focusGroupId;
+      });
+      dimCls=connected?'':'shape-dim';
+    }
+  }
+  const g=el('g',{'data-sid':s.id,class:dimCls,style:'opacity:'+opacity});
 
-  if(type==='process'){
+  // Shape body
+  if(type==='image'){
+    renderImageShape(g,s);
+  }else if(type==='process'){
     g.appendChild(el('rect',{x,y,width:w,height:h,rx:2,fill:f,stroke:sk,'stroke-width':sw}));
   }else if(type==='rounded'){
     g.appendChild(el('rect',{x,y,width:w,height:h,rx:14,fill:f,stroke:sk,'stroke-width':sw}));
@@ -581,28 +1132,83 @@ function renderShape(s){
     g.appendChild(el('polygon',{points:`${x},${y} ${x+w-fold},${y} ${x+w},${y+fold} ${x+w},${y+h} ${x},${y+h}`,fill:f,stroke:sk,'stroke-width':sw}));
     g.appendChild(el('polyline',{points:`${x+w-fold},${y} ${x+w-fold},${y+fold} ${x+w},${y+fold}`,fill:'none',stroke:sk,'stroke-width':sw}));
   }else{
+    // text / box-empty
     g.appendChild(el('rect',{x,y,width:w,height:h,fill:f,stroke:sk,'stroke-width':sw,rx:1}));
   }
 
-  // Transparent hit area for reliable mouse events
+  // Transparent hit area
   g.appendChild(el('rect',{x,y,width:w,height:h,fill:'transparent',stroke:'none',cursor:'move'}));
 
-  // Text rendering
-  if(s.text&&s.text.trim()){
+  // Text rendering — dual mode (Title + Detail) OR classic single text
+  if(s.useDual){
+    const titleTxt=(s.title||'').trim();
+    const subTxt=(s.subtitle||'').trim();
+    if(titleTxt||subTxt){
+      const fs=s.fs||13;
+      const ls=s.lineSpacing||1.35;
+      const ff=s.fontFamily||'Segoe UI,system-ui,sans-serif';
+      const fc=s.fontColor||'#dde3f0';
+      const subFs=Math.max(8,Math.round(fs*0.8));
+      const lh=fs*ls, subLh=subFs*ls;
+      const titleLines=titleTxt?titleTxt.split('\n'):[];
+      const subLines=subTxt?subTxt.split('\n'):[];
+      const gapBetween=(titleLines.length&&subLines.length)?Math.round(6*ls/1.35):0;
+      const totalH=titleLines.length*lh+subLines.length*subLh+gapBetween;
+      let sy=y+h/2-totalH/2+fs*0.82;
+      titleLines.forEach(ln=>{
+        const te=el('text',{x:x+w/2,y:sy,'text-anchor':'middle',fill:fc,'font-size':fs,'font-weight':'700','font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':3,'stroke-linejoin':'round'});
+        te.textContent=ln; g.appendChild(te); sy+=lh;
+      });
+      if(gapBetween) sy+=gapBetween;
+      subLines.forEach(ln=>{
+        const te=el('text',{x:x+w/2,y:sy-subFs*0.15,'text-anchor':'middle',fill:fc,'fill-opacity':'0.82','font-size':subFs,'font-weight':'400','font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':2.5,'stroke-linejoin':'round'});
+        te.textContent=ln; g.appendChild(te); sy+=subLh;
+      });
+    }
+  }else if(s.text&&s.text.trim()){
     const fs=s.fs||13;
-    const ff=s.ff||'Segoe UI,system-ui,sans-serif';
+    const ff=s.fontFamily||'Segoe UI,system-ui,sans-serif';
+    const fc=s.fontColor||'#dde3f0';
     const lines=s.text.split('\n');
-    const lh=fs*1.35;
+    const lh=fs*(s.lineSpacing||1.35);
     const totalH=lines.length*lh;
     const sy=y+h/2-totalH/2+fs*0.82;
     lines.forEach((ln,i)=>{
-      const te=el('text',{x:x+w/2,y:sy+i*lh,'text-anchor':'middle',fill:'#dde3f0','font-size':fs,'font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':3,'stroke-linejoin':'round'});
+      const te=el('text',{x:x+w/2,y:sy+i*lh,'text-anchor':'middle',fill:fc,'font-size':fs,'font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':3,'stroke-linejoin':'round'});
       te.textContent=ln; g.appendChild(te);
     });
   }
 
+  // Responsible group badge
+  if(s.group!=null){
+    const grp=groups.find(gg=>gg.id===s.group);
+    if(grp){
+      const codeTxt=s.gcode||grp.code;
+      const bw=Math.max(22,codeTxt.length*7.5+11);
+      const bx=x-2, by=y-9;
+      g.appendChild(el('rect',{x:bx,y:by,width:bw,height:16,rx:8,fill:grp.color,stroke:'#00000050','stroke-width':1}));
+      g.appendChild(txt({x:bx+bw/2,y:by+11.5,'text-anchor':'middle',fill:(grp.textColor||'#ffffff'),'font-size':10,'font-family':'Segoe UI,sans-serif','font-weight':'700','pointer-events':'none'},codeTxt));
+    }
+  }
+
+  // Sub-flow / linked-page badge — click to drill into the linked page
+  if(s.linkedPageId!=null && typeof pages!=='undefined' && pages.some(pg=>pg.id===s.linkedPageId)){
+    const bx=x+w-9, by=y+h-9;
+    const lg=el('g',{class:'pglink-badge'});
+    lg.appendChild(el('circle',{cx:bx,cy:by,r:9,fill:'#1a1d24',stroke:'#5b8ef0','stroke-width':1.4}));
+    lg.appendChild(el('path',{d:`M${bx-3},${by+3} L${bx+3},${by-3} M${bx-1},${by-3} L${bx+3},${by-3} L${bx+3},${by+1}`,stroke:'#5b8ef0','stroke-width':1.3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'}));
+    lg.addEventListener('mousedown',ev=>{ ev.stopPropagation(); goToLinkedPage(s.id); });
+    lg.addEventListener('dblclick',ev=>ev.stopPropagation());
+    const linkedPage=pages.find(pg=>pg.id===s.linkedPageId);
+    const titleEl=document.createElementNS(NS,'title');
+    titleEl.textContent='ไปที่หน้าย่อย: '+(linkedPage?linkedPage.name:'');
+    lg.appendChild(titleEl);
+    g.appendChild(lg);
+  }
+
   // Selection handles + ports
   if(isSel){
+    // Resize handles
     [[0,0],[w/2,0],[w,0],[0,h/2],[w,h/2],[0,h],[w/2,h],[w,h]].forEach(([hx,hy])=>{
       const cursors={['0,0']:'nw-resize',['1,0']:'n-resize',['2,0']:'ne-resize',['0,1']:'w-resize',['2,1']:'e-resize',['0,2']:'sw-resize',['1,2']:'s-resize',['2,2']:'se-resize'};
       const cx2=hx===0?0:hx===w?2:1, cy2=hy===0?0:hy===h?2:1;
@@ -610,10 +1216,11 @@ function renderShape(s){
       hr.addEventListener('mousedown',ev=>{ev.stopPropagation();startResize(ev,s,hx,hy)});
       g.appendChild(hr);
     });
+    // Connection ports on selected shape
     renderPorts(g,s);
   }
 
-  // All mouse events on the group
+  // Events — double-click is detected via mousedown timing (see onShapeMD)
   g.addEventListener('mousedown',e=>onShapeMD(e,s));
   g.addEventListener('mouseenter',()=>{
     if(tool==='connect'||drag?.type==='conn') renderHoverPorts(g,s,true);
@@ -623,6 +1230,38 @@ function renderShape(s){
   });
 
   return g;
+}
+
+// ---- IMAGE SHAPE RENDERING (supports fit mode + basic edge-crop) ----
+function renderImageShape(g,s){
+  const {x,y,w,h}=s;
+  const clipId='clip-img-'+s.id;
+  let clip=svg.querySelector('#'+clipId);
+  if(clip) clip.parentNode.removeChild(clip);
+  clip=el('clipPath',{id:clipId});
+  const cl=(s.crop&&s.crop.l)||0, ct=(s.crop&&s.crop.t)||0, cr=(s.crop&&s.crop.r)||0, cb=(s.crop&&s.crop.b)||0;
+  const rx=x+w*cl/100, ry=y+h*ct/100, rw=w*(1-(cl+cr)/100), rh=h*(1-(ct+cb)/100);
+  clip.appendChild(el('rect',{x:rx,y:ry,width:Math.max(1,rw),height:Math.max(1,rh)}));
+  svg.querySelector('defs').appendChild(clip);
+
+  // background so transparent PNGs read on dark bg
+  g.appendChild(el('rect',{x,y,width:w,height:h,fill:'#00000030'}));
+
+  if(s.img){
+    const img=el('image',{
+      x,y,width:w,height:h,
+      href:s.img,
+      'clip-path':`url(#${clipId})`,
+      preserveAspectRatio: (s.imgFit==='cover')?'xMidYMid slice':'xMidYMid meet'
+    });
+    img.setAttributeNS('http://www.w3.org/1999/xlink','href',s.img);
+    g.appendChild(img);
+  }else{
+    g.appendChild(txt({x:x+w/2,y:y+h/2,'text-anchor':'middle',fill:'#7e8ba3','font-size':11},'(no image)'));
+  }
+  if(s.stroke&&s.stroke!=='none'){
+    g.appendChild(el('rect',{x,y,width:w,height:h,fill:'none',stroke:s.stroke,'stroke-width':1.5}));
+  }
 }
 
 function renderPorts(g,s){
@@ -654,73 +1293,139 @@ function connPath(c){
   const fp=getPorts(fs)[c.fromPort];
   const tp=getPorts(ts)[c.toPort];
   const style=c.style||'curve';
+  const obstacles=shapes.filter(s=>s.id!==fs.id && s.id!==ts.id);
 
-  if(style==='straight'){
-    // straight also supports one mid-bend point (c.cp1 = midpoint offset)
-    if(c.cp1){
-      // quadratic bezier with manual control point
-      const cpx=fp.x+(tp.x-fp.x)*0.5+(c.cp1.ox||0);
-      const cpy=fp.y+(tp.y-fp.y)*0.5+(c.cp1.oy||0);
-      return{d:`M${fp.x},${fp.y} Q${cpx},${cpy} ${tp.x},${tp.y}`,fp,tp,
-        cp1:{x:cpx,y:cpy}};
-    }
-    return {d:`M${fp.x},${fp.y} L${tp.x},${tp.y}`,fp,tp};
-  }
+  if(style==='straight') return {d:`M${fp.x},${fp.y} L${tp.x},${tp.y}`,fp,tp};
 
   if(style==='ortho'){
-    const {d}=smartOrtho(fp,c.fromPort,tp,c.toPort);
+    // Smart orthogonal routing based on port directions, with obstacle avoidance
+    const d=computeOrthoPathAvoiding(fp,c.fromPort,tp,c.toPort,obstacles);
     return{d,fp,tp};
   }
 
-  // ── Bezier curve with draggable control points ──
-  // Auto-compute base control points from port directions
+  // Bezier curve
   const bend=Math.max(50,Math.abs(tp.x-fp.x)*0.45,Math.abs(tp.y-fp.y)*0.45);
-  let bc1x=fp.x,bc1y=fp.y,bc2x=tp.x,bc2y=tp.y;
-  if(c.fromPort==='r')bc1x+=bend; else if(c.fromPort==='l')bc1x-=bend;
-  else if(c.fromPort==='b')bc1y+=bend; else bc1y-=bend;
-  if(c.toPort==='l')bc2x-=bend; else if(c.toPort==='r')bc2x+=bend;
-  else if(c.toPort==='t')bc2y-=bend; else bc2y+=bend;
+  let c1x=fp.x,c1y=fp.y,c2x=tp.x,c2y=tp.y;
+  if(c.fromPort==='r')c1x+=bend; else if(c.fromPort==='l')c1x-=bend;
+  else if(c.fromPort==='b')c1y+=bend; else c1y-=bend;
+  if(c.toPort==='l')c2x-=bend; else if(c.toPort==='r')c2x+=bend;
+  else if(c.toPort==='t')c2y-=bend; else c2y+=bend;
 
-  // Apply manual offsets if the user has dragged the control points
-  const c1x = bc1x + (c.cp1?.ox||0);
-  const c1y = bc1y + (c.cp1?.oy||0);
-  const c2x = bc2x + (c.cp2?.ox||0);
-  const c2y = bc2y + (c.cp2?.oy||0);
-
-  return{
-    d:`M${fp.x},${fp.y} C${c1x},${c1y} ${c2x},${c2y} ${tp.x},${tp.y}`,
-    fp,tp,
-    cp1:{x:c1x,y:c1y}, cp2:{x:c2x,y:c2y},
-    // store base so drag can compute offset
-    bcp1:{x:bc1x,y:bc1y}, bcp2:{x:bc2x,y:bc2y}
-  };
+  // Obstacle-aware bow: if the straight line between the two ports would
+  // cut through another shape, push both control points sideways (away
+  // from the obstacle) so the curve arcs around it instead of through it.
+  const blocking=obstacles.filter(o=>segmentIntersectsRectApprox(fp.x,fp.y,tp.x,tp.y,o.x-6,o.y-6,o.w+12,o.h+12));
+  if(blocking.length){
+    const ddx=tp.x-fp.x, ddy=tp.y-fp.y;
+    const len=Math.hypot(ddx,ddy)||1;
+    const nx=-ddy/len, ny=ddx/len; // unit normal to the fp->tp line
+    let side=0;
+    blocking.forEach(o=>{
+      const ocx=o.x+o.w/2, ocy=o.y+o.h/2;
+      side += (ocx-fp.x)*ddy-(ocy-fp.y)*ddx;
+    });
+    const pushDir = side>=0 ? -1 : 1; // bow to the side opposite the obstacle(s)
+    const pushAmount = Math.max(40, bend*0.6);
+    c1x += nx*pushAmount*pushDir; c1y += ny*pushAmount*pushDir;
+    c2x += nx*pushAmount*pushDir; c2y += ny*pushAmount*pushDir;
+  }
+  return{d:`M${fp.x},${fp.y} C${c1x},${c1y} ${c2x},${c2y} ${tp.x},${tp.y}`,fp,tp};
 }
 
-function smartOrtho(fp,fport,tp,tport){
+function segmentIntersectsRectApprox(x1,y1,x2,y2,rx,ry,rw,rh,samples=14){
+  for(let i=0;i<=samples;i++){
+    const t=i/samples;
+    const x=x1+(x2-x1)*t, y=y1+(y2-y1)*t;
+    if(x>=rx&&x<=rx+rw&&y>=ry&&y<=ry+rh) return true;
+  }
+  return false;
+}
+
+// ---- Orthogonal routing helpers (point-list based, so we can test
+//      candidate routes for obstacle collisions before committing) ----
+function defaultOrthoPoints(fp,fport,tp,tport){
   const gap=20;
-  let d='';
   const fx=fp.x,fy=fp.y,tx=tp.x,ty=tp.y;
   const fv={r:[1,0],l:[-1,0],b:[0,1],t:[0,-1]}[fport];
   const tv={r:[1,0],l:[-1,0],b:[0,1],t:[0,-1]}[tport];
   const ex=fx+fv[0]*gap, ey=fy+fv[1]*gap;
   const nx=tx+tv[0]*gap, ny=ty+tv[1]*gap;
-
   if(fport==='r'||fport==='l'){
     if(tport==='l'||tport==='r'){
       const mx=(ex+nx)/2;
-      d=`M${fx},${fy} H${mx} V${ny} H${tx}`;
+      return[{x:fx,y:fy},{x:mx,y:fy},{x:mx,y:ny},{x:tx,y:ny}];
     }else{
-      d=`M${fx},${fy} H${nx} V${ty}`;
+      return[{x:fx,y:fy},{x:nx,y:fy},{x:nx,y:ty}];
     }
   }else{
     if(tport==='t'||tport==='b'){
       const my=(ey+ny)/2;
-      d=`M${fx},${fy} V${my} H${nx} V${ty}`;
+      return[{x:fx,y:fy},{x:fx,y:my},{x:nx,y:my},{x:nx,y:ty}];
     }else{
-      d=`M${fx},${fy} V${ny} H${tx}`;
+      return[{x:fx,y:fy},{x:fx,y:ny},{x:tx,y:ny}];
     }
   }
-  return{d};
+}
+function pointsToPath(pts){
+  let d=`M${pts[0].x},${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){
+    const prev=pts[i-1],cur=pts[i];
+    if(Math.abs(cur.x-prev.x)<0.01) d+=` V${cur.y}`;
+    else if(Math.abs(cur.y-prev.y)<0.01) d+=` H${cur.x}`;
+    else d+=` L${cur.x},${cur.y}`;
+  }
+  return d;
+}
+function pathSegRectHit(x1,y1,x2,y2,rx,ry,rw,rh){
+  if(Math.abs(y1-y2)<0.01){ // horizontal segment
+    const y=y1, xa=Math.min(x1,x2), xb=Math.max(x1,x2);
+    if(y<ry||y>ry+rh) return false;
+    return xb>=rx && xa<=rx+rw;
+  }else{ // vertical (orthogonal paths only ever produce H or V segments)
+    const x=x1, ya=Math.min(y1,y2), yb=Math.max(y1,y2);
+    if(x<rx||x>rx+rw) return false;
+    return yb>=ry && ya<=ry+rh;
+  }
+}
+function countOrthoCollisions(pts,obstacles,pad){
+  let n=0;
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i],b=pts[i+1];
+    obstacles.forEach(o=>{ if(pathSegRectHit(a.x,a.y,b.x,b.y,o.x-pad,o.y-pad,o.w+pad*2,o.h+pad*2)) n++; });
+  }
+  return n;
+}
+function orthoPathLength(pts){
+  let len=0;
+  for(let i=0;i<pts.length-1;i++) len+=Math.abs(pts[i+1].x-pts[i].x)+Math.abs(pts[i+1].y-pts[i].y);
+  return len;
+}
+function computeOrthoPathAvoiding(fp,fport,tp,tport,allObstacles){
+  const defPts=defaultOrthoPoints(fp,fport,tp,tport);
+  const PAD=10;
+  // cheap prefilter: only shapes near the path's bounding box can matter
+  const minX=Math.min(fp.x,tp.x)-PAD, maxX=Math.max(fp.x,tp.x)+PAD;
+  const minY=Math.min(fp.y,tp.y)-PAD, maxY=Math.max(fp.y,tp.y)+PAD;
+  const relevant=allObstacles.filter(o=>o.x<maxX&&o.x+o.w>minX&&o.y<maxY&&o.y+o.h>minY);
+  if(!relevant.length || countOrthoCollisions(defPts,relevant,PAD)===0){
+    return pointsToPath(defPts);
+  }
+  // Detour candidates: go around the combined bounding box of the
+  // obstacles that are actually in the way, via whichever side is cheapest.
+  const oMinX=Math.min(...relevant.map(o=>o.x))-14, oMaxX=Math.max(...relevant.map(o=>o.x+o.w))+14;
+  const oMinY=Math.min(...relevant.map(o=>o.y))-14, oMaxY=Math.max(...relevant.map(o=>o.y+o.h))+14;
+  const candidates=[
+    [{x:fp.x,y:fp.y},{x:fp.x,y:oMinY},{x:tp.x,y:oMinY},{x:tp.x,y:tp.y}], // via top
+    [{x:fp.x,y:fp.y},{x:fp.x,y:oMaxY},{x:tp.x,y:oMaxY},{x:tp.x,y:tp.y}], // via bottom
+    [{x:fp.x,y:fp.y},{x:oMinX,y:fp.y},{x:oMinX,y:tp.y},{x:tp.x,y:tp.y}], // via left
+    [{x:fp.x,y:fp.y},{x:oMaxX,y:fp.y},{x:oMaxX,y:tp.y},{x:tp.x,y:tp.y}], // via right
+  ];
+  let best=defPts, bestC=countOrthoCollisions(defPts,relevant,PAD), bestLen=orthoPathLength(defPts);
+  candidates.forEach(pts=>{
+    const cN=countOrthoCollisions(pts,relevant,PAD), len=orthoPathLength(pts);
+    if(cN<bestC || (cN===bestC && len<bestLen)){ best=pts; bestC=cN; bestLen=len; }
+  });
+  return pointsToPath(best);
 }
 
 function renderConn(c){
@@ -730,8 +1435,14 @@ function renderConn(c){
   const isSel=sel.has('c:'+c.id);
   const sk=isSel?'#f0d050':(c.color||'#5b8ef0');
   const sw=isSel?2.5:1.8;
+  let dimCls='';
+  if(focusGroupId!=null){
+    const fS=shapes.find(s=>s.id===c.from), tS=shapes.find(s=>s.id===c.to);
+    const involved=(fS&&fS.group===focusGroupId)||(tS&&tS.group===focusGroupId);
+    dimCls=involved?'':'conn-dim';
+  }
 
-  // Build/update dynamic arrowhead marker
+  // Build dynamic marker
   const mkrId='arr-'+c.id;
   let existMkr=svg.querySelector(`#${mkrId}`);
   if(!existMkr){
@@ -741,6 +1452,8 @@ function renderConn(c){
   }else{
     existMkr.querySelector('polygon').setAttribute('fill',isSel?'#f0d050':sk);
   }
+
+  const mkrStart=`url(#arr-start-${c.id})`;
   const arrow=c.arrow||'end';
   if(arrow==='both'){
     let existS=svg.querySelector(`#arr-start-${c.id}`);
@@ -753,270 +1466,37 @@ function renderConn(c){
     }
   }
 
-  const g=el('g',{'data-cid':c.id,cursor:'pointer'});
+  const g=el('g',{'data-cid':c.id,cursor:'pointer',class:dimCls});
 
-  // Wide transparent hit area
-  g.appendChild(el('path',{d,stroke:'transparent','stroke-width':'18',fill:'none'}));
+  // Hit area
+  g.appendChild(el('path',{d,stroke:'transparent','stroke-width':'14',fill:'none'}));
 
   // Visible path
-  g.appendChild(el('path',{d,stroke:sk,'stroke-width':sw,fill:'none',
+  const pathEl=el('path',{d,stroke:sk,'stroke-width':sw,fill:'none',
     'marker-end': arrow!=='none'?`url(#arr-${c.id})`:'',
     'marker-start': arrow==='both'?`url(#arr-start-${c.id})`:'',
     'stroke-dasharray':c.dash?'7,4':''
-  }));
+  });
+  g.appendChild(pathEl);
 
-  // Label — position at visual midpoint of the bezier curve (t=0.5)
-  let mx, my;
-  if(res.cp1 && res.cp2){
-    // Cubic bezier at t=0.5: B(0.5) = 0.125*P0 + 0.375*CP1 + 0.375*CP2 + 0.125*P3
-    mx = 0.125*fp.x + 0.375*res.cp1.x + 0.375*res.cp2.x + 0.125*tp.x;
-    my = 0.125*fp.y + 0.375*res.cp1.y + 0.375*res.cp2.y + 0.125*tp.y;
-  } else if(res.cp1){
-    // Quadratic bezier at t=0.5
-    mx = 0.25*fp.x + 0.5*res.cp1.x + 0.25*tp.x;
-    my = 0.25*fp.y + 0.5*res.cp1.y + 0.25*tp.y;
-  } else {
-    mx = (fp.x+tp.x)/2;
-    my = (fp.y+tp.y)/2;
-  }
+  // Midpoint label
   if(c.label){
+    // Find path midpoint more accurately
+    const mx=(fp.x+tp.x)/2,my=(fp.y+tp.y)/2;
     const lw=Math.max(c.label.length*6.5+12,30);
-    g.appendChild(el('rect',{x:mx-lw/2,y:my-9,width:lw,height:16,rx:3,
-      fill:'#1a1d24',stroke: isSel?'#f0d050':'#404a5c','stroke-width':1}));
-    g.appendChild(txt({x:mx,y:my+4,'text-anchor':'middle',
-      fill: isSel?'#f0d050':'#7e8ba3','font-size':'11','font-family':'Segoe UI,sans-serif'},c.label));
-  } else if(isSel){
-    // Show clickable "add label" hint when selected
-    g.appendChild(el('rect',{x:mx-24,y:my-8,width:48,height:14,rx:3,
-      fill:'#1a1d2488',stroke:'#f0d05055','stroke-width':1,'stroke-dasharray':'3,2'}));
-    g.appendChild(txt({x:mx,y:my+3,'text-anchor':'middle',
-      fill:'#f0d05066','font-size':'9','font-family':'Segoe UI,sans-serif'},'+ label'));
-  }
-
-  // ── Endpoint drag handles (only when selected) ──
-  if(isSel){
-    // FROM handle (green circle at start)
-    const fh=el('circle',{cx:fp.x,cy:fp.y,r:7,
-      fill:'#3dd68c40',stroke:'#3dd68c','stroke-width':2,cursor:'crosshair'});
-    fh.addEventListener('mousedown',ev=>{
-      ev.stopPropagation();
-      startConnEndpointDrag(ev, c, 'from');
-    });
-    g.appendChild(fh);
-
-    // TO handle (red circle at end)
-    const th=el('circle',{cx:tp.x,cy:tp.y,r:7,
-      fill:'#e8555540',stroke:'#e85555','stroke-width':2,cursor:'crosshair'});
-    th.addEventListener('mousedown',ev=>{
-      ev.stopPropagation();
-      startConnEndpointDrag(ev, c, 'to');
-    });
-    g.appendChild(th);
-
-    // ── Control point handles for curve style ──
-    const style = c.style||'curve';
-    if(style==='curve' && res.cp1 && res.cp2){
-      // Guide lines from endpoints to control points
-      g.appendChild(el('line',{x1:fp.x,y1:fp.y,x2:res.cp1.x,y2:res.cp1.y,
-        stroke:'#a06ef560','stroke-width':1,'stroke-dasharray':'4,3','pointer-events':'none'}));
-      g.appendChild(el('line',{x1:tp.x,y1:tp.y,x2:res.cp2.x,y2:res.cp2.y,
-        stroke:'#a06ef560','stroke-width':1,'stroke-dasharray':'4,3','pointer-events':'none'}));
-
-      // CP1 handle (diamond shape, near from-end)
-      const cp1h=el('rect',{
-        x:res.cp1.x-6,y:res.cp1.y-6,width:12,height:12,
-        fill:'#a06ef540',stroke:'#a06ef5','stroke-width':1.5,
-        cursor:'move',transform:`rotate(45,${res.cp1.x},${res.cp1.y})`
-      });
-      cp1h.addEventListener('mousedown',ev=>{
-        ev.stopPropagation();
-        startCpDrag(ev, c, 'cp1', res.bcp1);
-      });
-      g.appendChild(cp1h);
-
-      // CP2 handle (diamond shape, near to-end)
-      const cp2h=el('rect',{
-        x:res.cp2.x-6,y:res.cp2.y-6,width:12,height:12,
-        fill:'#a06ef540',stroke:'#a06ef5','stroke-width':1.5,
-        cursor:'move',transform:`rotate(45,${res.cp2.x},${res.cp2.y})`
-      });
-      cp2h.addEventListener('mousedown',ev=>{
-        ev.stopPropagation();
-        startCpDrag(ev, c, 'cp2', res.bcp2);
-      });
-      g.appendChild(cp2h);
-
-      // Reset button (small ↺ icon at midpoint) — only show if curve has been adjusted
-      if(c.cp1 || c.cp2){
-        const rmx=(fp.x+tp.x)/2, rmy=(fp.y+tp.y)/2;
-        const rb=el('g',{cursor:'pointer',transform:`translate(${rmx+18},${rmy-18})`});
-        rb.appendChild(el('circle',{r:9,fill:'#2a303c',stroke:'#a06ef5','stroke-width':1.5}));
-        const rt=el('text',{'text-anchor':'middle','dominant-baseline':'central',
-          fill:'#a06ef5','font-size':'11','font-family':'Segoe UI,sans-serif',
-          'pointer-events':'none'});
-        rt.textContent='↺';
-        rb.appendChild(rt);
-        rb.addEventListener('mousedown',ev=>{
-          ev.stopPropagation();
-          delete c.cp1; delete c.cp2;
-          pushH(); render();
-        });
-        g.appendChild(rb);
-      }
-    }
-
-    // Straight style: single midpoint control
-    if(style==='straight'){
-      const smx=(fp.x+tp.x)/2+(c.cp1?.ox||0);
-      const smy=(fp.y+tp.y)/2+(c.cp1?.oy||0);
-      const smh=el('circle',{cx:smx,cy:smy,r:6,
-        fill:'#a06ef540',stroke:'#a06ef5','stroke-width':1.5,cursor:'move'});
-      smh.addEventListener('mousedown',ev=>{
-        ev.stopPropagation();
-        startCpDrag(ev, c, 'cp1', {x:smx,y:smy}, true);
-      });
-      g.appendChild(smh);
-      if(c.cp1){
-        const rb=el('g',{cursor:'pointer',transform:`translate(${smx+16},${smy-16})`});
-        rb.appendChild(el('circle',{r:8,fill:'#2a303c',stroke:'#a06ef5','stroke-width':1.5}));
-        const rt=el('text',{'text-anchor':'middle','dominant-baseline':'central',
-          fill:'#a06ef5','font-size':'10','pointer-events':'none'});
-        rt.textContent='↺';
-        rb.appendChild(rt);
-        rb.addEventListener('mousedown',ev=>{
-          ev.stopPropagation();
-          delete c.cp1;
-          pushH(); render();
-        });
-        g.appendChild(rb);
-      }
-    }
+    g.appendChild(el('rect',{x:mx-lw/2,y:my-9,width:lw,height:16,rx:3,fill:'#1a1d24',stroke:'#404a5c','stroke-width':1}));
+    g.appendChild(txt({x:mx,y:my+4,'text-anchor':'middle',fill:'#7e8ba3','font-size':'11','font-family':'Segoe UI,sans-serif'},c.label));
   }
 
   g.addEventListener('mousedown',e=>onConnMD(e,c));
-  g.addEventListener('dblclick',e=>onConnDbl(e,c));
   return g;
 }
 
 // ===================================================================
-//  CONNECTION ENDPOINT DRAG  — re-route from/to port
-// ===================================================================
-function startConnEndpointDrag(e, c, end){
-  e.stopPropagation();
-  drag = {type:'conn-ep', conn:c, end};
-  // Show temp line from the FIXED end
-  const fixed = end==='from' ? 'to' : 'from';
-  const fixedShape = shapes.find(s=>s.id===c[fixed]);
-  const fixedPt = getPorts(fixedShape)[c[fixed+'Port']];
-  const p = svgPt(e);
-  const tl=el('line',{id:'tc',
-    x1:fixedPt.x,y1:fixedPt.y,x2:p.x,y2:p.y,
-    stroke:'#f0d050','stroke-width':'2','stroke-dasharray':'7,4','pointer-events':'none'});
-  gt.appendChild(tl);
-}
-
-// ===================================================================
-//  CONTROL POINT DRAG  — adjust bezier curve shape freely
-// ===================================================================
-function startCpDrag(e, c, cpKey, basePos, isOffset=false){
-  e.stopPropagation();
-  const p = svgPt(e);
-  drag = {
-    type: 'cp-drag',
-    conn: c,
-    cpKey,          // 'cp1' or 'cp2'
-    basePos,        // {x,y} of base control point in SVG space
-    isOffset,       // true for straight-line single mid-handle
-    startP: p,
-    prevOx: c[cpKey]?.ox || 0,
-    prevOy: c[cpKey]?.oy || 0,
-  };
-}
-// ===================================================================
-let connEditId = null;  // id of connection being label-edited
-
-function startConnLabelEdit(c){
-  // compute midpoint in screen coords
-  const res = connPath(c);
-  if(!res) return;
-  const {fp,tp} = res;
-  const mx = (fp.x+tp.x)/2, my = (fp.y+tp.y)/2;
-
-  const cwRect = cw.getBoundingClientRect();
-  const sx = Math.round(mx*zoom + panX + cwRect.left);
-  const sy = Math.round(my*zoom + panY + cwRect.top);
-
-  connEditId = c.id;
-
-  const ed = document.getElementById('inline-ed');
-  const ta = document.getElementById('inline-ta');
-
-  const minW = 120;
-  ed.style.left   = (sx - minW/2) + 'px';
-  ed.style.top    = (sy - 18) + 'px';
-  ed.style.width  = minW + 'px';
-  ed.style.height = '36px';
-  ed.style.display = 'block';
-
-  ta.style.fontSize   = '12px';
-  ta.style.lineHeight = '1.4';
-  ta.style.fontFamily = 'Segoe UI,system-ui,sans-serif';
-  ta.value = c.label || '';
-
-  ta.onkeydown = ev => {
-    ev.stopPropagation();
-    if(ev.key === 'Escape'){ closeConnLabelEdit(true); ev.preventDefault(); return; }
-    if(ev.key === 'Enter'){ closeConnLabelEdit(false); ev.preventDefault(); }
-  };
-  requestAnimationFrame(() => { ta.focus(); try{ ta.select(); }catch(e){} });
-}
-
-function closeConnLabelEdit(cancel=false){
-  const ed = document.getElementById('inline-ed');
-  const ta = document.getElementById('inline-ta');
-  if(connEditId !== null && !cancel){
-    const c = conns.find(c=>c.id===connEditId);
-    if(c){ c.label = ta.value; pushH(); }
-  }
-  connEditId = null;
-  ed.style.display = 'none';
-  ta.blur();
-  render(); syncProps();
-}
-
-function onConnMD(e,c){
-  e.stopPropagation();
-
-  // Close any open editors
-  if(editingId !== null) closeInlineEdit(false);
-  if(connEditId !== null) closeConnLabelEdit(false);
-
-  if(e.button===2){
-    sel.clear();sel.add('c:'+c.id);render();showCtx(e.clientX,e.clientY);return;
-  }
-
-  // Double-click detection for connection label edit
-  const now = Date.now();
-  const prev = _dblState['c:'+c.id] || 0;
-  _dblState['c:'+c.id] = now;
-  if(now - prev < 450){
-    _dblState['c:'+c.id] = 0;
-    sel.clear(); sel.add('c:'+c.id); render(); syncProps();
-    startConnLabelEdit(c);
-    return;
-  }
-
-  if(e.shiftKey){if(sel.has('c:'+c.id))sel.delete('c:'+c.id);else sel.add('c:'+c.id);}
-  else{sel.clear();sel.add('c:'+c.id);}
-  render(); syncProps();
-}
-
-function onConnDbl(e,c){
-  // Handled inside onConnMD via timing; this is a fallback
-  e.stopPropagation();
-}
+//  FULL RENDER
 // ===================================================================
 function render(){
+  // Clean up dynamic markers (keep base ones)
   svg.querySelectorAll('marker[id^="arr-"]').forEach(m=>{
     if(m.id==='arr'||m.id==='arr-sel') return;
     m.remove();
@@ -1026,6 +1506,7 @@ function render(){
   shapes.forEach(s=>gs.appendChild(renderShape(s)));
   document.getElementById('st-n').textContent=shapes.length;
   document.getElementById('st-sel').textContent=sel.size;
+  renderLegend();
   applyTx();
 }
 
@@ -1049,6 +1530,7 @@ cw.addEventListener('mousedown',e=>{
 
 document.addEventListener('mousemove',e=>{
   const p=svgPt(e);
+  lastMouseSvgPt=p;
   document.getElementById('st-xy').textContent=`${Math.round(p.x)},${Math.round(p.y)}`;
   if(!drag) return;
 
@@ -1057,7 +1539,20 @@ document.addEventListener('mousemove',e=>{
     applyTx(); return;
   }
   if(drag.type==='shape'){
-    const dx=p.x-drag.ox,dy=p.y-drag.oy;
+    let dx=p.x-drag.ox,dy=p.y-drag.oy;
+    // Smart alignment guides: snap the primary dragged shape against all
+    // other (non-selected) shapes' edges/centers, then apply the same
+    // delta to every shape in the current multi-selection.
+    const primary=drag.items[0];
+    const s0=primary && shapes.find(s=>s.id===primary.id);
+    if(s0){
+      const others=shapes.filter(s=>!drag.items.some(it=>it.id===s.id));
+      const threshold=ALIGN_SNAP_PX/zoom;
+      const {dx:snapDX,dy:snapDY,vGuides,hGuides}=computeAlignSnap(primary.ox+dx,primary.oy+dy,s0.w,s0.h,others,threshold);
+      dx+=snapDX; dy+=snapDY;
+      if(vGuides.length||hGuides.length) renderAlignGuides(vGuides,hGuides);
+      else clearAlignGuides();
+    }
     drag.items.forEach(({id,ox,oy})=>{
       const s=shapes.find(s=>s.id===id);
       if(s){s.x=Math.round(ox+dx);s.y=Math.round(oy+dy);}
@@ -1086,8 +1581,10 @@ document.addEventListener('mousemove',e=>{
     render(); return;
   }
   if(drag.type==='conn'){
+    // Update temp line AND highlight potential target ports
     const tl=document.getElementById('tc');
     if(tl){tl.setAttribute('x2',p.x);tl.setAttribute('y2',p.y);}
+    // Show ports on hovered shape
     const hov=shapes.find(s=>s.id!==drag.from&&p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h);
     gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
     if(hov){
@@ -1101,42 +1598,13 @@ document.addEventListener('mousemove',e=>{
       }
     }
   }
-  if(drag.type==='conn-ep'){
-    const tl=document.getElementById('tc');
-    if(tl){tl.setAttribute('x2',p.x);tl.setAttribute('y2',p.y);}
-    // Highlight ports on hovered shape (excluding the fixed end shape)
-    const fixedId = drag.end==='from' ? drag.conn.to : drag.conn.from;
-    const hov=shapes.find(s=>s.id!==fixedId&&p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h);
-    gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
-    if(hov){
-      const hovG=gs.querySelector(`[data-sid="${hov.id}"]`);
-      if(hovG){
-        const ps=getPorts(hov);
-        for(const[k,pt] of Object.entries(ps)){
-          const c=el('circle',{cx:pt.x,cy:pt.y,r:9,fill:'#f0d05040',stroke:'#f0d050','stroke-width':2.5,class:'hover-target port-hl','pointer-events':'none'});
-          hovG.appendChild(c);
-        }
-      }
-    }
-  }
-  if(drag.type==='cp-drag'){
-    const c = drag.conn;
-    const dx = p.x - drag.startP.x;
-    const dy = p.y - drag.startP.y;
-    c[drag.cpKey] = {
-      ox: drag.prevOx + dx,
-      oy: drag.prevOy + dy,
-    };
-    render(); // live preview while dragging
-    return;
-  }
 });
 
 document.addEventListener('mouseup',e=>{
   if(!drag) return;
   const d=drag; drag=null;
   if(d.type==='pan'){cw.className=tool==='hand'?'grab':tool==='connect'?'crosshair':''; return;}
-  if(d.type==='shape'){pushH(); render(); return;}
+  if(d.type==='shape'){clearAlignGuides(); pushH(); render(); return;}
   if(d.type==='resize'){pushH(); render(); return;}
   if(d.type==='selbox'){hideSelBox(); render(); syncProps(); return;}
   if(d.type==='conn'){
@@ -1151,119 +1619,86 @@ document.addEventListener('mouseup',e=>{
     }
     render();
   }
-  if(d.type==='conn-ep'){
-    gt.innerHTML='';
-    gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
-    const p=svgPt(e);
-    const c=d.conn;
-    // Exclude the fixed-end shape from being a target
-    const fixedId = d.end==='from' ? c.to : c.from;
-    const target=shapes.find(s=>s.id!==fixedId&&p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h);
-    if(target){
-      const port=nearestPort(target,p.x,p.y);
-      if(d.end==='from'){ c.from=target.id; c.fromPort=port; }
-      else              { c.to=target.id;   c.toPort=port;   }
-      // Reset control points when reconnecting — auto-compute fresh curve
-      delete c.cp1; delete c.cp2;
-      pushH();
-    }
-    render(); syncProps();
-  }
-  if(d.type==='cp-drag'){
-    pushH(); render(); syncProps();
-  }
 });
 
 // ===================================================================
 //  SHAPE MOUSE EVENTS
-//  KEY FIX: double-click detection lives HERE in mousedown,
-//  so stopPropagation doesn't kill it.
 // ===================================================================
-const _dblState = {}; // per-shape last-click timestamp
-
-function onShapeMD(e, s){
+function onShapeMD(e,s){
   e.stopPropagation();
-
-  // ── DOUBLE-CLICK DETECTION (left button + select tool only) ──
-  if(e.button === 0 && tool === 'select'){
-    const now = Date.now();
-    const prev = _dblState[s.id] || 0;
-    _dblState[s.id] = now;
-
-    if(now - prev < 450){
-      // Double-click! Reset so triple-click won't fire again.
-      _dblState[s.id] = 0;
-      // Commit any other in-progress edit
-      if(editingId !== null && editingId !== s.id) closeInlineEdit(false);
-      // Select shape and open editor
-      if(!sel.has(s.id)){ sel.clear(); sel.add(s.id); render(); syncProps(); }
-      startInlineEdit(s);
-      return; // don't start drag
-    }
-  }
-
-  // ── Close editor if clicking a DIFFERENT shape ──
+  // If currently editing a DIFFERENT shape, commit and close
   if(editingId !== null && editingId !== s.id){
-    closeInlineEdit(false);
+    if(editingDual) closeInlineEditDual(false); else closeInlineEdit(false);
   }
-
-  // ── Connect tool ──
-  if(tool === 'connect'){
-    const p = svgPt(e);
-    startConn(e, s.id, nearestPort(s, p.x, p.y));
-    return;
+  if(tool==='connect'){
+    const p=svgPt(e);
+    const k=nearestPort(s,p.x,p.y);
+    startConn(e,s.id,k); return;
   }
-
-  // ── Right-click context menu ──
-  if(e.button === 2){
-    if(!sel.has(s.id)){ sel.clear(); sel.add(s.id); render(); }
-    showCtx(e.clientX, e.clientY);
-    return;
+  if(e.button===2){
+    if(!sel.has(s.id)){sel.clear();sel.add(s.id);render();}
+    showCtx(e.clientX,e.clientY); return;
   }
+  if(e.button===0&&tool==='select'){
+    // Double-click is detected here (on mousedown), NOT on the 'click' event.
+    // Reason: select() below calls render(), which rebuilds this shape's DOM
+    // node. If detection relied on the subsequent 'click'/'dblclick' event,
+    // the browser's native click synthesis can fail to fire once the element
+    // that received mousedown has already been replaced in the DOM — mousedown
+    // itself is always reliable since it always targets the current live node.
+    const isDbl = !e.shiftKey && checkDoubleClick('s:'+s.id);
 
-  // ── Left click: select + drag setup ──
-  if(e.button === 0 && tool === 'select'){
-    if(e.shiftKey){ sel.has(s.id) ? sel.delete(s.id) : sel.add(s.id); }
-    else if(!sel.has(s.id)){ sel.clear(); sel.add(s.id); }
+    if(e.shiftKey){if(sel.has(s.id))sel.delete(s.id);else sel.add(s.id);}
+    else if(!sel.has(s.id)){sel.clear();sel.add(s.id);}
     render(); syncProps();
 
-    const p = svgPt(e);
-    const startX = e.clientX, startY = e.clientY;
-    const pendingItems = [...sel].filter(id => typeof id === 'number').map(id => {
-      const sh = shapes.find(s => s.id === id);
-      return { id, ox: sh.x, oy: sh.y };
+    if(isDbl){
+      if(s.type!=='image'){ if(s.useDual) startInlineEditDual(s); else startInlineEdit(s); }
+      return; // don't arm drag-tracking for a double-click
+    }
+
+    const p=svgPt(e);
+    // Store pending drag — only activate after mouse moves > 4px
+    const startX=e.clientX, startY=e.clientY;
+    const pendingItems=[...sel].filter(id=>typeof id==='number').map(id=>{
+      const sh=shapes.find(s=>s.id===id);
+      return{id,ox:sh.x,oy:sh.y};
     });
-    // Only activate drag after moving 4px (avoids eating single clicks)
-    const onMove = ev => {
-      if(Math.hypot(ev.clientX - startX, ev.clientY - startY) > 4){
-        drag = { type:'shape', ox:p.x, oy:p.y, items:pendingItems };
-        document.removeEventListener('mousemove', onMove);
-        document.removeEventListener('mouseup', onCancel);
+    const onMove=ev=>{
+      if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>4){
+        drag={type:'shape',ox:p.x,oy:p.y,items:pendingItems};
+        document.removeEventListener('mousemove',onMove);
+        document.removeEventListener('mouseup',onCancel);
       }
     };
-    const onCancel = () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onCancel);
+    const onCancel=()=>{
+      document.removeEventListener('mousemove',onMove);
+      document.removeEventListener('mouseup',onCancel);
     };
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onCancel);
+    document.addEventListener('mousemove',onMove);
+    document.addEventListener('mouseup',onCancel);
   }
 }
 
 function onConnMD(e,c){
   e.stopPropagation();
+  if(editingConnId !== null && editingConnId !== c.id) closeConnLabelEdit(false);
   if(e.button===2){
     sel.clear();sel.add('c:'+c.id);render();showCtx(e.clientX,e.clientY);return;
   }
+  // Same mousedown-based double-click detection as shapes (see comment above).
+  const isDbl = !e.shiftKey && checkDoubleClick('c:'+c.id);
+
   if(e.shiftKey){if(sel.has('c:'+c.id))sel.delete('c:'+c.id);else sel.add('c:'+c.id);}
   else{sel.clear();sel.add('c:'+c.id);}
   render(); syncProps();
+
+  if(isDbl) startConnLabelEdit(c);
 }
 
 function onConnDbl(e,c){
   e.stopPropagation();
-  const nt=prompt('Connection label (empty to remove):',c.label||'');
-  if(nt!==null){c.label=nt;pushH();render();}
+  startConnLabelEdit(c);
 }
 
 // ===================================================================
@@ -1273,10 +1708,62 @@ function startConn(e,fromId,fromPort){
   e.stopPropagation();
   const s=shapes.find(s=>s.id===fromId);
   const p=getPorts(s)[fromPort];
+  // Temp line
   const tl=el('line',{id:'tc',x1:p.x,y1:p.y,x2:p.x,y2:p.y,stroke:'#3dd68c','stroke-width':'2','stroke-dasharray':'7,4','pointer-events':'none'});
   gt.appendChild(tl);
   drag={type:'conn',from:fromId,fromPort};
 }
+
+// ===================================================================
+//  SMART ALIGNMENT GUIDES — Figma-style snap lines shown while dragging
+// ===================================================================
+const ALIGN_SNAP_PX=6; // snap threshold in screen pixels (converted to canvas units by /zoom)
+function computeAlignSnap(x,y,w,h,others,threshold){
+  const cx=x+w/2, cy=y+h/2, right=x+w, bottom=y+h;
+  let bestDX=0,bestDY=0,bestDXAbs=Infinity,bestDYAbs=Infinity;
+  others.forEach(o=>{
+    const ocx=o.x+o.w/2, oRight=o.x+o.w, ocy=o.y+o.h/2, oBottom=o.y+o.h;
+    [[x,o.x],[right,oRight],[cx,ocx],[x,oRight],[right,o.x]].forEach(([a,b])=>{
+      const d=b-a;
+      if(Math.abs(d)<=threshold && Math.abs(d)<bestDXAbs){bestDXAbs=Math.abs(d);bestDX=d;}
+    });
+    [[y,o.y],[bottom,oBottom],[cy,ocy],[y,oBottom],[bottom,o.y]].forEach(([a,b])=>{
+      const d=b-a;
+      if(Math.abs(d)<=threshold && Math.abs(d)<bestDYAbs){bestDYAbs=Math.abs(d);bestDY=d;}
+    });
+  });
+  const sx=x+(bestDXAbs<Infinity?bestDX:0), sRight=sx+w, sCx=sx+w/2;
+  const sy=y+(bestDYAbs<Infinity?bestDY:0), sBottom=sy+h, sCy=sy+h/2;
+  const vGuides=[], hGuides=[];
+  if(bestDXAbs<Infinity) others.forEach(o=>{
+    const oRight=o.x+o.w, ocx=o.x+o.w/2;
+    [o.x,oRight,ocx].forEach(v=>{
+      if(Math.abs(sx-v)<0.6||Math.abs(sRight-v)<0.6||Math.abs(sCx-v)<0.6) vGuides.push(v);
+    });
+  });
+  if(bestDYAbs<Infinity) others.forEach(o=>{
+    const oBottom=o.y+o.h, ocy=o.y+o.h/2;
+    [o.y,oBottom,ocy].forEach(v=>{
+      if(Math.abs(sy-v)<0.6||Math.abs(sBottom-v)<0.6||Math.abs(sCy-v)<0.6) hGuides.push(v);
+    });
+  });
+  return{
+    dx:bestDXAbs<Infinity?bestDX:0, dy:bestDYAbs<Infinity?bestDY:0,
+    vGuides:[...new Set(vGuides)], hGuides:[...new Set(hGuides)]
+  };
+}
+function renderAlignGuides(vGuides,hGuides){
+  gguides.innerHTML='';
+  const GL=6000; // long enough to span the canvas at any reasonable zoom/pan
+  const sw=Math.max(0.6,1/zoom);
+  vGuides.forEach(x=>{
+    gguides.appendChild(el('line',{x1:x,y1:-GL,x2:x,y2:GL,stroke:'#ff3b8d','stroke-width':sw,'stroke-dasharray':`${3/zoom},${3/zoom}`,'pointer-events':'none'}));
+  });
+  hGuides.forEach(y=>{
+    gguides.appendChild(el('line',{x1:-GL,y1:y,x2:GL,y2:y,stroke:'#ff3b8d','stroke-width':sw,'stroke-dasharray':`${3/zoom},${3/zoom}`,'pointer-events':'none'}));
+  });
+}
+function clearAlignGuides(){ gguides.innerHTML=''; }
 
 // ===================================================================
 //  RESIZE
@@ -1286,103 +1773,202 @@ function startResize(e,s,hx,hy){
 }
 
 // ===================================================================
-//  DRAG FROM PANEL
+//  DRAG FROM PANEL  — use event delegation so child SVGs don't block
 // ===================================================================
 document.getElementById('sp').addEventListener('dragstart',e=>{
   const item=e.target.closest('[data-type]');
   if(!item) return;
   e.dataTransfer.setData('stype', item.dataset.type);
 });
-document.querySelectorAll('.sp-it').forEach(it=>{
+document.querySelectorAll('.sp-it[data-type]').forEach(it=>{
   it.setAttribute('draggable','true');
 });
 cw.addEventListener('dragover',e=>e.preventDefault());
 cw.addEventListener('drop',e=>{
+  e.preventDefault();
+  // Image file(s) dropped directly from the OS
+  if(e.dataTransfer.files && e.dataTransfer.files.length){
+    const file=[...e.dataTransfer.files].find(f=>/^image\/(png|jpeg|jpg|gif|bmp)$/.test(f.type));
+    if(file){
+      const p=svgPt(e);
+      loadImageFileToShape(file,p.x,p.y);
+      return;
+    }
+  }
   const type=e.dataTransfer.getData('stype');
-  if(!type) return; e.preventDefault();
+  if(!type) return;
   const p=svgPt(e);
   addShape(type,p.x,p.y);
 });
 
 function addShape(type,cx,cy){
   const d=DEFS[type]||DEFS.process;
-  const s={id:idN++,type,x:Math.round(cx-d.w/2),y:Math.round(cy-d.h/2),w:d.w,h:d.h,text:d.text,fill:d.fill,stroke:d.stroke,fs:d.fs,ff:d.ff};
+  const s={id:idN++,type,x:Math.round(cx-d.w/2),y:Math.round(cy-d.h/2),w:d.w,h:d.h,text:d.text,fill:d.fill,stroke:d.stroke,fs:d.fs,opacity:1};
   shapes.push(s);
   sel.clear(); sel.add(s.id);
   pushH(); render(); syncProps();
+  return s;
+}
+
+// ===================================================================
+//  IMAGE SHAPES — insert / paste / drag-drop / replace
+// ===================================================================
+function pickImageFile(){ document.getElementById('image-in').click(); }
+
+function onImageFileChosen(e){
+  const f=e.target.files[0];
+  if(!f) return;
+  loadImageFileToShape(f, lastMouseSvgPt.x, lastMouseSvgPt.y);
+  e.target.value='';
+}
+
+function loadImageFileToShape(file,cx,cy){
+  if(!/^image\/(png|jpeg|jpg|gif|bmp)$/.test(file.type)){
+    toast('รองรับเฉพาะ JPG, PNG, GIF, BMP'); return;
+  }
+  const r=new FileReader();
+  r.onload=ev=>{
+    const dataUrl=ev.target.result;
+    const im=new Image();
+    im.onload=()=>{
+      let w=im.width, h=im.height;
+      const maxDim=260;
+      if(w>maxDim||h>maxDim){
+        const sc=maxDim/Math.max(w,h);
+        w=Math.round(w*sc); h=Math.round(h*sc);
+      }
+      const s={id:idN++,type:'image',x:Math.round(cx-w/2),y:Math.round(cy-h/2),w,h,
+        text:'',fill:'none',stroke:'#7e8ba3',fs:13,opacity:1,
+        img:dataUrl, imgFit:'contain', crop:{l:0,t:0,r:0,b:0}};
+      shapes.push(s);
+      sel.clear(); sel.add(s.id);
+      pushH(); render(); syncProps();
+      toast('เพิ่มรูปภาพแล้ว');
+    };
+    im.src=dataUrl;
+  };
+  r.readAsDataURL(file);
+}
+
+function replaceImage(){
+  const s=shapes.find(s=>sel.has(s.id)&&s.type==='image');
+  if(!s){toast('เลือกกล่องรูปภาพก่อน');return;}
+  const inp=document.createElement('input');
+  inp.type='file'; inp.accept='image/png,image/jpeg,image/gif,image/bmp';
+  inp.onchange=ev=>{
+    const f=ev.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=e2=>{ s.img=e2.target.result; pushH(); render(); toast('เปลี่ยนรูปภาพแล้ว'); };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+
+// Paste image directly from clipboard (Ctrl+V) onto canvas
+document.addEventListener('paste',e=>{
+  if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  const items=e.clipboardData?.items;
+  if(!items) return;
+  for(const it of items){
+    if(it.type && it.type.startsWith('image/')){
+      const file=it.getAsFile();
+      if(file){ loadImageFileToShape(file,lastMouseSvgPt.x,lastMouseSvgPt.y); e.preventDefault(); }
+      return;
+    }
+  }
+});
+
+function applyImgFit(){
+  const val=document.getElementById('pimg-fit').value;
+  shapes.filter(s=>sel.has(s.id)&&s.type==='image').forEach(s=>s.imgFit=val);
+  pushH(); render();
+}
+function applyImgCrop(){
+  const l=Math.max(0,Math.min(45,+document.getElementById('pimg-cl').value||0));
+  const t=Math.max(0,Math.min(45,+document.getElementById('pimg-ct').value||0));
+  const r=Math.max(0,Math.min(45,+document.getElementById('pimg-cr').value||0));
+  const b=Math.max(0,Math.min(45,+document.getElementById('pimg-cb').value||0));
+  shapes.filter(s=>sel.has(s.id)&&s.type==='image').forEach(s=>s.crop={l,t,r,b});
+  render();
+}
+
+// ===================================================================
+//  DOUBLE-CLICK DETECTION (mousedown-based — see onShapeMD for why)
+// ===================================================================
+let lastClickId = null, lastClickTime = 0;
+function checkDoubleClick(key){
+  const now = Date.now();
+  const isDbl = (lastClickId === key) && (now - lastClickTime < 450);
+  if(isDbl){ lastClickId = null; lastClickTime = 0; }
+  else { lastClickId = key; lastClickTime = now; }
+  return isDbl;
 }
 
 // ===================================================================
 //  INLINE TEXT EDITOR
-//  KEY FIX: window mousedown only closes when clicking OUTSIDE SVG shapes.
-//  Inside shapes, onShapeMD handles open/close transitions.
 // ===================================================================
-function startInlineEdit(s, initialChar = null){
-  // Already editing this shape? Just refocus
-  if(editingId === s.id){
-    document.getElementById('inline-ta').focus();
-    return;
-  }
-  editingId = s.id;
+function startInlineEdit(s){
+  // Hide editor if already open (don't call full closeInlineEdit to avoid render loop)
+  document.getElementById('inline-ed').style.display = 'none';
+  document.getElementById('inline-ed-dual').style.display = 'none';
+  editingId = s.id; editingDual = false;
+  editingOrigFs = s.fs || 13;
+  sel.clear(); sel.add(s.id);
+  render();
 
   const cwRect = cw.getBoundingClientRect();
   const sx = Math.round(s.x * zoom + panX + cwRect.left);
   const sy = Math.round(s.y * zoom + panY + cwRect.top);
   const sw = Math.max(80, Math.round(s.w * zoom));
-  const sh = Math.max(36, Math.round(s.h * zoom));
+  const sh = Math.max(36, Math.round(s.h * zoom)) + 30; // +room for the font-size control row
   const fs = Math.max(11, Math.round((s.fs || 13) * zoom));
 
   const ed = document.getElementById('inline-ed');
   const ta = document.getElementById('inline-ta');
 
+  // Set wrapper position
   ed.style.left    = sx + 'px';
   ed.style.top     = sy + 'px';
   ed.style.width   = sw + 'px';
   ed.style.height  = sh + 'px';
-  ed.style.display = 'block';
+  ed.style.display = 'flex';
 
+  // Set textarea style
   ta.style.fontSize   = fs + 'px';
   ta.style.lineHeight = '1.4';
-  ta.style.fontFamily = s.ff || 'Segoe UI,system-ui,sans-serif';
-
-  // type-to-edit: start with typed char; double-click/F2: show existing text
-  if(initialChar !== null){
-    ta.value = initialChar;
-  } else {
-    ta.value = s.text || '';
-  }
+  ta.value = s.text || '';
+  document.getElementById('ied-fs-val').textContent = (s.fs||13) + 'px';
 
   ta.onkeydown = ev => {
     ev.stopPropagation();
     if(ev.key === 'Escape'){
-      closeInlineEdit(true);   // cancel
+      closeInlineEdit(true);
       ev.preventDefault();
       return;
     }
     if(ev.key === 'Enter' && !ev.shiftKey && s.type !== 'text' && s.type !== 'note'){
-      closeInlineEdit(false);  // commit
+      closeInlineEdit(false);
       ev.preventDefault();
     }
   };
 
+  // Focus reliably
   requestAnimationFrame(() => {
     ta.focus();
-    if(initialChar !== null){
-      // cursor after the typed char
-      try { ta.setSelectionRange(1, 1); } catch(err){}
-    } else {
-      // select all so user can replace immediately
-      try { ta.select(); } catch(err){}
-    }
+    const len = ta.value.length;
+    try { ta.setSelectionRange(len, len); } catch(e){}
   });
 }
 
-function closeInlineEdit(cancel = false){
+function closeInlineEdit(cancel=false){
   const ed = document.getElementById('inline-ed');
   const ta = document.getElementById('inline-ta');
-  if(editingId !== null && !cancel){
+  if(editingId !== null){
     const s = shapes.find(s => s.id === editingId);
-    if(s){ s.text = ta.value; pushH(); }
+    if(s){
+      if(cancel){ s.fs = editingOrigFs; } // revert any live font-size tweak
+      else { s.text = ta.value; pushH(); }
+    }
   }
   editingId = null;
   ed.style.display = 'none';
@@ -1390,20 +1976,192 @@ function closeInlineEdit(cancel = false){
   render(); syncProps();
 }
 
-// Prevent editor textarea mousedown from bubbling to window
-document.getElementById('inline-ta').addEventListener('mousedown', e => {
-  e.stopPropagation();
+// ---- Font size +/- while editing (used by both single & dual popups) ----
+function adjustFontSize(delta){
+  const s = shapes.find(s => s.id === editingId);
+  if(!s) return;
+  s.fs = Math.max(7, Math.min(60, Math.round((s.fs||13) + delta)));
+  if(editingDual){
+    document.getElementById('inline-ta-title').style.fontSize = s.fs + 'px';
+    document.getElementById('inline-ta-sub').style.fontSize = Math.max(9, Math.round(s.fs*0.82)) + 'px';
+    document.getElementById('ied-dual-fs-val').textContent = s.fs + 'px';
+  } else {
+    document.getElementById('inline-ta').style.fontSize = s.fs + 'px';
+    document.getElementById('ied-fs-val').textContent = s.fs + 'px';
+  }
+  render(); // live-preview the shape behind the popup with the new size
+  const propsFs = document.getElementById('pfs');
+  if(propsFs && sel.has(s.id)) propsFs.value = s.fs;
+}
+
+// ---- DUAL TEXT (Title + Detail) inline editor — labeled popup ----
+function startInlineEditDual(s){
+  document.getElementById('inline-ed').style.display = 'none';
+  document.getElementById('inline-ed-dual').style.display = 'none';
+  editingId = s.id; editingDual = true;
+  editingOrigFs = s.fs || 13;
+  sel.clear(); sel.add(s.id);
+  render();
+
+  const cwRect = cw.getBoundingClientRect();
+  const shapeLeft = s.x * zoom + panX + cwRect.left;
+  const shapeTop = s.y * zoom + panY + cwRect.top;
+  const shapeRight = shapeLeft + s.w * zoom;
+  const shapeBottom = shapeTop + s.h * zoom;
+
+  const ed = document.getElementById('inline-ed-dual');
+  ed.style.display = 'flex';
+  // Fixed comfortable size (not cramped to the shape's own dimensions)
+  const popW = 270;
+  ed.style.width = popW + 'px';
+  ed.style.height = 'auto';
+
+  // Position just below-right of the shape, clamped to viewport
+  let left = Math.round(shapeLeft);
+  let top = Math.round(shapeBottom + 10);
+  const vw = window.innerWidth, vh = window.innerHeight;
+  if(left + popW > vw - 12) left = Math.max(12, vw - popW - 12);
+  if(left < 12) left = 12;
+  const estH = 300; // rough estimate before layout; clamp so it stays on screen
+  if(top + estH > vh - 12) top = Math.max(12, Math.round(shapeTop - estH - 10));
+  ed.style.left = left + 'px';
+  ed.style.top = top + 'px';
+
+  const taT = document.getElementById('inline-ta-title');
+  const taS = document.getElementById('inline-ta-sub');
+  taT.style.fontSize = (s.fs||13) + 'px';
+  taS.style.fontSize = Math.max(9, Math.round((s.fs||13)*0.82)) + 'px';
+  taT.value = s.title || '';
+  taS.value = s.subtitle || '';
+  document.getElementById('ied-dual-fs-val').textContent = (s.fs||13) + 'px';
+
+  const kd = ev => {
+    ev.stopPropagation();
+    if(ev.key === 'Escape'){ closeInlineEditDual(true); ev.preventDefault(); }
+  };
+  taT.onkeydown = kd; taS.onkeydown = kd;
+
+  requestAnimationFrame(() => {
+    taT.focus();
+    const len = taT.value.length;
+    try { taT.setSelectionRange(len, len); } catch(e){}
+  });
+}
+function closeInlineEditDual(cancel=false){
+  const ed = document.getElementById('inline-ed-dual');
+  const taT = document.getElementById('inline-ta-title');
+  const taS = document.getElementById('inline-ta-sub');
+  if(editingId !== null){
+    const s = shapes.find(s => s.id === editingId);
+    if(s){
+      if(cancel){ s.fs = editingOrigFs; } // revert any live font-size tweak
+      else {
+        s.title = taT.value; s.subtitle = taS.value;
+        s.text = [s.title, s.subtitle].filter(Boolean).join('\n');
+        pushH();
+      }
+    }
+  }
+  editingId = null; editingDual = false;
+  ed.style.display = 'none';
+  taT.blur(); taS.blur();
+  render(); syncProps();
+}
+document.getElementById('inline-ta-title').addEventListener('mousedown', e => e.stopPropagation());
+document.getElementById('inline-ta-sub').addEventListener('mousedown', e => e.stopPropagation());
+document.getElementById('inline-ed-dual').addEventListener('mousedown', e => e.stopPropagation());
+
+// ---- CONNECTION LABEL inline editor (replaces window.prompt, which can be
+//      blocked inside sandboxed preview frames) ----
+let editingConnId = null;
+function startConnLabelEdit(c){
+  closeInlineEdit(false); closeInlineEditDual(false);
+  editingConnId = c.id;
+  sel.clear(); sel.add('c:'+c.id); render(); syncProps();
+
+  const res = connPath(c);
+  const r = svg.getBoundingClientRect();
+  let mx = r.left, my = r.top;
+  if(res){
+    mx = r.left + (res.fp.x + res.tp.x) / 2 * zoom + panX;
+    my = r.top + (res.fp.y + res.tp.y) / 2 * zoom + panY;
+  }
+  const ed = document.getElementById('inline-ed-conn');
+  const popW = 230;
+  let left = Math.round(mx - popW / 2);
+  let top = Math.round(my + 14);
+  const vw = window.innerWidth, vh = window.innerHeight;
+  if(left + popW > vw - 12) left = vw - popW - 12;
+  if(left < 12) left = 12;
+  if(top + 110 > vh - 12) top = Math.max(12, Math.round(my - 124));
+  ed.style.left = left + 'px';
+  ed.style.top = top + 'px';
+  ed.style.display = 'flex';
+
+  const inp = document.getElementById('inline-conn-input');
+  inp.value = c.label || '';
+  inp.onkeydown = ev => {
+    ev.stopPropagation();
+    if(ev.key === 'Escape'){ closeConnLabelEdit(true); ev.preventDefault(); }
+    if(ev.key === 'Enter'){ closeConnLabelEdit(false); ev.preventDefault(); }
+  };
+  requestAnimationFrame(() => { inp.focus(); inp.select(); });
+}
+function closeConnLabelEdit(cancel){
+  const ed = document.getElementById('inline-ed-conn');
+  const inp = document.getElementById('inline-conn-input');
+  if(editingConnId !== null && !cancel){
+    const c = conns.find(c => c.id === editingConnId);
+    if(c){ c.label = inp.value; pushH(); }
+  }
+  editingConnId = null;
+  ed.style.display = 'none';
+  inp.blur();
+  render();
+}
+document.getElementById('inline-ed-conn').addEventListener('mousedown', e => e.stopPropagation());
+
+function applyTextMode(){
+  const on = document.getElementById('pdual-toggle').checked;
+  const selS = shapes.filter(s => sel.has(s.id));
+  selS.forEach(s => {
+    if(on && !s.useDual){
+      const lines = (s.text || '').split('\n');
+      s.title = lines[0] || '';
+      s.subtitle = lines.slice(1).join('\n') || '';
+      s.useDual = true;
+    } else if(!on && s.useDual){
+      s.text = [s.title, s.subtitle].filter(Boolean).join('\n');
+      s.useDual = false;
+    }
+  });
+  pushH(); render(); syncProps();
+}
+function applyDualFields(){
+  const title = document.getElementById('pdual-title').value;
+  const sub = document.getElementById('pdual-sub').value;
+  const selS = shapes.filter(s => sel.has(s.id) && s.useDual);
+  selS.forEach(s => {
+    s.title = title; s.subtitle = sub;
+    s.text = [title, sub].filter(Boolean).join('\n');
+  });
+  render();
+}
+['pdual-title','pdual-sub'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('blur', pushH);
 });
 
-// Window mousedown: close editor ONLY when clicking outside the SVG shapes area
-// (clicks on shapes are handled by onShapeMD which does its own close+open logic)
+// Clicking outside editor → commit. Use bubble phase (NOT capture)
+// so stopPropagation from shape clicks does not interfere
+document.getElementById('inline-ta').addEventListener('mousedown', e => {
+  e.stopPropagation(); // prevent canvas handler from closing editor
+});
+
 window.addEventListener('mousedown', e => {
-  if(e.target.closest('#inline-ed')) return; // inside editor — ignore
-  if(editingId !== null){
-    if(e.target.closest('[data-sid]')) return; // shape click — onShapeMD handles
-    closeInlineEdit(false);
+  if(editingId !== null && !e.target.closest('#inline-ed') && !e.target.closest('#inline-ed-dual')){
+    if(editingDual) closeInlineEditDual(false); else closeInlineEdit(false);
   }
-  if(connEditId !== null){
+  if(editingConnId !== null && !e.target.closest('#inline-ed-conn')){
     closeConnLabelEdit(false);
   }
 });
@@ -1470,7 +2228,11 @@ function deleteSelected(){
 }
 function clearAll(){
   if(shapes.length&&!confirm('Clear canvas and start new diagram?'))return;
-  shapes=[];conns=[];sel.clear();idN=1; pushH(); render(); syncProps();
+  shapes=[];conns=[];sel.clear();idN=1;
+  groups=[];focusGroupId=null;gIdN=1;
+  pages=[{id:1,name:'Page 1',shapes,conns,groups,parentPageId:null}];
+  currentPageId=1; pageIdN=2;
+  pushH(); render(); syncProps(); renderGroupsPanel(); renderPageTabs();
 }
 
 // ===================================================================
@@ -1532,14 +2294,14 @@ function doPaste(){
 function copyStyle(){
   const s=shapes.find(s=>sel.has(s.id));
   if(!s){toast('No shape selected');return;}
-  copiedStyle={fill:s.fill,stroke:s.stroke,fs:s.fs,ff:s.ff};
+  copiedStyle={fill:s.fill,stroke:s.stroke,fs:s.fs};
   toast('Style copied!');
 }
 function pasteStyle(){
   if(!copiedStyle){toast('Copy a style first');return;}
   const ss=shapes.filter(s=>sel.has(s.id));
   if(!ss.length) return;
-  ss.forEach(s=>{s.fill=copiedStyle.fill;s.stroke=copiedStyle.stroke;s.fs=copiedStyle.fs;s.ff=copiedStyle.ff;});
+  ss.forEach(s=>{s.fill=copiedStyle.fill;s.stroke=copiedStyle.stroke;s.fs=copiedStyle.fs;});
   pushH(); render(); syncProps();
   toast('Style pasted!');
 }
@@ -1561,6 +2323,190 @@ function sendBack(){
 }
 
 // ===================================================================
+//  RESPONSIBLE GROUPS (TEAMS) — flow-by-owner mode
+// ===================================================================
+function nextGroupCode(g){ g.counter=(g.counter||0)+1; return g.code+g.counter; }
+
+function renumberGroup(g){
+  const mine=shapes.filter(s=>s.group===g.id).sort((a,b)=>a.x-b.x||a.y-b.y);
+  let c=0;
+  mine.forEach(s=>{c++; s.gcode=g.code+c;});
+  g.counter=c;
+  render();
+}
+
+function addGroup(){
+  const color=document.getElementById('gp-new-color').value;
+  let code=(document.getElementById('gp-new-code').value||'').trim().toUpperCase();
+  const label=(document.getElementById('gp-new-label').value||'').trim();
+  if(!label){toast('ใส่ชื่อกลุ่มก่อน');return;}
+  if(!code) code=label.slice(0,1).toUpperCase();
+  if(groups.some(g=>g.code===code)){toast('รหัสกลุ่มนี้ถูกใช้แล้ว');return;}
+  groups.push({id:gIdN++,code,label,color,counter:0,textColor:'#ffffff'});
+  document.getElementById('gp-new-label').value='';
+  document.getElementById('gp-new-code').value='';
+  pushH(); renderLegend(); renderGroupsPanel(); syncProps();
+  toast('เพิ่มกลุ่ม '+label+' แล้ว');
+}
+function deleteGroup(id){
+  shapes.forEach(s=>{if(s.group===id){s.group=null;s.gcode='';}});
+  groups=groups.filter(g=>g.id!==id);
+  if(focusGroupId===id) setFocusGroup(null);
+  pushH(); render(); renderLegend(); renderGroupsPanel(); syncProps();
+}
+function updateGroupField(id,field,val){
+  const g=groups.find(g=>g.id===id); if(!g) return;
+  if(field==='code'){
+    const nv=(val||'').trim().toUpperCase()||g.code;
+    g.code=nv; renumberGroup(g);
+  }else g[field]=val;
+  pushH(); render(); renderLegend(); renderGroupsPanel();
+}
+function toggleGroupTextColorEdit(id){
+  const row=document.querySelector(`.gp-row[data-gid="${id}"]`);
+  if(!row) return;
+  const picker=row.querySelector('.gp-textcolor');
+  if(picker) picker.style.display = picker.style.display==='none' ? 'inline-block' : 'none';
+}
+
+function renderLegend(){
+  const el2=document.getElementById('legend-mini');
+  if(!el2) return;
+  el2.innerHTML='';
+  groups.forEach(g=>{
+    const d=document.createElement('div');
+    d.className='legend-dot'+(focusGroupId===g.id?' active':'');
+    d.style.background=g.color;
+    d.style.color=g.textColor||'#fff';
+    d.textContent=g.code;
+    d.title=g.label+' — คลิกเพื่อโฟกัสเฉพาะกลุ่มนี้';
+    d.onclick=()=>setFocusGroup(focusGroupId===g.id?null:g.id);
+    el2.appendChild(d);
+  });
+}
+
+function renderGroupsPanel(){
+  const list=document.getElementById('gp-list');
+  if(!list) return;
+  if(!groups.length){
+    list.innerHTML='<div class="gf-empty">ยังไม่มีกลุ่ม — เพิ่มด้านล่างได้เลย</div>';
+    return;
+  }
+  list.innerHTML='';
+  groups.forEach(g=>{
+    const count=shapes.filter(s=>s.group===g.id).length;
+    const row=document.createElement('div');
+    row.className='gp-row';
+    row.setAttribute('data-gid',g.id);
+    row.innerHTML=`
+      <input type="color" value="${g.color}">
+      <input type="text" class="gp-code" value="${g.code}" maxlength="3">
+      <input type="text" class="gp-label" value="${(g.label||'').replace(/"/g,'&quot;')}">
+      <span class="gp-count">${count}</span>
+      <button class="gp-textedit" title="ขอแก้ไขสีตัวอักษร badge">🎨</button>
+      <input type="color" class="gp-textcolor" value="${g.textColor||'#ffffff'}" style="display:none">
+      <button title="เรียงรหัสใหม่ (renumber)">🔢</button>
+      <button class="gp-del" title="ลบกลุ่ม">✕</button>
+    `;
+    const inputs=row.querySelectorAll('input[type=color], input[type=text]');
+    // order: color, code, label, textcolor
+    const colorIn=row.querySelector('input[type=color]:not(.gp-textcolor)');
+    const codeIn=row.querySelector('.gp-code');
+    const labelIn=row.querySelector('.gp-label');
+    const textColorIn=row.querySelector('.gp-textcolor');
+    colorIn.onchange=e=>updateGroupField(g.id,'color',e.target.value);
+    codeIn.onchange=e=>updateGroupField(g.id,'code',e.target.value);
+    labelIn.onchange=e=>updateGroupField(g.id,'label',e.target.value);
+    textColorIn.onchange=e=>updateGroupField(g.id,'textColor',e.target.value);
+    const btns=row.querySelectorAll('button');
+    btns[0].onclick=()=>toggleGroupTextColorEdit(g.id); // 🎨 request edit toggle
+    btns[1].onclick=()=>renumberGroup(g); // 🔢
+    btns[2].onclick=()=>deleteGroup(g.id); // ✕
+    list.appendChild(row);
+  });
+}
+
+function toggleGroupsPanel(e){
+  e.stopPropagation();
+  const p=document.getElementById('groups-panel');
+  const willShow=!p.classList.contains('show');
+  closeCtx();
+  if(willShow){
+    const btn=document.getElementById('btn-groups');
+    const r=btn.getBoundingClientRect();
+    p.style.left=Math.min(r.left,window.innerWidth-282)+'px';
+    p.style.top=(r.bottom+6)+'px';
+    renderGroupsPanel();
+    p.classList.add('show');
+  }else p.classList.remove('show');
+}
+document.addEventListener('mousedown',e=>{
+  const p=document.getElementById('groups-panel');
+  if(p&&p.classList.contains('show')&&!e.target.closest('#groups-panel')&&!e.target.closest('#btn-groups')) p.classList.remove('show');
+});
+
+function setFocusGroup(id){
+  focusGroupId=id;
+  renderLegend();
+  render();
+  syncProps();
+}
+
+function buildGroupSelect(selS){
+  const sel2=document.getElementById('pshape-group');
+  const codeEl=document.getElementById('pshape-code');
+  if(!sel2) return;
+  const common=selS.length===1?selS[0].group:undefined;
+  sel2.innerHTML='<option value="">— No group —</option>'+groups.map(g=>`<option value="${g.id}">${g.code} · ${g.label}</option>`).join('');
+  sel2.value=(common!=null)?String(common):'';
+  if(selS.length===1&&selS[0].group!=null){
+    const g=groups.find(gg=>gg.id===selS[0].group);
+    codeEl.textContent=g?('Code: '+(selS[0].gcode||g.code)):'';
+  }else codeEl.textContent=selS.length>1?'(mixed / set for all selected)':'';
+}
+function applyShapeGroup(){
+  const val=document.getElementById('pshape-group').value;
+  const selS=shapes.filter(s=>sel.has(s.id));
+  const gid=val===''?null:+val;
+  selS.forEach(s=>{
+    if(s.group!==gid){
+      s.group=gid;
+      if(gid!=null){const g=groups.find(gg=>gg.id===gid); s.gcode=g?nextGroupCode(g):'';}
+      else s.gcode='';
+    }
+  });
+  pushH(); render(); syncProps(); renderGroupsPanel();
+}
+
+function renderGroupFlowPanel(){
+  const box=document.getElementById('pp-groupflow');
+  const empty=document.getElementById('pp-empty');
+  if(focusGroupId==null||sel.size){ box.style.display='none'; box.innerHTML=''; if(!sel.size) empty.style.display='block'; return; }
+  const g=groups.find(gg=>gg.id===focusGroupId);
+  if(!g){ box.style.display='none'; box.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  box.style.display='block';
+  const mine=shapes.filter(s=>s.group===focusGroupId).sort((a,b)=>(a.gcode||'').localeCompare(b.gcode||'',undefined,{numeric:true}));
+  let html=`<div class="gf-box"><div class="gf-title"><span class="gf-swatch" style="background:${g.color}"></span>${escHtml(g.label)} (${mine.length})</div>`;
+  if(!mine.length) html+='<div class="gf-empty">กลุ่มนี้ยังไม่มีกล่อง — เลือกกล่องแล้วกำหนดกลุ่มในแผงด้านขวา</div>';
+  mine.forEach(s=>{
+    const incoming=conns.filter(c=>c.to===s.id).map(c=>shapes.find(x=>x.id===c.from)).filter(Boolean);
+    const outgoing=conns.filter(c=>c.from===s.id).map(c=>shapes.find(x=>x.id===c.to)).filter(Boolean);
+    html+=`<div class="gf-step"><b>${escHtml(s.gcode||g.code)}</b>${escHtml(s.text||'(no label)')}`;
+    if(incoming.length||outgoing.length){
+      html+='<div class="gf-flow">';
+      if(incoming.length) html+='⬅ from: '+incoming.map(x=>escHtml(x.text||x.type)).join(', ')+'<br>';
+      if(outgoing.length) html+='➡ to: '+outgoing.map(x=>escHtml(x.text||x.type)).join(', ');
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  html+=`<button class="gf-clear" onclick="setFocusGroup(null)">✕ Clear focus / ล้างโฟกัส</button></div>`;
+  box.innerHTML=html;
+}
+function escHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+// ===================================================================
 //  PROPERTIES PANEL
 // ===================================================================
 function syncProps(){
@@ -1571,9 +2517,12 @@ function syncProps(){
   const connDiv=document.getElementById('pp-conn');
 
   if(!selS.length&&!selC.length){
-    isEmpty.style.display='block'; shapeDiv.style.display='none'; connDiv.style.display='none'; return;
+    shapeDiv.style.display='none'; connDiv.style.display='none';
+    renderGroupFlowPanel();
+    return;
   }
   isEmpty.style.display='none';
+  document.getElementById('pp-groupflow').style.display='none';
 
   if(selS.length){
     shapeDiv.style.display='block'; connDiv.style.display='none';
@@ -1583,10 +2532,36 @@ function syncProps(){
     document.getElementById('pw').value=Math.round(s.w);
     document.getElementById('ph2').value=Math.round(s.h);
     document.getElementById('pfs').value=s.fs||13;
+    document.getElementById('pls').value=s.lineSpacing||1.35;
+    document.getElementById('pdual-toggle').checked=!!s.useDual;
+    const pdualFields=document.getElementById('pdual-fields');
+    if(s.useDual){
+      pdualFields.style.display='flex';
+      document.getElementById('pdual-title').value=s.title||'';
+      document.getElementById('pdual-sub').value=s.subtitle||'';
+    }else{
+      pdualFields.style.display='none';
+    }
+    const op=Math.round(((s.opacity===undefined?1:s.opacity))*100);
+    document.getElementById('popacity').value=op;
+    document.getElementById('popacity-val').textContent=op+'%';
+    const isImg = selS.every(x=>x.type==='image');
+    document.getElementById('pp-image').style.display = isImg ? 'flex' : 'none';
+    document.getElementById('pp-style').style.display = isImg ? 'none' : 'flex';
+    if(isImg){
+      document.getElementById('pimg-fit').value=s.imgFit||'contain';
+      document.getElementById('pimg-cl').value=(s.crop&&s.crop.l)||0;
+      document.getElementById('pimg-ct').value=(s.crop&&s.crop.t)||0;
+      document.getElementById('pimg-cr').value=(s.crop&&s.crop.r)||0;
+      document.getElementById('pimg-cb').value=(s.crop&&s.crop.b)||0;
+    }
     buildFills(s.fill,selS);
     buildStrokes(s.stroke,selS);
     buildMetallic(selS);
-    buildFonts(s.ff||'Segoe UI,system-ui,sans-serif', selS);
+    buildGroupSelect(selS);
+    buildPageLinkSelect(selS);
+    document.getElementById('pfont').value=s.fontFamily||"'Segoe UI',system-ui,sans-serif";
+    buildFontColors(s.fontColor||'#dde3f0',selS);
   }else{
     shapeDiv.style.display='none'; connDiv.style.display='block';
     const c=selC[0];
@@ -1601,33 +2576,71 @@ function syncProps(){
 function buildFills(current,selS){
   const el2=document.getElementById('pp-fills');
   el2.innerHTML='';
-  FILLS.forEach(c=>{
+  const mainCount=1+5; // 'none' + 5 pastel presets
+  const all=[...FILLS,...customFills];
+  all.forEach((c,idx)=>{
+    const wrap=document.createElement('div');
+    wrap.className='cd-wrap';
     const d=document.createElement('div');
     d.className='cd'+(c===current?' on':'')+(c==='none'?' no-col':'');
     d.style.background=c==='none'?'':c;
     d.title=c==='none'?'Transparent':c;
+    if(c==='#ffffff') d.style.border='1px solid #55607a';
     d.onclick=()=>{selS.forEach(s=>s.fill=c);pushH();render();buildFills(c,selS);};
-    el2.appendChild(d);
+    wrap.appendChild(d);
+    if(idx>=mainCount){ // custom swatch — removable
+      const rm=document.createElement('button');
+      rm.type='button'; rm.className='cd-rm'; rm.textContent='×'; rm.title='ลบสีนี้';
+      rm.onclick=(ev)=>{ev.stopPropagation();customFills=customFills.filter(x=>x!==c);pushH();buildFills(current,selS);};
+      wrap.appendChild(rm);
+    }
+    el2.appendChild(wrap);
   });
   document.getElementById('fill-custom').value=current==='none'?'#000000':current;
 }
 function buildStrokes(current,selS){
   const el2=document.getElementById('pp-strokes');
   el2.innerHTML='';
-  STROKES.forEach(c=>{
+  const mainCount=1+5; // 'none' + 5 dark-tone presets
+  const all=[...STROKES,...customStrokes];
+  all.forEach((c,idx)=>{
+    const wrap=document.createElement('div');
+    wrap.className='cd-wrap';
     const d=document.createElement('div');
     d.className='cd'+(c===current?' on':'')+(c==='none'?' no-col':'');
     if(c!=='none')d.style.background=c;
     d.title=c==='none'?'None':c;
-    if(['#ffd700','#c0c0c0','#e8e8e8'].includes(c)){
-      d.style.background=`linear-gradient(135deg,${c}88,${c},${c}88)`;
-    }
+    if(c==='#ffffff'||c==='#000000') d.style.border='1px solid #55607a';
     d.onclick=()=>{selS.forEach(s=>s.stroke=c);pushH();render();buildStrokes(c,selS);};
-    el2.appendChild(d);
+    wrap.appendChild(d);
+    if(idx>=mainCount){
+      const rm=document.createElement('button');
+      rm.type='button'; rm.className='cd-rm'; rm.textContent='×'; rm.title='ลบสีนี้';
+      rm.onclick=(ev)=>{ev.stopPropagation();customStrokes=customStrokes.filter(x=>x!==c);pushH();buildStrokes(current,selS);};
+      wrap.appendChild(rm);
+    }
+    el2.appendChild(wrap);
   });
   document.getElementById('stroke-custom').value=current==='none'?'#ffffff':current;
 }
+function buildFontColors(current,selS){
+  const el2=document.getElementById('pp-fontcolors');
+  if(!el2) return;
+  el2.innerHTML='';
+  FONT_COLORS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='cd'+(c===current?' on':'');
+    d.style.background=c;
+    if(c==='#ffffff'||c==='#111318') d.style.border='1px solid #55607a';
+    d.title=c;
+    d.onclick=()=>{selS.forEach(s=>s.fontColor=c);pushH();render();buildFontColors(c,selS);};
+    el2.appendChild(d);
+  });
+  const fc=document.getElementById('fontcolor-custom');
+  if(fc) fc.value=current||'#dde3f0';
+}
 function buildMetallic(selS){
+  // Add metallic/neon presets inline
   let metWrap=document.getElementById('pp-metallic');
   if(!metWrap){
     metWrap=document.createElement('div');
@@ -1635,6 +2648,7 @@ function buildMetallic(selS){
     metWrap.className='ps';
     metWrap.innerHTML='<div class="ph">Metallic / Neon Presets</div><div id="met-btns" style="display:flex;flex-wrap:wrap;gap:4px"></div>';
     document.getElementById('pp-style').after(metWrap);
+    initCollapsibleSections(); // wire up collapse for this dynamically-added section too
   }
   const btsEl=document.getElementById('met-btns');
   btsEl.innerHTML='';
@@ -1647,24 +2661,6 @@ function buildMetallic(selS){
       pushH();render();syncProps();
     };
     btsEl.appendChild(btn);
-  });
-}
-
-function buildFonts(current, selS){
-  const el2 = document.getElementById('pp-font-grid');
-  if(!el2) return;
-  el2.innerHTML = '';
-  FONTS.forEach(([label, ff]) => {
-    const btn = document.createElement('button');
-    btn.className = 'font-btn' + (current === ff ? ' on' : '');
-    btn.textContent = label;
-    btn.style.fontFamily = ff;
-    btn.title = ff;
-    btn.onclick = () => {
-      selS.forEach(s => s.ff = ff);
-      pushH(); render(); buildFonts(ff, selS);
-    };
-    el2.appendChild(btn);
   });
 }
 
@@ -1694,15 +2690,45 @@ function applyFS(){
   const fs=Math.max(7,Math.min(60,+document.getElementById('pfs').value));
   shapes.filter(s=>sel.has(s.id)).forEach(s=>s.fs=fs); render();
 }
+function applyLineSpacing(){
+  const ls=Math.max(0.8,Math.min(3,+document.getElementById('pls').value||1.35));
+  shapes.filter(s=>sel.has(s.id)).forEach(s=>s.lineSpacing=ls); render();
+}
+function applyOpacity(){
+  const v=+document.getElementById('popacity').value;
+  document.getElementById('popacity-val').textContent=v+'%';
+  shapes.filter(s=>sel.has(s.id)).forEach(s=>s.opacity=v/100);
+  render();
+}
 function applyCustomFill(){
   const c=document.getElementById('fill-custom').value;
   const selS=shapes.filter(s=>sel.has(s.id));
-  selS.forEach(s=>s.fill=c); pushH(); render(); buildFills(c,selS);
+  selS.forEach(s=>s.fill=c);
+  if(!FILLS.includes(c)&&!customFills.includes(c)){
+    if(customFills.length<3) customFills.push(c);
+    else toast('เต็มแล้ว (สูงสุด 3 สี custom) — ลบสีเดิมก่อน (กด ×)');
+  }
+  pushH(); render(); buildFills(c,selS);
 }
 function applyCustomStroke(){
   const c=document.getElementById('stroke-custom').value;
   const selS=shapes.filter(s=>sel.has(s.id));
-  selS.forEach(s=>s.stroke=c); pushH(); render(); buildStrokes(c,selS);
+  selS.forEach(s=>s.stroke=c);
+  if(!STROKES.includes(c)&&!customStrokes.includes(c)){
+    if(customStrokes.length<3) customStrokes.push(c);
+    else toast('เต็มแล้ว (สูงสุด 3 สี custom) — ลบสีเดิมก่อน (กด ×)');
+  }
+  pushH(); render(); buildStrokes(c,selS);
+}
+function applyFontFamily(){
+  const ff=document.getElementById('pfont').value;
+  shapes.filter(s=>sel.has(s.id)).forEach(s=>s.fontFamily=ff);
+  pushH(); render();
+}
+function applyCustomFontColor(){
+  const c=document.getElementById('fontcolor-custom').value;
+  const selS=shapes.filter(s=>sel.has(s.id));
+  selS.forEach(s=>s.fontColor=c); pushH(); render(); buildFontColors(c,selS);
 }
 function applyConnType(){
   const style=document.getElementById('conn-type').value;
@@ -1726,7 +2752,7 @@ function applyConnColorCustom(){
   selC.forEach(c=>c.color=color); pushH(); render(); buildConnColors(color,selC);
 }
 
-['px','py','pw','ph2','pfs'].forEach(id=>{
+['px','py','pw','ph2','pfs','pls'].forEach(id=>{
   document.getElementById(id)?.addEventListener('blur',pushH);
 });
 
@@ -1744,7 +2770,7 @@ function ctxAct(a){
   closeCtx();
   if(a==='edit'){
     const s=shapes.find(s=>sel.has(s.id));
-    if(s) startInlineEdit(s);
+    if(s){ if(s.useDual) startInlineEditDual(s); else startInlineEdit(s); }
   }
   else if(a==='copy')doCopy();
   else if(a==='paste')doPaste();
@@ -1778,14 +2804,14 @@ document.addEventListener('keydown',e=>{
     if(e.key==='c'||e.key==='C')setTool('connect');
     if(e.key==='h'||e.key==='H')setTool('hand');
     if(e.key==='Escape'){
-      if(editingId !== null){ closeInlineEdit(true); return; }
-      if(connEditId !== null){ closeConnLabelEdit(true); return; }
-      sel.clear(); gt.innerHTML=''; drag=null;
+      sel.clear(); gt.innerHTML=''; gguides.innerHTML=''; drag=null; closeInlineEdit(true);
+      focusGroupId=null;
+      document.getElementById('groups-panel')?.classList.remove('show');
       hideSelBox(); render(); syncProps();
     }
     if(e.key==='F2'){
       const s=shapes.find(s=>sel.has(s.id));
-      if(s) startInlineEdit(s);
+      if(s && s.type!=='image'){ if(s.useDual) startInlineEditDual(s); else startInlineEdit(s); }
     }
     const step=e.shiftKey?10:1;
     if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
@@ -1799,48 +2825,6 @@ document.addEventListener('keydown',e=>{
       render();
     }
     if(e.key==='?')showHelp();
-
-    // ── TYPE-TO-EDIT: printable key → open editor immediately ──
-    // Trigger if: select tool, shape selected, not editing, key is a single printable char
-    if(tool === 'select' && editingId === null && connEditId === null && e.key.length === 1 && !mod){
-      const s = shapes.find(s => sel.has(s.id));
-      if(s){
-        e.preventDefault();
-        startInlineEdit(s, e.key);
-        return;
-      }
-      // If a connection is selected, open its label editor
-      const c = conns.find(c => sel.has('c:'+c.id));
-      if(c){
-        e.preventDefault();
-        // Pre-fill with typed char
-        const res=connPath(c); if(!res) return;
-        const {fp,tp}=res;
-        const mx=(fp.x+tp.x)/2,my=(fp.y+tp.y)/2;
-        const cwRect=cw.getBoundingClientRect();
-        const sx=Math.round(mx*zoom+panX+cwRect.left);
-        const sy=Math.round(my*zoom+panY+cwRect.top);
-        connEditId=c.id;
-        const ed=document.getElementById('inline-ed');
-        const ta=document.getElementById('inline-ta');
-        const minW=120;
-        ed.style.left=(sx-minW/2)+'px';
-        ed.style.top=(sy-18)+'px';
-        ed.style.width=minW+'px';
-        ed.style.height='36px';
-        ed.style.display='block';
-        ta.style.fontSize='12px';
-        ta.style.lineHeight='1.4';
-        ta.style.fontFamily='Segoe UI,system-ui,sans-serif';
-        ta.value=e.key;
-        ta.onkeydown=ev=>{
-          ev.stopPropagation();
-          if(ev.key==='Escape'){closeConnLabelEdit(true);ev.preventDefault();return;}
-          if(ev.key==='Enter'){closeConnLabelEdit(false);ev.preventDefault();}
-        };
-        requestAnimationFrame(()=>{ta.focus();try{ta.setSelectionRange(1,1);}catch(err){}});
-      }
-    }
   }
 });
 
@@ -1848,23 +2832,48 @@ document.addEventListener('keydown',e=>{
 //  SAVE / LOAD / EXPORT
 // ===================================================================
 function doSave(){
-  const data=JSON.stringify({v:3,shapes,conns},null,2);
+  syncCurrentPageIntoPages();
+  const data=JSON.stringify({v:6,appVersion:APP_VERSION,build:BUILD_VERSION,pages,currentPageId,customFills,customStrokes},null,2);
   const a=document.createElement('a');
   a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);
-  a.download='diagram.flow'; a.click(); toast('Saved!');
+  a.download='diagram.flow'; a.click();
+  dirty=false; lastAutosaveSnap=fullSnap();
+  toast('Saved!');
 }
 function doLoad(){document.getElementById('file-in').click();}
 function onFileLoad(e){
   const f=e.target.files[0]; if(!f)return;
+  if(/\.(drawio|xml)$/i.test(f.name)){
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{ importDrawioXML(ev.target.result); toast('Imported from draw.io: '+f.name); }
+      catch(err){ alert('Import error: '+err.message); }
+    };
+    r.readAsText(f); e.target.value=''; return;
+  }
   const r=new FileReader();
   r.onload=ev=>{
     try{
       const st=JSON.parse(ev.target.result);
-      shapes=st.shapes||[]; conns=st.conns||st.connections||[];
-      conns.forEach(c=>{if(!c.style)c.style='curve';if(!c.color)c.color='#5b8ef0';if(!c.arrow)c.arrow='end';});
-      shapes.forEach(s=>{if(!s.fs)s.fs=13; if(!s.ff)s.ff='Segoe UI,system-ui,sans-serif';});
-      idN=Math.max(0,...shapes.map(s=>s.id||0),...conns.map(c=>c.id||0))+1;
-      sel.clear(); pushH(); render(); fitAll(); toast('Opened: '+f.name);
+      customFills=Array.isArray(st.customFills)?st.customFills.slice(0,3):[];
+      customStrokes=Array.isArray(st.customStrokes)?st.customStrokes.slice(0,3):[];
+      if(Array.isArray(st.pages) && st.pages.length){
+        pages=st.pages;
+        currentPageId=(st.currentPageId!=null && pages.some(p=>p.id===st.currentPageId))?st.currentPageId:pages[0].id;
+      }else{
+        // legacy single-page .flow file
+        pages=[{id:1,name:'Page 1',shapes:st.shapes||[],conns:st.conns||st.connections||[],groups:st.groups||[],parentPageId:null}];
+        currentPageId=1;
+      }
+      pages.forEach(normalizePage);
+      pageIdN=Math.max(1,0,...pages.map(p=>p.id||0))+1;
+      const cur=pages.find(p=>p.id===currentPageId);
+      shapes=cur.shapes; conns=cur.conns; groups=cur.groups;
+      idN=Math.max(1,0,...pages.flatMap(p=>[...p.shapes.map(s=>s.id||0),...p.conns.map(c=>c.id||0)]))+1;
+      gIdN=Math.max(1,0,...pages.flatMap(p=>p.groups.map(g=>g.id||0)))+1;
+      focusGroupId=null;
+      sel.clear(); pushH(); render(); renderLegend(); renderGroupsPanel(); syncProps(); renderPageTabs(); fitAll(); toast('Opened: '+f.name);
+      dirty=false; lastAutosaveSnap=fullSnap();
     }catch(err){alert('Error: '+err.message);}
   };
   r.readAsText(f); e.target.value='';
@@ -1919,6 +2928,250 @@ function doExportPNG(){
 }
 
 // ===================================================================
+//  DRAW.IO (mxGraph) EXPORT / IMPORT — best effort compatibility
+// ===================================================================
+const DRAWIO_SHAPE_MAP={
+  process:'rounded=0;whiteSpace=wrap;html=1;',
+  rounded:'rounded=1;whiteSpace=wrap;html=1;',
+  diamond:'rhombus;whiteSpace=wrap;html=1;',
+  oval:'ellipse;whiteSpace=wrap;html=1;',
+  terminal:'rounded=1;arcSize=50;whiteSpace=wrap;html=1;',
+  parallelogram:'shape=parallelogram;whiteSpace=wrap;html=1;',
+  hexagon:'shape=hexagon;whiteSpace=wrap;html=1;perimeter=hexagonPerimeter2;',
+  cylinder:'shape=cylinder3;whiteSpace=wrap;html=1;',
+  doc:'shape=document;whiteSpace=wrap;html=1;',
+  note:'shape=note;whiteSpace=wrap;html=1;',
+  text:'text;html=1;',
+  'box-empty':'rounded=0;whiteSpace=wrap;html=1;fillColor=none;',
+  image:'shape=image;verticalLabelPosition=bottom;'
+};
+function xmlEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function doExportDrawio(){
+  if(!shapes.length){toast('Nothing to export');return;}
+  let cells='';
+  const idMap={};
+  shapes.forEach((s,i)=>{
+    const mxid='s'+s.id;
+    idMap[s.id]=mxid;
+    let style=DRAWIO_SHAPE_MAP[s.type]||DRAWIO_SHAPE_MAP.process;
+    if(s.type==='image'&&s.img){
+      style+='image='+s.img.slice(0,0)+';'; // draw.io needs a URL, embed as data URI directly
+      style=style.replace('image=;','image='+s.img+';');
+    }else{
+      const fill=(s.fill&&s.fill!=='none')?s.fill:'none';
+      const stroke=(s.stroke&&s.stroke!=='none')?s.stroke:'none';
+      style+=`fillColor=${fill};strokeColor=${stroke};fontColor=${s.fontColor||'#dde3f0'};fontSize=${s.fs||13};opacity=${Math.round(((s.opacity===undefined?1:s.opacity))*100)};`;
+    }
+    cells+=`<mxCell id="${mxid}" value="${xmlEsc(s.text||'')}" style="${xmlEsc(style)}" vertex="1" parent="1">
+      <mxGeometry x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" as="geometry"/>
+    </mxCell>\n`;
+  });
+  conns.forEach(c=>{
+    const mxid='e'+c.id;
+    const style=`endArrow=${c.arrow==='none'?'none':'classic'};startArrow=${c.arrow==='both'?'classic':'none'};html=1;strokeColor=${c.color||'#5b8ef0'};dashed=${c.dash?1:0};rounded=${c.style==='ortho'?1:0};curved=${c.style==='curve'?1:0};`;
+    cells+=`<mxCell id="${mxid}" value="${xmlEsc(c.label||'')}" style="${xmlEsc(style)}" edge="1" parent="1" source="${idMap[c.from]}" target="${idMap[c.to]}">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>\n`;
+  });
+  const xml=`<mxfile host="FlowBuilder"><diagram name="Page-1" id="fb-export"><mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>\n${cells}</root></mxGraphModel></diagram></mxfile>`;
+  const a=document.createElement('a');
+  a.href='data:application/xml;charset=utf-8,'+encodeURIComponent(xml);
+  a.download='diagram.drawio'; a.click();
+  toast('Exported .drawio (เปิดได้ใน draw.io / diagrams.net)');
+}
+
+function importDrawioXML(text){
+  const doc=new DOMParser().parseFromString(text,'application/xml');
+  const cellsXml=[...doc.querySelectorAll('mxCell')];
+  const newShapes=[], newConns=[]; const idMap={};
+  let nid=1;
+  cellsXml.forEach(c=>{
+    if(c.getAttribute('vertex')==='1'){
+      const geo=c.querySelector('mxGeometry');
+      if(!geo) return;
+      const style=c.getAttribute('style')||'';
+      let type='process';
+      if(/ellipse/.test(style))type='oval';
+      else if(/rhombus/.test(style))type='diamond';
+      else if(/hexagon/.test(style))type='hexagon';
+      else if(/cylinder/.test(style))type='cylinder';
+      else if(/document/.test(style))type='doc';
+      else if(/note/.test(style))type='note';
+      else if(/shape=image|image=/.test(style))type='image';
+      else if(/^text;/.test(style))type='text';
+      const fillM=style.match(/fillColor=([^;]+)/);
+      const strokeM=style.match(/strokeColor=([^;]+)/);
+      const imgM=style.match(/image=(data:[^;]+;base64,[a-zA-Z0-9+/=]+)/);
+      const s={
+        id:nid++, type,
+        x:+geo.getAttribute('x')||0, y:+geo.getAttribute('y')||0,
+        w:+geo.getAttribute('width')||120, h:+geo.getAttribute('height')||60,
+        text:c.getAttribute('value')||'',
+        fill:(fillM&&fillM[1]!=='none')?fillM[1]:'none',
+        stroke:(strokeM&&strokeM[1]!=='none')?strokeM[1]:'#7e8ba3',
+        fs:13, opacity:1, group:null, gcode:''
+      };
+      if(type==='image'){ s.img=imgM?imgM[1]:null; s.imgFit='contain'; s.crop={l:0,t:0,r:0,b:0}; }
+      idMap[c.getAttribute('id')]=s.id;
+      newShapes.push(s);
+    }
+  });
+  cellsXml.forEach(c=>{
+    if(c.getAttribute('edge')==='1'){
+      const src=c.getAttribute('source'), tgt=c.getAttribute('target');
+      if(src==null||tgt==null||idMap[src]==null||idMap[tgt]==null) return;
+      const style=c.getAttribute('style')||'';
+      newConns.push({
+        id:nid++, from:idMap[src], to:idMap[tgt], fromPort:'r', toPort:'l',
+        label:c.getAttribute('value')||'',
+        color:(style.match(/strokeColor=([^;]+)/)||[])[1]||'#5b8ef0',
+        style: /curved=1/.test(style)?'curve': /rounded=1/.test(style)?'ortho':'straight',
+        arrow: /startArrow=classic/.test(style)?'both': /endArrow=none/.test(style)?'none':'end',
+        dash: /dashed=1/.test(style)
+      });
+    }
+  });
+  if(!newShapes.length) throw new Error('ไม่พบ shape ที่รองรับในไฟล์นี้');
+  shapes=newShapes; conns=newConns; groups=[]; focusGroupId=null;
+  idN=Math.max(0,...shapes.map(s=>s.id),...conns.map(c=>c.id))+1;
+  gIdN=1;
+  sel.clear(); pushH(); render(); renderLegend(); renderGroupsPanel(); syncProps(); fitAll();
+}
+
+// ===================================================================
+//  TEXT EXPORT — human-readable summary with groups, flow order, and
+//  connections, suitable for pasting into a presentation or document
+// ===================================================================
+const SHAPE_TYPE_TH={
+  process:'ขั้นตอน', rounded:'ขั้นตอน', diamond:'จุดตัดสินใจ', oval:'จุดเริ่ม/จบ',
+  terminal:'จุดเริ่ม/จบ', parallelogram:'อินพุต/เอาต์พุต', hexagon:'เตรียมการ',
+  cylinder:'ฐานข้อมูล', doc:'เอกสาร', note:'โน้ต', text:'ข้อความ',
+  'box-empty':'กล่อง', image:'รูปภาพ'
+};
+function shapeLabelForExport(s){
+  let label;
+  if(s.useDual){
+    label = (s.title||'').trim() || '(ไม่มีหัวข้อ)';
+    if((s.subtitle||'').trim()) label += ' — ' + s.subtitle.replace(/\n/g,' ').trim();
+  } else {
+    label = (s.text||'').replace(/\n/g,' ').trim();
+    if(!label) label = '('+(SHAPE_TYPE_TH[s.type]||s.type)+')';
+  }
+  return label;
+}
+function buildFlowText(){
+  if(!shapes.length) return '(ยังไม่มีขั้นตอนในไดอะแกรม)';
+  const incoming={};
+  shapes.forEach(s=>incoming[s.id]=0);
+  conns.forEach(c=>{ if(incoming[c.to]!==undefined) incoming[c.to]++; });
+
+  let starts=shapes.filter(s=>incoming[s.id]===0 && (s.type==='terminal'||s.type==='oval'));
+  if(!starts.length) starts=shapes.filter(s=>incoming[s.id]===0);
+  if(!starts.length) starts=[shapes[0]];
+
+  const visited=new Set();
+  const stepNum={};
+  let counter=0;
+  const lines=[];
+
+  function numOf(s){
+    if(!stepNum[s.id]){ counter++; stepNum[s.id]=counter; }
+    return stepNum[s.id];
+  }
+  function walk(s,depth,arrowPrefix){
+    const indent='   '.repeat(depth);
+    if(visited.has(s.id)){
+      lines.push(`${indent}${arrowPrefix}(ย้อนกลับไปยังขั้นตอนที่ ${numOf(s)}: ${shapeLabelForExport(s)})`);
+      return;
+    }
+    visited.add(s.id);
+    const num=numOf(s);
+    const g = s.group!=null ? groups.find(gg=>gg.id===s.group) : null;
+    const gTag = g ? ` [กลุ่ม ${s.gcode||g.code}: ${g.label}]` : '';
+    lines.push(`${indent}${arrowPrefix}${num}. ${shapeLabelForExport(s)}${gTag}`);
+    const outs=conns.filter(c=>c.from===s.id);
+    outs.forEach(c=>{
+      const target=shapes.find(x=>x.id===c.to);
+      if(!target) return;
+      const condTag=c.label?`[${c.label}] `:'';
+      walk(target,depth+1,`→ ${condTag}`);
+    });
+  }
+  starts.forEach(s=>{ if(!visited.has(s.id)) walk(s,0,''); });
+  const leftover=shapes.filter(s=>!visited.has(s.id));
+  if(leftover.length){
+    lines.push('');
+    lines.push('(ขั้นตอนที่ไม่ได้เชื่อมกับผังหลัก)');
+    leftover.forEach(s=>{ if(!visited.has(s.id)) walk(s,0,''); });
+  }
+  return lines.join('\n');
+}
+function buildGroupsText(){
+  if(!groups.length) return '(ยังไม่มีการตั้งกลุ่มผู้รับผิดชอบ)';
+  const lines=[];
+  groups.forEach(g=>{
+    const mine=shapes.filter(s=>s.group===g.id).sort((a,b)=>(a.gcode||'').localeCompare(b.gcode||'',undefined,{numeric:true}));
+    lines.push(`[${g.code}] ${g.label} — ${mine.length} ขั้นตอน`);
+    if(!mine.length) lines.push('   (ยังไม่มีขั้นตอนในกลุ่มนี้)');
+    mine.forEach(s=>{
+      const incoming=conns.filter(c=>c.to===s.id).map(c=>{
+        const src=shapes.find(x=>x.id===c.from);
+        return src ? shapeLabelForExport(src)+(c.label?` [${c.label}]`:'') : null;
+      }).filter(Boolean);
+      const outgoing=conns.filter(c=>c.from===s.id).map(c=>{
+        const tgt=shapes.find(x=>x.id===c.to);
+        return tgt ? shapeLabelForExport(tgt)+(c.label?` [${c.label}]`:'') : null;
+      }).filter(Boolean);
+      lines.push(`   ${s.gcode||g.code}. ${shapeLabelForExport(s)}`);
+      if(incoming.length) lines.push(`       ← รับต่อจาก: ${incoming.join(', ')}`);
+      if(outgoing.length) lines.push(`       → ส่งต่อไปยัง: ${outgoing.join(', ')}`);
+    });
+    lines.push('');
+  });
+  return lines.join('\n').trim();
+}
+function buildConnectionsText(){
+  if(!conns.length) return '(ไม่มีจุดเชื่อมในไดอะแกรม)';
+  return conns.map(c=>{
+    const f=shapes.find(s=>s.id===c.from), t=shapes.find(s=>s.id===c.to);
+    if(!f||!t) return null;
+    return c.label
+      ? `${shapeLabelForExport(f)}  -[${c.label}]→  ${shapeLabelForExport(t)}`
+      : `${shapeLabelForExport(f)}  →  ${shapeLabelForExport(t)}`;
+  }).filter(Boolean).join('\n');
+}
+function doExportText(){
+  if(!shapes.length){ toast('ไม่มีข้อมูลให้ export'); return; }
+  let dateStr;
+  try{ dateStr=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}); }
+  catch(e){ dateStr=new Date().toString(); }
+
+  let out='';
+  out+='='.repeat(60)+'\n';
+  out+='สรุปแผนผัง (Flow Diagram Summary)\n';
+  out+=`ส่งออกเมื่อ: ${dateStr}\n`;
+  out+=`จำนวนขั้นตอน: ${shapes.length}  |  จุดเชื่อม: ${conns.length}  |  กลุ่ม: ${groups.length}\n`;
+  out+='='.repeat(60)+'\n\n';
+
+  out+='--- ลำดับขั้นตอน (Flow Sequence) ---\n';
+  out+='(เริ่มจากขั้นตอนที่ไม่มีจุดเชื่อมเข้า ไล่ตามลูกศรความเชื่อมโยง; วงเล็บ [ ] คือเงื่อนไข/label บนเส้นเชื่อม)\n\n';
+  out+=buildFlowText()+'\n\n';
+
+  out+='--- กลุ่มผู้รับผิดชอบ (Responsible Groups) ---\n\n';
+  out+=buildGroupsText()+'\n\n';
+
+  out+='--- รายการจุดเชื่อมทั้งหมด (All Connections) ---\n\n';
+  out+=buildConnectionsText()+'\n';
+
+  const a=document.createElement('a');
+  a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(out);
+  a.download='diagram-summary.txt';
+  a.click();
+  toast('Export TEXT สำเร็จ!');
+}
+
+// ===================================================================
 //  TOAST
 // ===================================================================
 let toastT;
@@ -1932,39 +3185,381 @@ function toast(msg){
 //  HELP
 // ===================================================================
 function showHelp(){
-  alert(`FlowBuilder v3 — Keyboard Shortcuts
+  alert(`FlowBuilder — Keyboard Shortcuts
 
 TOOLS
   V     Select  |  C  Connect  |  H  Pan
 
-EDIT LABEL
-  Type anything  Start editing immediately (replaces label)
-  F2 / Dbl-click Open editor keeping existing text (selected)
-  Enter          Commit  |  Esc  Cancel
-
 EDIT
   Del        Delete selected
+  F2         Edit label (inline)
   Ctrl+Z/Y   Undo / Redo
   Ctrl+A     Select all
-  Ctrl+C/V   Copy / Paste
+  Ctrl+C/V   Copy / Paste (Ctrl+V also pastes clipboard IMAGES as new shapes)
   Arrows     Nudge (Shift = ×10)
 
 VIEW
   Scroll     Zoom  |  Ctrl+0  Reset
   Esc        Deselect all
 
-FONT
-  Choose font family in right panel → Font Family section
-
 CONNECT TOOL
-  Hover a shape → green ports appear
+  Hover a shape (incl. images) → green ports appear
   Drag from any port to another shape
   Double-click a connection to label it
+
+IMAGES
+  Left panel "Insert Image…", drag a file onto canvas, or paste (Ctrl+V)
+  Resize like any shape · set Fit/Crop/Opacity in the right panel
+  Replace Image button swaps the picture without losing position/links
 
 RIGHT-CLICK
   Context menu with all options
 
-Copy Style → Paste Style works across shapes (incl. font)`);
+AUTOSAVE
+  Every 5 min (if you made changes) the diagram is saved to persistent
+  storage. Closing the tab asks to confirm & save if there are changes.
+
+RESPONSIBLE GROUPS (👥 Groups button)
+  Create teams with a color + code (A, B, C…)
+  🎨 button lets you freely recolor the badge TEXT color per group
+  Click a legend dot in the toolbar to focus that team's flow
+  Esc also clears the active focus
+
+FILE FORMATS
+  Save/Open → native .flow (JSON)
+  Export → SVG, PNG, or .drawio (opens in draw.io / diagrams.net)
+  Open → also accepts .drawio / .xml files (best-effort import)`);
+}
+
+// ===================================================================
+//  THEME PRESETS (chrome only — shape colors are untouched)
+// ===================================================================
+function setTheme(name){
+  document.body.classList.remove('theme-soft','theme-natural','theme-earthtone','theme-dark');
+  document.body.classList.add('theme-'+name);
+  const sel2=document.getElementById('theme-select');
+  if(sel2) sel2.value=name;
+}
+
+// ===================================================================
+//  COMPACT TOOLBAR MODE
+// ===================================================================
+function toggleCompact(){
+  const tb=document.getElementById('toolbar');
+  const on=tb.classList.toggle('compact');
+  document.getElementById('btn-compact').classList.toggle('on',on);
+}
+
+// ===================================================================
+//  LEFT NAV (SHAPES PANEL) TOGGLE
+// ===================================================================
+function toggleNav(){
+  navOpen=!navOpen;
+  document.getElementById('sp').classList.toggle('collapsed',!navOpen);
+  document.getElementById('nav-toggle').textContent = navOpen ? '◀' : '▶';
+}
+
+// ===================================================================
+//  FIND & REPLACE (across all shape text — supports Title/Detail mode)
+// ===================================================================
+function getShapeSearchText(s){
+  if(s.useDual) return [(s.title||''),(s.subtitle||'')].filter(Boolean).join(' ');
+  return s.text||'';
+}
+function panToShape(s){
+  const W=cw.clientWidth,H=cw.clientHeight;
+  const cx=s.x+s.w/2, cy=s.y+s.h/2;
+  panX=W/2-cx*zoom; panY=H/2-cy*zoom;
+  applyTx(); render();
+}
+function toggleFindModal(){
+  const m=document.getElementById('find-modal');
+  const willShow=!m.classList.contains('show');
+  m.classList.toggle('show',willShow);
+  if(willShow) document.getElementById('fm-find').focus();
+}
+function runFind(){
+  const q=(document.getElementById('fm-find').value||'').trim().toLowerCase();
+  const box=document.getElementById('fm-results');
+  if(!q){ box.innerHTML='<div class="fm-empty">พิมพ์คำค้นหาด้านบน</div>'; return; }
+  const hits=shapes.filter(s=>getShapeSearchText(s).toLowerCase().includes(q));
+  if(!hits.length){ box.innerHTML='<div class="fm-empty">ไม่พบข้อความที่ตรงกัน</div>'; return; }
+  box.innerHTML='';
+  hits.forEach(s=>{
+    const div=document.createElement('div');
+    div.className='fm-hit';
+    const raw=getShapeSearchText(s)||'(no text)';
+    const idx=raw.toLowerCase().indexOf(q);
+    if(idx>=0){
+      div.innerHTML=escHtml(raw.slice(0,idx))+'<b>'+escHtml(raw.slice(idx,idx+q.length))+'</b>'+escHtml(raw.slice(idx+q.length));
+    }else{
+      div.textContent=raw;
+    }
+    div.onclick=()=>{ sel.clear(); sel.add(s.id); render(); syncProps(); panToShape(s); };
+    box.appendChild(div);
+  });
+}
+function runReplaceAll(){
+  const q=(document.getElementById('fm-find').value||'').trim();
+  const rep=document.getElementById('fm-replace').value||'';
+  if(!q){ toast('พิมพ์คำค้นหาก่อน'); return; }
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  let count=0;
+  shapes.forEach(s=>{
+    if(s.useDual){
+      if(re.test(s.title||'')){ re.lastIndex=0; s.title=(s.title||'').replace(re,rep); count++; }
+      re.lastIndex=0;
+      if(re.test(s.subtitle||'')){ re.lastIndex=0; s.subtitle=(s.subtitle||'').replace(re,rep); count++; }
+      re.lastIndex=0;
+      s.text=[s.title,s.subtitle].filter(Boolean).join('\n');
+    }else if(re.test(s.text||'')){
+      re.lastIndex=0;
+      s.text=(s.text||'').replace(re,rep); count++;
+    }
+    re.lastIndex=0;
+  });
+  if(count){ pushH(); render(); runFind(); toast('แทนที่แล้ว '+count+' รายการ'); }
+  else toast('ไม่พบข้อความที่ตรงกัน');
+}
+
+// ===================================================================
+//  GROUP VIEW — overview of ALL groups at once (separate from single-group focus)
+// ===================================================================
+function toggleGroupViewModal(){
+  const m=document.getElementById('groupview-modal');
+  const willShow=!m.classList.contains('show');
+  if(willShow) renderGroupViewModal();
+  m.classList.toggle('show',willShow);
+}
+function renderGroupViewModal(){
+  const body=document.getElementById('gv-body');
+  if(!groups.length){
+    body.innerHTML='<div class="gv-empty-all" style="grid-column:1/-1">ยังไม่มีกลุ่ม — สร้างกลุ่มได้จากปุ่ม Groups ในแถบเครื่องมือ</div>';
+    return;
+  }
+  body.innerHTML='';
+  groups.forEach(g=>{
+    const mine=shapes.filter(s=>s.group===g.id).sort((a,b)=>(a.gcode||'').localeCompare(b.gcode||'',undefined,{numeric:true}));
+    const div=document.createElement('div');
+    div.className='gv-group';
+    let html=`<div class="gv-group-hd"><span class="gv-swatch" style="background:${g.color}"></span>${escHtml(g.label)} (${mine.length})</div>`;
+    if(!mine.length) html+='<div class="gv-empty-all">ไม่มีกล่องในกลุ่มนี้</div>';
+    else mine.forEach((s,i)=>{
+      const label = s.useDual ? [(s.title||''),(s.subtitle||'')].filter(Boolean).join(' — ') : (s.text||'(no label)');
+      html+=`<div class="gv-step" data-idx="${i}"><b>${escHtml(s.gcode||g.code)}</b>${escHtml(label)}</div>`;
+    });
+    div.innerHTML=html;
+    div.querySelectorAll('.gv-step').forEach(elm=>{
+      elm.style.cursor='pointer';
+      elm.onclick=()=>{
+        const s=mine[+elm.dataset.idx];
+        sel.clear(); sel.add(s.id); render(); syncProps();
+        toggleGroupViewModal(); panToShape(s);
+      };
+    });
+    body.appendChild(div);
+  });
+}
+document.getElementById('groupview-modal').addEventListener('mousedown',e=>{
+  if(e.target.id==='groupview-modal') toggleGroupViewModal();
+});
+
+// ===================================================================
+//  COLLAPSIBLE PROPERTY-PANEL SECTIONS — click a section header (▾) to
+//  fold/unfold it, so the right-side panel can be made shorter.
+// ===================================================================
+let collapsedSections=new Set(); // persists per header label across shape selections
+function initCollapsibleSections(){
+  const panels=[document.getElementById('pp-shape'), document.getElementById('pp-conn')];
+  panels.forEach(panel=>{
+    if(!panel) return;
+    [...panel.querySelectorAll('.ph')].forEach(ph=>{
+      if(ph.dataset.collapsible) return; // already wired up
+      ph.dataset.collapsible='1';
+      const key=ph.textContent.trim();
+      const body=document.createElement('div');
+      body.className='ps-body';
+      let next=ph.nextElementSibling;
+      while(next && !next.classList.contains('ph')){
+        const toMove=next;
+        next=next.nextElementSibling;
+        body.appendChild(toMove);
+      }
+      ph.insertAdjacentElement('afterend', body);
+      const chev=document.createElement('span');
+      chev.className='chev';
+      chev.textContent='▾';
+      ph.appendChild(chev);
+      ph.classList.add('collapsible');
+      ph.addEventListener('click', ()=>{
+        const nowHidden=body.classList.toggle('hidden');
+        chev.classList.toggle('rot', nowHidden);
+        if(nowHidden) collapsedSections.add(key); else collapsedSections.delete(key);
+      });
+      if(collapsedSections.has(key)){
+        body.classList.add('hidden');
+        chev.classList.add('rot');
+      }
+    });
+  });
+}
+
+// ===================================================================
+//  MULTI-PAGE / SUB-FLOW — a document can hold several pages; shapes can
+//  drill down into a linked page (e.g. a sub-process), with a back button
+//  to return to the parent page.
+// ===================================================================
+function syncCurrentPageIntoPages(){
+  const cur=pages.find(p=>p.id===currentPageId);
+  if(cur){ cur.shapes=shapes; cur.conns=conns; cur.groups=groups; }
+}
+function switchToPage(pageId){
+  if(pageId===currentPageId) return;
+  syncCurrentPageIntoPages();
+  const target=pages.find(p=>p.id===pageId);
+  if(!target) return;
+  currentPageId=pageId;
+  shapes=target.shapes; conns=target.conns; groups=target.groups;
+  sel.clear(); focusGroupId=null; clearAlignGuides();
+  closeInlineEdit(true); closeInlineEditDual(true);
+  history=[]; histIdx=-1; pushH();
+  idN=Math.max(1,0,...shapes.map(s=>s.id||0),...conns.map(c=>c.id||0))+1;
+  gIdN=Math.max(1,0,...groups.map(g=>g.id||0))+1;
+  render(); renderLegend(); renderGroupsPanel(); syncProps(); renderPageTabs();
+  setTimeout(fitAll,20);
+}
+function addPage(name,parentPageId){
+  const p={id:pageIdN++, name:name||('หน้า '+(pages.length+1)), shapes:[], conns:[], groups:[], parentPageId: parentPageId!=null?parentPageId:null};
+  pages.push(p);
+  switchToPage(p.id);
+  toast('เพิ่มหน้าใหม่แล้ว');
+}
+let pendingDeletePageId=null, pendingDeleteTimer=null;
+function deletePage(pageId,rmEl){
+  if(pages.length<=1){ toast('ต้องมีอย่างน้อย 1 หน้า'); return; }
+  if(pendingDeletePageId===pageId){
+    clearTimeout(pendingDeleteTimer); pendingDeletePageId=null;
+    const idx=pages.findIndex(p=>p.id===pageId);
+    if(idx===-1) return;
+    const wasCurrent=(pageId===currentPageId);
+    pages.splice(idx,1);
+    pages.forEach(p=>{ if(p.parentPageId===pageId) p.parentPageId=null; });
+    // unlink any shapes across all pages that pointed to the deleted page
+    pages.forEach(p=>{ p.shapes.forEach(s=>{ if(s.linkedPageId===pageId) s.linkedPageId=null; }); });
+    if(shapes){ shapes.forEach(s=>{ if(s.linkedPageId===pageId) s.linkedPageId=null; }); }
+    if(wasCurrent){
+      const next=pages[Math.max(0,idx-1)]||pages[0];
+      currentPageId=next.id;
+      shapes=next.shapes; conns=next.conns; groups=next.groups;
+      sel.clear(); focusGroupId=null; history=[]; histIdx=-1; pushH();
+      idN=Math.max(1,0,...shapes.map(s=>s.id||0),...conns.map(c=>c.id||0))+1;
+      gIdN=Math.max(1,0,...groups.map(g=>g.id||0))+1;
+      render(); renderLegend(); renderGroupsPanel(); syncProps();
+      setTimeout(fitAll,20);
+    }
+    renderPageTabs();
+    toast('ลบหน้าแล้ว');
+  }else{
+    pendingDeletePageId=pageId;
+    if(rmEl){ rmEl.textContent='✓'; rmEl.classList.add('confirm'); rmEl.title='คลิกอีกครั้งเพื่อยืนยันการลบ'; }
+    clearTimeout(pendingDeleteTimer);
+    pendingDeleteTimer=setTimeout(()=>{ pendingDeletePageId=null; renderPageTabs(); },3000);
+  }
+}
+function renamePageInline(pageId,tabEl){
+  const p=pages.find(pg=>pg.id===pageId); if(!p) return;
+  tabEl.innerHTML='';
+  const inp=document.createElement('input');
+  inp.type='text'; inp.value=p.name; inp.className='pgtab-input';
+  tabEl.appendChild(inp);
+  inp.addEventListener('mousedown',e=>e.stopPropagation());
+  inp.addEventListener('click',e=>e.stopPropagation());
+  const commit=()=>{ p.name=inp.value.trim()||p.name; renderPageTabs(); };
+  inp.addEventListener('keydown',e=>{
+    e.stopPropagation();
+    if(e.key==='Enter') commit();
+    else if(e.key==='Escape') renderPageTabs();
+  });
+  inp.addEventListener('blur',commit);
+  requestAnimationFrame(()=>{ inp.focus(); inp.select(); });
+}
+function renderPageTabs(){
+  const bar=document.getElementById('page-tabs');
+  if(!bar) return;
+  bar.innerHTML='';
+  const cur=pages.find(p=>p.id===currentPageId);
+  if(cur && cur.parentPageId!=null && pages.some(p=>p.id===cur.parentPageId)){
+    const back=document.createElement('button');
+    back.className='pgtab pgtab-back';
+    back.textContent='◀ กลับไปหน้าหลัก';
+    back.onclick=()=>switchToPage(cur.parentPageId);
+    bar.appendChild(back);
+    const sep=document.createElement('div'); sep.className='pgtab-sep'; bar.appendChild(sep);
+  }
+  pages.forEach(p=>{
+    const tab=document.createElement('div');
+    tab.className='pgtab'+(p.id===currentPageId?' active':'');
+    const label=document.createElement('span');
+    label.textContent=p.name;
+    tab.appendChild(label);
+    tab.title='คลิกเพื่อสลับหน้า, ดับเบิลคลิกเพื่อเปลี่ยนชื่อ';
+    tab.onclick=()=>switchToPage(p.id);
+    tab.ondblclick=(e)=>{ e.stopPropagation(); renamePageInline(p.id,tab); };
+    if(pages.length>1){
+      const rm=document.createElement('span');
+      rm.className='pgtab-rm'; rm.textContent='×';
+      rm.title='ลบหน้านี้';
+      rm.onclick=(e)=>{ e.stopPropagation(); deletePage(p.id,rm); };
+      tab.appendChild(rm);
+    }
+    bar.appendChild(tab);
+  });
+  const addBtn=document.createElement('button');
+  addBtn.className='pgtab pgtab-add';
+  addBtn.textContent='+';
+  addBtn.title='เพิ่มหน้าใหม่';
+  addBtn.onclick=()=>addPage();
+  bar.appendChild(addBtn);
+}
+function goToLinkedPage(shapeId){
+  const s=shapes.find(x=>x.id===shapeId);
+  if(!s||s.linkedPageId==null) return;
+  if(!pages.some(p=>p.id===s.linkedPageId)){ toast('หน้าที่ลิงก์ไว้ถูกลบไปแล้ว'); return; }
+  switchToPage(s.linkedPageId);
+}
+function buildPageLinkSelect(selS){
+  const sel2=document.getElementById('pshape-page');
+  if(!sel2) return;
+  const single=selS.length===1?selS[0]:null;
+  sel2.innerHTML='<option value="">— ไม่มี —</option>'+pages.filter(p=>p.id!==currentPageId).map(p=>`<option value="${p.id}">${escHtml(p.name)}</option>`).join('');
+  sel2.value=(single && single.linkedPageId!=null)?String(single.linkedPageId):'';
+  sel2.disabled=!single;
+  const gotoBtn=document.getElementById('btn-goto-page');
+  const newBtn=document.getElementById('btn-new-subpage');
+  if(gotoBtn) gotoBtn.style.display=(single && single.linkedPageId!=null)?'block':'none';
+  if(newBtn) newBtn.disabled=!single;
+}
+function applyShapePageLink(){
+  const val=document.getElementById('pshape-page').value;
+  const s=shapes.find(s=>sel.has(s.id));
+  if(!s) return;
+  s.linkedPageId=val===''?null:+val;
+  pushH(); render(); syncProps();
+}
+function jumpToLinkedPageFromPanel(){
+  const s=shapes.find(s=>sel.has(s.id));
+  if(s) goToLinkedPage(s.id);
+}
+function createSubPageFromSelected(){
+  const s=shapes.find(s=>sel.has(s.id));
+  if(!s){ toast('เลือกกล่องก่อน'); return; }
+  const label=(s.useDual?s.title:s.text)||'Sub-flow';
+  const newPage={id:pageIdN++, name:label.slice(0,28)||('หน้าย่อย '+(pages.length+1)), shapes:[], conns:[], groups:[], parentPageId:currentPageId};
+  pages.push(newPage);
+  s.linkedPageId=newPage.id;
+  pushH();
+  switchToPage(newPage.id);
+  toast('สร้างหน้าย่อยจาก "'+label+'" แล้ว');
 }
 
 // ===================================================================
@@ -1973,14 +3568,22 @@ Copy Style → Paste Style works across shapes (incl. font)`);
 pushH();
 function mkS(type,cx,cy,text,fill,stroke){
   const d=DEFS[type];
-  return{id:idN++,type,x:Math.round(cx-d.w/2),y:Math.round(cy-d.h/2),w:d.w,h:d.h,text,fill,stroke,fs:d.fs,ff:d.ff};
+  return{id:idN++,type,x:Math.round(cx-d.w/2),y:Math.round(cy-d.h/2),w:d.w,h:d.h,text,fill,stroke,fs:d.fs,opacity:1};
 }
-const s1=mkS('terminal',300,100,'Start','#1a2a1f','#3dd68c');
-const s2=mkS('process', 300,210,'Validate Input','#1a2535','#5b8ef0');
-const s3=mkS('diamond', 300,340,'Valid?','#2a1f10','#f0a050');
-const s4=mkS('process', 160,460,'Show Error','#2a1a1a','#e85555');
-const s5=mkS('process', 440,460,'Process Data','#1a2535','#5b8ef0');
-const s6=mkS('terminal',300,570,'End','#2a1a1a','#e85555');
+const s1=mkS('terminal',300,100,'Start','none','#000000');
+const s2=mkS('process', 300,210,'Validate Input','none','#000000');
+const s3=mkS('diamond', 300,340,'Valid?','none','#000000');
+const s4=mkS('process', 160,460,'Show Error','none','#000000');
+const s5=mkS('process', 440,460,'Process Data','none','#000000');
+const s6=mkS('terminal',300,570,'End','none','#000000');
+groups.push(
+  {id:gIdN++, code:'A', label:'ทีมตรวจสอบ (QA)', color:'#5b8ef0', counter:0, textColor:'#ffffff'},
+  {id:gIdN++, code:'B', label:'ทีมดำเนินการ (Ops)', color:'#3dd68c', counter:0, textColor:'#ffffff'}
+);
+s2.group=groups[0].id; s2.gcode=nextGroupCode(groups[0]);
+s3.group=groups[0].id; s3.gcode=nextGroupCode(groups[0]);
+s5.group=groups[1].id; s5.gcode=nextGroupCode(groups[1]);
+
 shapes.push(s1,s2,s3,s4,s5,s6);
 conns.push(
   {id:idN++,from:s1.id,to:s2.id,fromPort:'b',toPort:'t',label:'',color:'#3dd68c',style:'curve',arrow:'end',dash:false},
@@ -1991,6 +3594,34 @@ conns.push(
   {id:idN++,from:s5.id,to:s6.id,fromPort:'b',toPort:'r',label:'',color:'#5b8ef0',style:'curve',arrow:'end',dash:false},
 );
 pushH(); render(); setTimeout(fitAll,80);
+pages=[{id:1,name:'Page 1',shapes,conns,groups,parentPageId:null}];
+currentPageId=1; pageIdN=2;
+renderPageTabs();
+startAutosaveTimer();
+checkForAutosaveOnLoad();
+setTheme('dark');
+initCollapsibleSections();
+
+// Internal build record (console only — not shown in the UI)
+console.log('%cFlowBuilder','font-weight:700;color:#5b8ef0','v'+APP_VERSION,'· build '+BUILD_VERSION);
+
+// Splash intro: icon fades/scales in, holds briefly, then zooms out + fades
+// away to reveal the app underneath (which is already fully rendered).
+(function playSplash(){
+  const splash=document.getElementById('splash');
+  const icon=splash&&splash.querySelector('.splash-icon');
+  if(!splash||!icon) return;
+  requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ icon.classList.add('splash-in'); }); });
+  setTimeout(()=>{
+    icon.classList.remove('splash-in');
+    icon.classList.add('splash-out');
+    splash.classList.add('splash-fade');
+  }, 950);
+  setTimeout(()=>{
+    splash.classList.add('splash-done');
+    splash.remove();
+  }, 2000);
+})();
 </script>
 </body>
 </html>
