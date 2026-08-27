@@ -160,11 +160,24 @@ textarea.pi{resize:vertical;min-height:36px}
 }
 
 /* CTX MENU */
-#ctx{position:fixed;background:var(--panel2);border:1px solid var(--border2);border-radius:8px;padding:4px;z-index:500;min-width:170px;box-shadow:var(--shadow);display:none}
+#ctx{position:fixed;background:var(--panel2);border:1px solid var(--border2);border-radius:8px;padding:4px;z-index:500;min-width:170px;max-height:76vh;overflow-y:auto;box-shadow:var(--shadow);display:none}
 .ci{padding:6px 10px;border-radius:4px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--text2);transition:all .1s}
 .ci:hover{background:var(--panel3);color:var(--text)}
 .ci.red:hover{background:#e8555520;color:var(--danger)}
 .csep{height:1px;background:var(--border);margin:3px 0}
+.ci-expand{display:flex;align-items:center;justify-content:space-between}
+.ctx-shape-grid{display:none;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px 6px 8px}
+.ctx-shape-grid.show{display:grid}
+.ctx-shape-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:6px;cursor:pointer;background:var(--panel3);border:1px solid var(--border)}
+.ctx-shape-opt:hover{border-color:var(--accent)80;background:var(--accent)14}
+.ctx-shape-opt svg{width:30px;height:20px}
+.ctx-shape-opt span{font-size:9px;color:var(--text2)}
+.ctx-group-list{display:none;flex-direction:column;padding:2px 4px 6px;max-height:140px;overflow-y:auto}
+.ctx-group-list.show{display:flex}
+.ctx-group-item{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:11.5px;color:var(--text2)}
+.ctx-group-item:hover{background:var(--panel3);color:var(--text)}
+.ctx-group-item .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;border:1px solid #00000030}
+.ctx-group-item.active{color:var(--accent);font-weight:600}
 .ck{font-size:10px;color:var(--text3)}
 
 /* TOAST */
@@ -184,6 +197,19 @@ textarea.pi{resize:vertical;min-height:36px}
 .conn-dim{opacity:.12;transition:opacity .18s}
 
 #groups-panel{position:fixed;background:var(--panel2);border:1px solid var(--border2);border-radius:10px;padding:10px;z-index:550;width:262px;box-shadow:var(--shadow);display:none;max-height:74vh;overflow-y:auto}
+
+/* ===== THEME PICKER POPOVER ===== */
+#theme-panel{position:fixed;background:var(--panel2);border:1px solid var(--border2);border-radius:12px;padding:10px;z-index:560;width:220px;box-shadow:var(--shadow);display:none}
+#theme-panel.show{display:block}
+.theme-panel-hd{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);padding:2px 2px 8px}
+.theme-opt{display:flex;flex-direction:column;gap:7px;padding:9px 10px;border-radius:9px;border:1.5px solid transparent;background:var(--panel3);cursor:pointer;margin-bottom:6px;transition:all .13s}
+.theme-opt:last-child{margin-bottom:0}
+.theme-opt:hover{border-color:var(--accent)55;background:var(--panel)}
+.theme-opt.active{border-color:var(--accent);background:var(--accent)14}
+.theme-swatch-row{display:flex;border-radius:6px;overflow:hidden;height:22px;border:1px solid #00000030}
+.theme-swatch-row span{flex:1;display:block}
+.theme-opt-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text)}
+.theme-check{color:var(--accent);font-size:12px;font-weight:700}
 #groups-panel.show{display:block}
 #groups-panel .gp-hd{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin:8px 0 5px}
 #groups-panel .gp-hd:first-child{margin-top:0}
@@ -434,12 +460,9 @@ body.theme-dark{ /* default palette — same as base :root, kept explicit for cl
   </div>
   <div class="tb-sep"></div>
   <div class="tb-grp">
-    <select id="theme-select" class="tb-btn" style="cursor:pointer" onchange="setTheme(this.value)" title="ธีมสีพื้นหลัง">
-      <option value="dark">Dark</option>
-      <option value="soft">Soft</option>
-      <option value="natural">Natural</option>
-      <option value="earthtone">Earthtone</option>
-    </select>
+    <button class="tb-btn" id="btn-theme" onclick="toggleThemePanel(event)" title="เลือกธีมสีพื้นหลัง">
+      <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><circle cx="4.6" cy="5.6" r="1.15" fill="currentColor"/><circle cx="7" cy="4" r="1.15" fill="currentColor"/><circle cx="9.6" cy="5.4" r="1.15" fill="currentColor"/><circle cx="9.2" cy="8.8" r="1.15" fill="currentColor"/><circle cx="5.6" cy="9.2" r="1.15" fill="currentColor"/></svg><span class="tb-label" id="btn-theme-label">Dark</span>
+    </button>
     <button class="tb-btn" id="btn-compact" onclick="toggleCompact()" title="โหมดไอคอนกะทัดรัด (ซ่อนข้อความปุ่ม)">
       <svg viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="6" width="12" height="2" rx="1" fill="currentColor"/><rect x="1" y="9" width="12" height="2" rx="1" fill="currentColor"/></svg><span class="tb-label">Compact</span>
     </button>
@@ -563,6 +586,13 @@ body.theme-dark{ /* default palette — same as base :root, kept explicit for cl
         <input type="color" id="fontcolor-custom" title="Custom font color" onchange="applyCustomFontColor()">
         <span style="font-size:10px;color:var(--text2)">Custom</span>
       </div>
+      <div class="ph" style="margin-top:4px">Text Style</div>
+      <div class="pr" style="gap:4px">
+        <button type="button" id="btn-bold" class="ab" style="flex:1;font-weight:700" onclick="toggleTextStyle('bold')" title="ตัวหนา">B</button>
+        <button type="button" id="btn-italic" class="ab" style="flex:1;font-style:italic" onclick="toggleTextStyle('italic')" title="ตัวเอียง">I</button>
+        <button type="button" id="btn-underline" class="ab" style="flex:1;text-decoration:underline" onclick="toggleTextStyle('underline')" title="ขีดเส้นใต้">U</button>
+        <button type="button" id="btn-strike" class="ab" style="flex:1;text-decoration:line-through" onclick="toggleTextStyle('strike')" title="ขีดคาดกลาง">S</button>
+      </div>
     </div>
 
     <div class="ps">
@@ -620,6 +650,7 @@ body.theme-dark{ /* default palette — same as base :root, kept explicit for cl
     <div class="ps">
       <div class="ph">Responsible Group</div>
       <div class="pr"><select id="pshape-group" class="pi" onchange="applyShapeGroup()"></select></div>
+      <div class="pr"><span class="pl" style="width:auto;font-size:10px;color:var(--text2)">ลำดับ</span><input id="pshape-order" class="pi" type="number" min="1" style="width:60px" onchange="applyShapeOrder()"></div>
       <div id="pshape-code" style="font-size:10px;color:var(--text2)"></div>
     </div>
 
@@ -682,6 +713,12 @@ body.theme-dark{ /* default palette — same as base :root, kept explicit for cl
     <div class="ps">
       <div class="ph">Label <span style="color:var(--text3);font-size:9px">(double-click on line to edit)</span></div>
       <input id="conn-label" class="pi" style="width:100%" placeholder="Edge label..." oninput="applyConnLabel()">
+      <div class="ph" style="margin-top:6px">Label Color</div>
+      <div class="color-row" id="pp-conn-labelcolors"></div>
+      <div class="color-custom-wrap">
+        <input type="color" id="conn-labelcolor-custom" title="Custom label color" onchange="applyConnLabelColorCustom()">
+        <span style="font-size:10px;color:var(--text2)">Custom</span>
+      </div>
     </div>
   </div>
 </div>
@@ -724,6 +761,8 @@ body.theme-dark{ /* default palette — same as base :root, kept explicit for cl
   <div class="ci red" onclick="ctxAct('del')">Delete <span class="ck">Del</span></div>
 </div>
 
+<div id="theme-panel"></div>
+
 <div id="groups-panel">
   <div class="gp-hd">กลุ่มผู้รับผิดชอบ (Teams)</div>
   <div class="gp-hint">คลิกจุดสีในแถบเครื่องมือ = โฟกัสเฉพาะกล่องของกลุ่มนั้น (กล่องอื่นจะจางลง) ยืนกล่องในกลุ่ม = ได้รหัสอัตโนมัติ เช่น A1, A2… กดปุ่ม 🎨 เพื่อขอแก้ไขสีตัวอักษรของ badge</div>
@@ -735,6 +774,47 @@ body.theme-dark{ /* default palette — same as base :root, kept explicit for cl
     <input type="text" id="gp-new-label" placeholder="ชื่อกลุ่ม / Team name...">
   </div>
   <button class="gp-addbtn" onclick="addGroup()">+ เพิ่มกลุ่ม (Add Group)</button>
+</div>
+
+<!-- GROUP STYLE MODAL — sets the shared default style for every shape in a group -->
+<div id="group-style-modal" style="display:none;position:fixed;inset:0;background:#000000a0;z-index:920;align-items:center;justify-content:center">
+  <div style="background:var(--panel2);border:1px solid var(--border2);border-radius:10px;padding:14px;width:290px;max-height:82vh;overflow-y:auto;box-shadow:var(--shadow)">
+    <div style="font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:2px">ตั้งค่ารูปแบบทั้งกลุ่ม: <span id="gsm-name" style="color:var(--accent)"></span></div>
+    <div style="font-size:10px;color:var(--text3);margin-bottom:10px;line-height:1.5">ค่าเหล่านี้คือ "ค่าเริ่มต้น" ของกลุ่ม — กล่องที่เพิ่มเข้ากลุ่มใหม่จะได้ค่านี้ทันที และกด "ใช้กับทุกกล่อง" ด้านล่างเพื่อบังคับให้กล่องที่มีอยู่แล้วในกลุ่มเปลี่ยนตามด้วย (แต่ละกล่องยังปรับแก้แยกภายหลังได้อิสระ)</div>
+
+    <div class="ph">Fill Color</div>
+    <div class="color-row" id="gsm-fills"></div>
+    <div class="ph" style="margin-top:6px">Border Color</div>
+    <div class="color-row" id="gsm-strokes"></div>
+
+    <div class="ph" style="margin-top:6px">Font</div>
+    <select id="gsm-font" class="pi" style="width:100%;margin-bottom:6px">
+      <option value="'Times New Roman',Times,serif">Times New Roman</option>
+      <option value="'Segoe UI',system-ui,sans-serif">Segoe UI</option>
+      <option value="Impact,sans-serif">Impact</option>
+      <option value="'TH Sarabun New','Segoe UI',sans-serif">TH Sarabun New (ไทย)</option>
+      <option value="'Kanit','Segoe UI',sans-serif">Kanit (ไทย)</option>
+      <option value="'Mitr','Segoe UI',sans-serif">Mitr (ไทย)</option>
+      <option value="'Chakra Petch','Segoe UI',sans-serif">Chakra Petch (ไทย)</option>
+      <option value="'Chonburi','Segoe UI',sans-serif">Chonburi (ไทย)</option>
+      <option value="'Bai Jamjuri','Segoe UI',sans-serif">Bai Jamjuri (ไทย)</option>
+      <option value="'Noto Sans Thai','Segoe UI',sans-serif">Noto Sans Thai (ไทย)</option>
+    </select>
+
+    <div class="ph">Font Color</div>
+    <div class="color-row" id="gsm-fontcolors"></div>
+
+    <div class="ph" style="margin-top:6px">Text Style</div>
+    <div style="display:flex;gap:4px;margin-bottom:10px">
+      <button type="button" id="gsm-bold" class="ab" style="flex:1;font-weight:700">B</button>
+      <button type="button" id="gsm-italic" class="ab" style="flex:1;font-style:italic">I</button>
+      <button type="button" id="gsm-underline" class="ab" style="flex:1;text-decoration:underline">U</button>
+      <button type="button" id="gsm-strike" class="ab" style="flex:1;text-decoration:line-through">S</button>
+    </div>
+
+    <button class="gp-addbtn" onclick="applyGroupStyleToAll()">✓ ใช้กับทุกกล่องในกลุ่มนี้</button>
+    <button class="ab" style="width:100%;margin-top:6px;padding:7px;justify-content:center" onclick="closeGroupStyleModal()">ปิด</button>
+  </div>
 </div>
 
 <!-- EXIT / SAVE CONFIRM MODAL -->
@@ -943,19 +1023,24 @@ function startAutosaveTimer(){
 
 function normalizePage(pg){
   pg.shapes=pg.shapes||[]; pg.conns=pg.conns||pg.connections||[]; pg.groups=pg.groups||[];
-  pg.conns.forEach(c=>{if(!c.style)c.style='curve';if(!c.color)c.color='#5b8ef0';if(!c.arrow)c.arrow='end';});
+  pg.conns.forEach(c=>{if(!c.style)c.style='curve';if(!c.color)c.color='#5b8ef0';if(!c.arrow)c.arrow='end';if(!c.labelOffset)c.labelOffset={dx:0,dy:0};if(!c.labelColor)c.labelColor='#7e8ba3';});
   pg.shapes.forEach(s=>{
     if(!s.fs)s.fs=13; if(s.group===undefined)s.group=null; if(s.gcode===undefined)s.gcode='';
+    if(s.gorder===undefined)s.gorder=null;
     if(s.opacity===undefined)s.opacity=1;
     if(s.lineSpacing===undefined)s.lineSpacing=1.35;
     if(s.useDual===undefined)s.useDual=false;
     if(s.title===undefined)s.title='';
     if(s.subtitle===undefined)s.subtitle='';
     if(s.linkedPageId===undefined)s.linkedPageId=null;
+    if(s.bold===undefined)s.bold=false;
+    if(s.italic===undefined)s.italic=false;
+    if(s.underline===undefined)s.underline=false;
+    if(s.strike===undefined)s.strike=false;
     if(s.type==='image'&&s.imgFit===undefined)s.imgFit='contain';
     if(s.type==='image'&&!s.crop)s.crop={l:0,t:0,r:0,b:0};
   });
-  pg.groups.forEach(g=>{ if(g.textColor===undefined) g.textColor='#ffffff'; });
+  pg.groups.forEach(g=>{ if(g.textColor===undefined) g.textColor='#ffffff'; if(!g.style) g.style=defaultGroupStyle(); });
   if(pg.parentPageId===undefined) pg.parentPageId=null;
 }
 async function checkForAutosaveOnLoad(){
@@ -1139,7 +1224,11 @@ function renderShape(s){
   // Transparent hit area
   g.appendChild(el('rect',{x,y,width:w,height:h,fill:'transparent',stroke:'none',cursor:'move'}));
 
-  // Text rendering — dual mode (Title + Detail) OR classic single text
+  // Text rendering — dual mode (Title + Detail) OR classic single text.
+  // Plain fill only (no stroke/shadow halo) — bold/italic/underline/strike
+  // are explicit per-shape toggles instead of a baked-in outline effect.
+  const textDeco=[ (s.underline?'underline':''), (s.strike?'line-through':'') ].filter(Boolean).join(' ')||'none';
+  const fontStyleAttr=s.italic?'italic':'normal';
   if(s.useDual){
     const titleTxt=(s.title||'').trim();
     const subTxt=(s.subtitle||'').trim();
@@ -1156,12 +1245,12 @@ function renderShape(s){
       const totalH=titleLines.length*lh+subLines.length*subLh+gapBetween;
       let sy=y+h/2-totalH/2+fs*0.82;
       titleLines.forEach(ln=>{
-        const te=el('text',{x:x+w/2,y:sy,'text-anchor':'middle',fill:fc,'font-size':fs,'font-weight':'700','font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':3,'stroke-linejoin':'round'});
+        const te=el('text',{x:x+w/2,y:sy,'text-anchor':'middle',fill:fc,'font-size':fs,'font-weight':'700','font-style':fontStyleAttr,'text-decoration':textDeco,'font-family':ff,'pointer-events':'none'});
         te.textContent=ln; g.appendChild(te); sy+=lh;
       });
       if(gapBetween) sy+=gapBetween;
       subLines.forEach(ln=>{
-        const te=el('text',{x:x+w/2,y:sy-subFs*0.15,'text-anchor':'middle',fill:fc,'fill-opacity':'0.82','font-size':subFs,'font-weight':'400','font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':2.5,'stroke-linejoin':'round'});
+        const te=el('text',{x:x+w/2,y:sy-subFs*0.15,'text-anchor':'middle',fill:fc,'fill-opacity':'0.82','font-size':subFs,'font-weight':s.bold?'700':'400','font-style':fontStyleAttr,'text-decoration':textDeco,'font-family':ff,'pointer-events':'none'});
         te.textContent=ln; g.appendChild(te); sy+=subLh;
       });
     }
@@ -1174,7 +1263,7 @@ function renderShape(s){
     const totalH=lines.length*lh;
     const sy=y+h/2-totalH/2+fs*0.82;
     lines.forEach((ln,i)=>{
-      const te=el('text',{x:x+w/2,y:sy+i*lh,'text-anchor':'middle',fill:fc,'font-size':fs,'font-family':ff,'pointer-events':'none','paint-order':'stroke','stroke':'#00000060','stroke-width':3,'stroke-linejoin':'round'});
+      const te=el('text',{x:x+w/2,y:sy+i*lh,'text-anchor':'middle',fill:fc,'font-size':fs,'font-weight':s.bold?'700':'400','font-style':fontStyleAttr,'text-decoration':textDeco,'font-family':ff,'pointer-events':'none'});
       te.textContent=ln; g.appendChild(te);
     });
   }
@@ -1479,17 +1568,58 @@ function renderConn(c){
   });
   g.appendChild(pathEl);
 
-  // Midpoint label
+  // Midpoint label — draggable to a custom nearby position (offset stored
+  // relative to the line's true midpoint, clamped to a max radius so it
+  // always stays close to the connection it belongs to).
   if(c.label){
-    // Find path midpoint more accurately
     const mx=(fp.x+tp.x)/2,my=(fp.y+tp.y)/2;
+    const off=c.labelOffset||{dx:0,dy:0};
+    const lx=mx+off.dx, ly=my+off.dy;
     const lw=Math.max(c.label.length*6.5+12,30);
-    g.appendChild(el('rect',{x:mx-lw/2,y:my-9,width:lw,height:16,rx:3,fill:'#1a1d24',stroke:'#404a5c','stroke-width':1}));
-    g.appendChild(txt({x:mx,y:my+4,'text-anchor':'middle',fill:'#7e8ba3','font-size':'11','font-family':'Segoe UI,sans-serif'},c.label));
+    const labelColor=c.labelColor||'#7e8ba3';
+    // Invisible hit-area only (no visible box/border around the label text)
+    const labelHit=el('rect',{class:'conn-label-rect',x:lx-lw/2,y:ly-9,width:lw,height:16,fill:'transparent',stroke:'none',cursor:'grab'});
+    const labelText=txt({class:'conn-label-text',x:lx,y:ly+4,'text-anchor':'middle',fill:labelColor,'font-size':'11','font-family':'Segoe UI,sans-serif','pointer-events':'none'},c.label);
+    labelHit.addEventListener('mousedown',ev=>startLabelDrag(ev,c,mx,my));
+    g.appendChild(labelHit);
+    g.appendChild(labelText);
+  }
+
+  // Draggable endpoint handles — grab either end of a selected connection
+  // and drag it to a different shape/port to reconnect it.
+  if(isSel){
+    const mkHandle=(pt,end)=>{
+      const hEl=el('circle',{cx:pt.x,cy:pt.y,r:6.5,fill:'#fff',stroke:'#f0d050','stroke-width':1.8,cursor:'crosshair'});
+      hEl.addEventListener('mousedown',ev=>{ ev.stopPropagation(); startReconnect(ev,c,end); });
+      return hEl;
+    };
+    g.appendChild(mkHandle(fp,'from'));
+    g.appendChild(mkHandle(tp,'to'));
   }
 
   g.addEventListener('mousedown',e=>onConnMD(e,c));
   return g;
+}
+
+// ---- Reconnect: drag an existing connection's endpoint onto a new shape ----
+function startReconnect(e,c,end){
+  sel.clear(); sel.add('c:'+c.id); render(); syncProps();
+  const fixedShapeId = end==='from' ? c.to : c.from;
+  const fixedPort = end==='from' ? c.toPort : c.fromPort;
+  const fixedShape = shapes.find(s=>s.id===fixedShapeId);
+  if(!fixedShape) return;
+  const fixedPt = getPorts(fixedShape)[fixedPort];
+  const tl=el('line',{id:'tc',x1:fixedPt.x,y1:fixedPt.y,x2:fixedPt.x,y2:fixedPt.y,stroke:'#3dd68c','stroke-width':'2','stroke-dasharray':'7,4','pointer-events':'none'});
+  gt.appendChild(tl);
+  drag={type:'reconnect',connId:c.id,end};
+}
+
+// ---- Drag a connection's label to a custom nearby position ----
+const MAX_LABEL_OFFSET=90; // canvas units — keeps the label "close to the line"
+function startLabelDrag(e,c,mx,my){
+  e.stopPropagation();
+  const p=svgPt(e);
+  drag={type:'connlabel',connId:c.id,mx,my,startMouseX:p.x,startMouseY:p.y,startOffset:{...(c.labelOffset||{dx:0,dy:0})}};
 }
 
 // ===================================================================
@@ -1510,11 +1640,49 @@ function render(){
   applyTx();
 }
 
+// ---- Lightweight incremental updates used WHILE dragging/resizing ----
+// A full render() rebuilds every shape and every connection in the SVG
+// tree — fine once per gesture, but far too expensive to run on every
+// single mousemove pixel for diagrams with more than a few shapes (this
+// was the main cause of the app feeling laggy/unresponsive while
+// dragging). These helpers touch only the shapes actually being moved
+// and the connections attached to them, leaving the rest of the SVG
+// untouched. A full render() still runs once at drag-end for full
+// correctness (z-order, ports, selection handles, etc).
+function updateDraggedShapesDOM(ids){
+  ids.forEach(id=>{
+    const s=shapes.find(s=>s.id===id);
+    if(!s) return;
+    const oldG=gs.querySelector(`[data-sid="${id}"]`);
+    const newG=renderShape(s);
+    if(oldG&&oldG.parentNode) oldG.replaceWith(newG);
+    else gs.appendChild(newG);
+  });
+}
+function updateConnsForShapeIds(idSet){
+  conns.forEach(c=>{
+    if(!idSet.has(c.from)&&!idSet.has(c.to)) return;
+    const oldG=gc.querySelector(`[data-cid="${c.id}"]`);
+    const newG=renderConn(c);
+    if(newG){
+      if(oldG&&oldG.parentNode) oldG.replaceWith(newG);
+      else gc.appendChild(newG);
+    }else if(oldG){
+      oldG.remove();
+    }
+  });
+}
+
 // ===================================================================
 //  CANVAS EVENTS
 // ===================================================================
 cw.addEventListener('mousedown',e=>{
-  if(e.button===2) return;
+  if(e.button===2){
+    const p=svgPt(e);
+    buildCanvasCtxMenu(p.x,p.y);
+    showCtx(e.clientX,e.clientY);
+    return;
+  }
   closeCtx();
   const p=svgPt(e);
   if(e.button===1||(tool==='hand')){
@@ -1553,11 +1721,16 @@ document.addEventListener('mousemove',e=>{
       if(vGuides.length||hGuides.length) renderAlignGuides(vGuides,hGuides);
       else clearAlignGuides();
     }
+    const movedIds=new Set();
     drag.items.forEach(({id,ox,oy})=>{
       const s=shapes.find(s=>s.id===id);
-      if(s){s.x=Math.round(ox+dx);s.y=Math.round(oy+dy);}
+      if(s){s.x=Math.round(ox+dx);s.y=Math.round(oy+dy);movedIds.add(id);}
     });
-    render(); return;
+    // Incremental update instead of a full render() on every mousemove —
+    // only the dragged shape(s) and their attached connections change.
+    updateDraggedShapesDOM(movedIds);
+    updateConnsForShapeIds(movedIds);
+    return;
   }
   if(drag.type==='resize'){
     const s=shapes.find(s=>s.id===drag.id);
@@ -1568,7 +1741,9 @@ document.addEventListener('mousemove',e=>{
     else if(hx===ow){s.w=Math.max(30,ow+dx);}
     if(hy===0){s.y=Math.min(oy+dy,oy+oh-20);s.h=Math.max(20,oh-dy);}
     else if(hy===oh){s.h=Math.max(20,oh+dy);}
-    render(); return;
+    updateDraggedShapesDOM(new Set([s.id]));
+    updateConnsForShapeIds(new Set([s.id]));
+    return;
   }
   if(drag.type==='selbox'){
     const x=Math.min(p.x,drag.sx),y=Math.min(p.y,drag.sy);
@@ -1587,6 +1762,36 @@ document.addEventListener('mousemove',e=>{
     // Show ports on hovered shape
     const hov=shapes.find(s=>s.id!==drag.from&&p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h);
     gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
+    let ghost=document.getElementById('conn-ghost');
+    if(hov){
+      if(ghost) ghost.remove();
+      const hovG=gs.querySelector(`[data-sid="${hov.id}"]`);
+      if(hovG){
+        const ps=getPorts(hov);
+        for(const[k,pt] of Object.entries(ps)){
+          const c=el('circle',{cx:pt.x,cy:pt.y,r:9,fill:'#3dd68c40',stroke:'#3dd68c','stroke-width':2.5,class:'hover-target port-hl','pointer-events':'none'});
+          hovG.appendChild(c);
+        }
+      }
+    }else{
+      // No shape under the cursor — preview a new Process shape "waiting"
+      // to receive the connection if the user drops here.
+      const gd=DEFS.process;
+      const gx=p.x-gd.w/2, gy=p.y-gd.h/2;
+      if(!ghost){
+        ghost=el('rect',{id:'conn-ghost',x:gx,y:gy,width:gd.w,height:gd.h,rx:2,fill:'#5b8ef015',stroke:'#5b8ef0','stroke-width':1.6,'stroke-dasharray':'6,4','pointer-events':'none'});
+        gt.appendChild(ghost);
+      }else{
+        ghost.setAttribute('x',gx); ghost.setAttribute('y',gy);
+      }
+    }
+  }
+  if(drag.type==='reconnect'){
+    // Dragging an existing connection's endpoint to re-attach it elsewhere
+    const tl=document.getElementById('tc');
+    if(tl){tl.setAttribute('x2',p.x);tl.setAttribute('y2',p.y);}
+    const hov=shapes.find(s=>p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h);
+    gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
     if(hov){
       const hovG=gs.querySelector(`[data-sid="${hov.id}"]`);
       if(hovG){
@@ -1595,6 +1800,27 @@ document.addEventListener('mousemove',e=>{
           const c=el('circle',{cx:pt.x,cy:pt.y,r:9,fill:'#3dd68c40',stroke:'#3dd68c','stroke-width':2.5,class:'hover-target port-hl','pointer-events':'none'});
           hovG.appendChild(c);
         }
+      }
+    }
+  }
+  if(drag.type==='connlabel'){
+    const conn=conns.find(cc=>cc.id===drag.connId);
+    if(conn){
+      let dx=drag.startOffset.dx+(p.x-drag.startMouseX);
+      let dy=drag.startOffset.dy+(p.y-drag.startMouseY);
+      const dist=Math.hypot(dx,dy);
+      if(dist>MAX_LABEL_OFFSET){ const k=MAX_LABEL_OFFSET/dist; dx*=k; dy*=k; }
+      conn.labelOffset={dx,dy};
+      // Lightweight update — reposition just this connection's label,
+      // skip a full render() so dragging stays smooth.
+      const g=gc.querySelector(`[data-cid="${conn.id}"]`);
+      if(g){
+        const lx=drag.mx+dx, ly=drag.my+dy;
+        const lw=Math.max(conn.label.length*6.5+12,30);
+        const r=g.querySelector('.conn-label-rect');
+        const t=g.querySelector('.conn-label-text');
+        if(r){ r.setAttribute('x',lx-lw/2); r.setAttribute('y',ly-9); }
+        if(t){ t.setAttribute('x',lx); t.setAttribute('y',ly+4); }
       }
     }
   }
@@ -1607,6 +1833,18 @@ document.addEventListener('mouseup',e=>{
   if(d.type==='shape'){clearAlignGuides(); pushH(); render(); return;}
   if(d.type==='resize'){pushH(); render(); return;}
   if(d.type==='selbox'){hideSelBox(); render(); syncProps(); return;}
+  if(d.type==='connlabel'){
+    const p=svgPt(e);
+    const moved=Math.hypot(p.x-d.startMouseX,p.y-d.startMouseY);
+    if(moved<3){
+      // A plain click (no real drag) — just select the connection instead
+      // of recording a no-op history entry.
+      sel.clear(); sel.add('c:'+d.connId); render(); syncProps();
+    }else{
+      pushH(); render();
+    }
+    return;
+  }
   if(d.type==='conn'){
     gt.innerHTML='';
     gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
@@ -1616,6 +1854,34 @@ document.addEventListener('mouseup',e=>{
       const toPort=nearestPort(target,p.x,p.y);
       conns.push({id:idN++,from:d.from,to:target.id,fromPort:d.fromPort,toPort,label:'',color:'#5b8ef0',style:'curve',arrow:'end',dash:false});
       pushH();
+    }else{
+      // Dropped on empty canvas — create a new Process shape right there
+      // and connect straight into it (matches the ghost preview shown
+      // while dragging).
+      const gd=DEFS.process;
+      const newShape={id:idN++,type:'process',x:Math.round(p.x-gd.w/2),y:Math.round(p.y-gd.h/2),w:gd.w,h:gd.h,text:gd.text,fill:gd.fill,stroke:gd.stroke,fs:gd.fs,opacity:1};
+      shapes.push(newShape);
+      const toPort=nearestPort(newShape,p.x,p.y);
+      conns.push({id:idN++,from:d.from,to:newShape.id,fromPort:d.fromPort,toPort,label:'',color:'#5b8ef0',style:'curve',arrow:'end',dash:false});
+      sel.clear(); sel.add(newShape.id);
+      pushH();
+    }
+    render();
+  }
+  if(d.type==='reconnect'){
+    gt.innerHTML='';
+    gs.querySelectorAll('.hover-target').forEach(e=>e.remove());
+    const p=svgPt(e);
+    const conn=conns.find(c=>c.id===d.connId);
+    if(conn){
+      const target=shapes.find(s=>p.x>=s.x&&p.x<=s.x+s.w&&p.y>=s.y&&p.y<=s.y+s.h);
+      if(target){
+        const toPort=nearestPort(target,p.x,p.y);
+        if(d.end==='from'){ conn.from=target.id; conn.fromPort=toPort; }
+        else{ conn.to=target.id; conn.toPort=toPort; }
+        pushH();
+      }
+      // dropped on empty canvas: silently cancel, connection keeps its old endpoint
     }
     render();
   }
@@ -1637,6 +1903,7 @@ function onShapeMD(e,s){
   }
   if(e.button===2){
     if(!sel.has(s.id)){sel.clear();sel.add(s.id);render();}
+    buildShapeCtxMenu(s);
     showCtx(e.clientX,e.clientY); return;
   }
   if(e.button===0&&tool==='select'){
@@ -1684,6 +1951,7 @@ function onConnMD(e,c){
   e.stopPropagation();
   if(editingConnId !== null && editingConnId !== c.id) closeConnLabelEdit(false);
   if(e.button===2){
+    resetCtxMenuDefault();
     sel.clear();sel.add('c:'+c.id);render();showCtx(e.clientX,e.clientY);return;
   }
   // Same mousedown-based double-click detection as shapes (see comment above).
@@ -1783,6 +2051,19 @@ document.getElementById('sp').addEventListener('dragstart',e=>{
 document.querySelectorAll('.sp-it[data-type]').forEach(it=>{
   it.setAttribute('draggable','true');
 });
+// Prevent the native OS/browser right-click menu anywhere in the app UI
+// (canvas, side panels, toolbar, page tabs, modals) — our own custom
+// context menu (#ctx) handles shapes/connections instead. Left un-blocked
+// on actual text fields so native cut/copy/paste/spellcheck still works
+// there. Scoped to the whole document (not just the canvas) because the
+// native menu appearing anywhere else in the app — e.g. the left shapes
+// panel — can swallow the next click while it's being dismissed.
+document.addEventListener('contextmenu', e => {
+  const tag=e.target.tagName;
+  const isEditable = tag==='INPUT' || tag==='TEXTAREA' || e.target.isContentEditable;
+  if(!isEditable) e.preventDefault();
+});
+
 cw.addEventListener('dragover',e=>e.preventDefault());
 cw.addEventListener('drop',e=>{
   e.preventDefault();
@@ -2221,10 +2502,12 @@ function toggleGrid(){
 // ===================================================================
 function deleteSelected(){
   const sids=[...sel].filter(id=>typeof id==='number');
+  const affectedGroups=new Set(shapes.filter(s=>sids.includes(s.id)&&s.group!=null).map(s=>s.group));
   const cids=[...sel].filter(id=>typeof id==='string'&&id.startsWith('c:')).map(id=>+id.slice(2));
   shapes=shapes.filter(s=>!sids.includes(s.id));
   conns=conns.filter(c=>!cids.includes(c.id)&&!sids.includes(c.from)&&!sids.includes(c.to));
-  sel.clear(); pushH(); render(); syncProps();
+  affectedGroups.forEach(gid=>{ const g=groups.find(x=>x.id===gid); if(g) renumberGroupSequential(g); });
+  sel.clear(); pushH(); render(); syncProps(); renderGroupsPanel();
 }
 function clearAll(){
   if(shapes.length&&!confirm('Clear canvas and start new diagram?'))return;
@@ -2279,17 +2562,19 @@ function doDistrib(axis){
 //  COPY / PASTE / STYLE
 // ===================================================================
 function doCopy(){
-  clipboard=shapes.filter(s=>sel.has(s.id)).map(s=>({...s}));
-  if(!clipboard.length)return;
+  const picked=shapes.filter(s=>sel.has(s.id));
+  if(!picked.length){ toast('เลือกกล่องก่อนถึงจะ Copy ได้'); return; }
+  clipboard=picked.map(s=>({...s}));
   toast(`Copied ${clipboard.length} shape(s)`);
 }
 function doPaste(){
-  if(!clipboard.length)return;
+  if(!clipboard.length){ toast('ยังไม่มีอะไรถูกคัดลอกไว้ — กด Ctrl+C บนกล่องที่เลือกก่อน'); return; }
   const news=clipboard.map(s=>({...s,id:idN++,x:s.x+24,y:s.y+24}));
   shapes.push(...news);
   sel.clear(); news.forEach(s=>sel.add(s.id));
   clipboard=news.map(s=>({...s}));
   pushH(); render(); syncProps();
+  toast(`Pasted ${news.length} shape(s)`);
 }
 function copyStyle(){
   const s=shapes.find(s=>sel.has(s.id));
@@ -2327,12 +2612,26 @@ function sendBack(){
 // ===================================================================
 function nextGroupCode(g){ g.counter=(g.counter||0)+1; return g.code+g.counter; }
 
-function renumberGroup(g){
+// ---- Sequential group numbering (gorder = position, gcode = display label) ----
+// Members are always renumbered to a contiguous 1..N range after any change
+// (assign/unassign/delete), and can additionally be reordered directly by
+// typing a target position in the panel (see applyShapeOrder()).
+function groupMembersSorted(gid){
+  return shapes.filter(s=>s.group===gid).sort((a,b)=>(a.gorder||0)-(b.gorder||0));
+}
+function renumberGroupSequential(g){
+  const mine=groupMembersSorted(g.id);
+  mine.forEach((s,i)=>{ s.gorder=i+1; s.gcode=g.code+(i+1); });
+  g.counter=mine.length;
+}
+function renumberGroupByPosition(g){
   const mine=shapes.filter(s=>s.group===g.id).sort((a,b)=>a.x-b.x||a.y-b.y);
-  let c=0;
-  mine.forEach(s=>{c++; s.gcode=g.code+c;});
-  g.counter=c;
-  render();
+  mine.forEach((s,i)=>{ s.gorder=i+1; s.gcode=g.code+(i+1); });
+  g.counter=mine.length;
+  pushH(); render(); syncProps();
+}
+function defaultGroupStyle(){
+  return {fill:'none',stroke:'#000000',fontFamily:"'Segoe UI',system-ui,sans-serif",fontColor:'#dde3f0',fs:13,lineSpacing:1.35,bold:false,italic:false,underline:false,strike:false};
 }
 
 function addGroup(){
@@ -2342,14 +2641,14 @@ function addGroup(){
   if(!label){toast('ใส่ชื่อกลุ่มก่อน');return;}
   if(!code) code=label.slice(0,1).toUpperCase();
   if(groups.some(g=>g.code===code)){toast('รหัสกลุ่มนี้ถูกใช้แล้ว');return;}
-  groups.push({id:gIdN++,code,label,color,counter:0,textColor:'#ffffff'});
+  groups.push({id:gIdN++,code,label,color,counter:0,textColor:'#ffffff',style:defaultGroupStyle()});
   document.getElementById('gp-new-label').value='';
   document.getElementById('gp-new-code').value='';
   pushH(); renderLegend(); renderGroupsPanel(); syncProps();
   toast('เพิ่มกลุ่ม '+label+' แล้ว');
 }
 function deleteGroup(id){
-  shapes.forEach(s=>{if(s.group===id){s.group=null;s.gcode='';}});
+  shapes.forEach(s=>{if(s.group===id){s.group=null;s.gcode='';s.gorder=null;}});
   groups=groups.filter(g=>g.id!==id);
   if(focusGroupId===id) setFocusGroup(null);
   pushH(); render(); renderLegend(); renderGroupsPanel(); syncProps();
@@ -2358,7 +2657,7 @@ function updateGroupField(id,field,val){
   const g=groups.find(g=>g.id===id); if(!g) return;
   if(field==='code'){
     const nv=(val||'').trim().toUpperCase()||g.code;
-    g.code=nv; renumberGroup(g);
+    g.code=nv; renumberGroupSequential(g);
   }else g[field]=val;
   pushH(); render(); renderLegend(); renderGroupsPanel();
 }
@@ -2368,6 +2667,103 @@ function toggleGroupTextColorEdit(id){
   const picker=row.querySelector('.gp-textcolor');
   if(picker) picker.style.display = picker.style.display==='none' ? 'inline-block' : 'none';
 }
+
+// ===================================================================
+//  GROUP-WIDE STYLE — a shared default appearance for every shape in a
+//  group. New members inherit it automatically; editing it here pushes
+//  the change to every current member immediately (still freely
+//  overridable per-shape afterward).
+// ===================================================================
+let editingGroupStyleId=null;
+function openGroupStyleModal(gid){
+  const g=groups.find(x=>x.id===gid); if(!g) return;
+  if(!g.style) g.style=defaultGroupStyle();
+  editingGroupStyleId=gid;
+  document.getElementById('gsm-name').textContent=g.code+' · '+g.label;
+  buildGsmFills(g.style.fill);
+  buildGsmStrokes(g.style.stroke);
+  buildGsmFontColors(g.style.fontColor);
+  document.getElementById('gsm-font').value=g.style.fontFamily;
+  ['bold','italic','underline','strike'].forEach(k=>{
+    document.getElementById('gsm-'+k).classList.toggle('on', !!g.style[k]);
+  });
+  document.getElementById('group-style-modal').style.display='flex';
+}
+function closeGroupStyleModal(){
+  document.getElementById('group-style-modal').style.display='none';
+  editingGroupStyleId=null;
+}
+function setGroupStyleField(key,val){
+  const g=groups.find(x=>x.id===editingGroupStyleId);
+  if(!g) return;
+  if(!g.style) g.style=defaultGroupStyle();
+  g.style[key]=val;
+  applyGroupStyleToAll();
+}
+function applyGroupStyleToAll(){
+  const g=groups.find(x=>x.id===editingGroupStyleId);
+  if(!g||!g.style) return;
+  shapes.filter(s=>s.group===g.id).forEach(s=>{
+    s.fill=g.style.fill; s.stroke=g.style.stroke;
+    s.fontFamily=g.style.fontFamily; s.fontColor=g.style.fontColor;
+    s.fs=g.style.fs; s.lineSpacing=g.style.lineSpacing;
+    s.bold=g.style.bold; s.italic=g.style.italic;
+    s.underline=g.style.underline; s.strike=g.style.strike;
+  });
+  pushH(); render(); syncProps();
+}
+function buildGsmFills(current){
+  const el2=document.getElementById('gsm-fills'); if(!el2) return;
+  el2.innerHTML='';
+  [...FILLS,...customFills].forEach(c=>{
+    const d=document.createElement('div');
+    d.className='cd'+(c===current?' on':'')+(c==='none'?' no-col':'');
+    d.style.background=c==='none'?'':c;
+    if(c==='#ffffff') d.style.border='1px solid #55607a';
+    d.title=c==='none'?'Transparent':c;
+    d.onclick=()=>{ setGroupStyleField('fill',c); buildGsmFills(c); };
+    el2.appendChild(d);
+  });
+}
+function buildGsmStrokes(current){
+  const el2=document.getElementById('gsm-strokes'); if(!el2) return;
+  el2.innerHTML='';
+  [...STROKES,...customStrokes].forEach(c=>{
+    const d=document.createElement('div');
+    d.className='cd'+(c===current?' on':'')+(c==='none'?' no-col':'');
+    if(c!=='none') d.style.background=c;
+    if(c==='#ffffff'||c==='#000000') d.style.border='1px solid #55607a';
+    d.title=c==='none'?'None':c;
+    d.onclick=()=>{ setGroupStyleField('stroke',c); buildGsmStrokes(c); };
+    el2.appendChild(d);
+  });
+}
+function buildGsmFontColors(current){
+  const el2=document.getElementById('gsm-fontcolors'); if(!el2) return;
+  el2.innerHTML='';
+  FONT_COLORS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='cd'+(c===current?' on':'');
+    d.style.background=c;
+    if(c==='#ffffff'||c==='#111318') d.style.border='1px solid #55607a';
+    d.title=c;
+    d.onclick=()=>{ setGroupStyleField('fontColor',c); buildGsmFontColors(c); };
+    el2.appendChild(d);
+  });
+}
+document.getElementById('gsm-font')?.addEventListener('change',e=>{
+  setGroupStyleField('fontFamily', e.target.value);
+});
+['bold','italic','underline','strike'].forEach(k=>{
+  document.getElementById('gsm-'+k)?.addEventListener('click',()=>{
+    const g=groups.find(x=>x.id===editingGroupStyleId);
+    if(!g) return;
+    if(!g.style) g.style=defaultGroupStyle();
+    g.style[k]=!g.style[k];
+    document.getElementById('gsm-'+k).classList.toggle('on', g.style[k]);
+    applyGroupStyleToAll();
+  });
+});
 
 function renderLegend(){
   const el2=document.getElementById('legend-mini');
@@ -2405,7 +2801,8 @@ function renderGroupsPanel(){
       <span class="gp-count">${count}</span>
       <button class="gp-textedit" title="ขอแก้ไขสีตัวอักษร badge">🎨</button>
       <input type="color" class="gp-textcolor" value="${g.textColor||'#ffffff'}" style="display:none">
-      <button title="เรียงรหัสใหม่ (renumber)">🔢</button>
+      <button class="gp-styleedit" title="ตั้งค่ารูปแบบกล่องทั้งกลุ่ม (สี/ฟอนต์) — มีผลกับทุกกล่องในกลุ่มนี้">🖌</button>
+      <button title="เรียงรหัสใหม่ตามตำแหน่ง (renumber by position)">🔢</button>
       <button class="gp-del" title="ลบกลุ่ม">✕</button>
     `;
     const inputs=row.querySelectorAll('input[type=color], input[type=text]');
@@ -2420,8 +2817,9 @@ function renderGroupsPanel(){
     textColorIn.onchange=e=>updateGroupField(g.id,'textColor',e.target.value);
     const btns=row.querySelectorAll('button');
     btns[0].onclick=()=>toggleGroupTextColorEdit(g.id); // 🎨 request edit toggle
-    btns[1].onclick=()=>renumberGroup(g); // 🔢
-    btns[2].onclick=()=>deleteGroup(g.id); // ✕
+    btns[1].onclick=()=>openGroupStyleModal(g.id); // 🖌 group-wide style
+    btns[2].onclick=()=>renumberGroupByPosition(g); // 🔢
+    btns[3].onclick=()=>deleteGroup(g.id); // ✕
     list.appendChild(row);
   });
 }
@@ -2431,6 +2829,7 @@ function toggleGroupsPanel(e){
   const p=document.getElementById('groups-panel');
   const willShow=!p.classList.contains('show');
   closeCtx();
+  document.getElementById('theme-panel')?.classList.remove('show');
   if(willShow){
     const btn=document.getElementById('btn-groups');
     const r=btn.getBoundingClientRect();
@@ -2459,6 +2858,16 @@ function buildGroupSelect(selS){
   const common=selS.length===1?selS[0].group:undefined;
   sel2.innerHTML='<option value="">— No group —</option>'+groups.map(g=>`<option value="${g.id}">${g.code} · ${g.label}</option>`).join('');
   sel2.value=(common!=null)?String(common):'';
+  const orderInput=document.getElementById('pshape-order');
+  if(orderInput){
+    if(selS.length===1 && selS[0].group!=null){
+      orderInput.disabled=false;
+      orderInput.value=selS[0].gorder||1;
+    }else{
+      orderInput.disabled=true;
+      orderInput.value='';
+    }
+  }
   if(selS.length===1&&selS[0].group!=null){
     const g=groups.find(gg=>gg.id===selS[0].group);
     codeEl.textContent=g?('Code: '+(selS[0].gcode||g.code)):'';
@@ -2466,15 +2875,45 @@ function buildGroupSelect(selS){
 }
 function applyShapeGroup(){
   const val=document.getElementById('pshape-group').value;
+  assignGroupToSelection(val===''?null:+val);
+}
+function assignGroupToSelection(gid){
   const selS=shapes.filter(s=>sel.has(s.id));
-  const gid=val===''?null:+val;
+  const affected=new Set();
   selS.forEach(s=>{
     if(s.group!==gid){
+      if(s.group!=null) affected.add(s.group);
       s.group=gid;
-      if(gid!=null){const g=groups.find(gg=>gg.id===gid); s.gcode=g?nextGroupCode(g):'';}
-      else s.gcode='';
+      if(gid!=null){
+        affected.add(gid);
+        const g=groups.find(gg=>gg.id===gid);
+        // New members inherit the group's shared default style — still
+        // freely editable afterward per-shape.
+        if(g&&g.style){
+          s.fill=g.style.fill; s.stroke=g.style.stroke;
+          s.fontFamily=g.style.fontFamily; s.fontColor=g.style.fontColor;
+          s.fs=g.style.fs; s.lineSpacing=g.style.lineSpacing;
+          s.bold=g.style.bold; s.italic=g.style.italic;
+          s.underline=g.style.underline; s.strike=g.style.strike;
+        }
+        s.gorder=999999; // appended at the end; renumber pass below fixes the exact position
+      }else{ s.gcode=''; s.gorder=null; }
     }
   });
+  affected.forEach(gid2=>{ const g=groups.find(x=>x.id===gid2); if(g) renumberGroupSequential(g); });
+  pushH(); render(); syncProps(); renderGroupsPanel();
+}
+function applyShapeOrder(){
+  const s=shapes.find(s=>sel.has(s.id));
+  if(!s||s.group==null) return;
+  const g=groups.find(gg=>gg.id===s.group);
+  if(!g) return;
+  const val=Math.round(+document.getElementById('pshape-order').value||1);
+  let mine=groupMembersSorted(g.id).filter(x=>x.id!==s.id);
+  const target=Math.max(1,Math.min(mine.length+1,val));
+  mine.splice(target-1,0,s);
+  mine.forEach((sh,i)=>{ sh.gorder=i+1; sh.gcode=g.code+(i+1); });
+  g.counter=mine.length;
   pushH(); render(); syncProps(); renderGroupsPanel();
 }
 
@@ -2562,6 +3001,9 @@ function syncProps(){
     buildPageLinkSelect(selS);
     document.getElementById('pfont').value=s.fontFamily||"'Segoe UI',system-ui,sans-serif";
     buildFontColors(s.fontColor||'#dde3f0',selS);
+    ['bold','italic','underline','strike'].forEach(k=>{
+      document.getElementById('btn-'+k).classList.toggle('on', !!s[k]);
+    });
   }else{
     shapeDiv.style.display='none'; connDiv.style.display='block';
     const c=selC[0];
@@ -2570,6 +3012,7 @@ function syncProps(){
     document.getElementById('conn-dash').checked=!!c.dash;
     document.getElementById('conn-label').value=c.label||'';
     buildConnColors(c.color||'#5b8ef0',selC);
+    buildConnLabelColors(c.labelColor||'#7e8ba3',selC);
   }
 }
 
@@ -2676,6 +3119,27 @@ function buildConnColors(current,selC){
   });
   document.getElementById('conn-color-custom').value=current||'#5b8ef0';
 }
+function buildConnLabelColors(current,selC){
+  const el2=document.getElementById('pp-conn-labelcolors');
+  if(!el2) return;
+  el2.innerHTML='';
+  FONT_COLORS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='cd'+(c===current?' on':'');
+    d.style.background=c;
+    if(c==='#ffffff'||c==='#111318') d.style.border='1px solid #55607a';
+    d.title=c;
+    d.onclick=()=>{selC.forEach(cc=>cc.labelColor=c);pushH();render();buildConnLabelColors(c,selC);};
+    el2.appendChild(d);
+  });
+  const cust=document.getElementById('conn-labelcolor-custom');
+  if(cust) cust.value=current||'#7e8ba3';
+}
+function applyConnLabelColorCustom(){
+  const c=document.getElementById('conn-labelcolor-custom').value;
+  const selC=conns.filter(cc=>sel.has('c:'+cc.id));
+  selC.forEach(cc=>cc.labelColor=c); pushH(); render(); buildConnLabelColors(c,selC);
+}
 
 function applyXY(){
   const x=+document.getElementById('px').value, y=+document.getElementById('py').value;
@@ -2730,6 +3194,13 @@ function applyCustomFontColor(){
   const selS=shapes.filter(s=>sel.has(s.id));
   selS.forEach(s=>s.fontColor=c); pushH(); render(); buildFontColors(c,selS);
 }
+function toggleTextStyle(key){
+  const selS=shapes.filter(s=>sel.has(s.id));
+  if(!selS.length) return;
+  const newVal=!selS[0][key];
+  selS.forEach(s=>s[key]=newVal);
+  pushH(); render(); syncProps();
+}
 function applyConnType(){
   const style=document.getElementById('conn-type').value;
   conns.filter(c=>sel.has('c:'+c.id)).forEach(c=>c.style=style); pushH(); render();
@@ -2783,26 +3254,127 @@ function ctxAct(a){
 document.addEventListener('click',e=>{if(!e.target.closest('#ctx'))closeCtx();});
 
 // ===================================================================
+//  CONTEXT MENU — dynamic extensions (switch shape / assign group /
+//  insert shape). The connection right-click menu is left completely
+//  untouched (see resetCtxMenuDefault).
+// ===================================================================
+const MAIN_SHAPES=[
+  {type:'process', label:'Process',  icon:'<svg viewBox="0 0 36 24"><rect x="2" y="3" width="32" height="18" rx="2" fill="#1a2535" stroke="#5b8ef0" stroke-width="1.4"/></svg>'},
+  {type:'diamond',  label:'Decision', icon:'<svg viewBox="0 0 36 24"><polygon points="18,2 34,12 18,22 2,12" fill="#2a1f10" stroke="#f0a050" stroke-width="1.4"/></svg>'},
+  {type:'terminal', label:'Terminal', icon:'<svg viewBox="0 0 36 24"><rect x="2" y="5" width="32" height="14" rx="7" fill="#1a2535" stroke="#5b8ef0" stroke-width="1.4"/></svg>'},
+  {type:'rounded',  label:'Rounded',  icon:'<svg viewBox="0 0 36 24"><rect x="2" y="3" width="32" height="18" rx="9" fill="#1e1a2e" stroke="#a06ef5" stroke-width="1.4"/></svg>'},
+];
+let DEFAULT_CTX_HTML=null;
+function captureDefaultCtxHtml(){
+  if(DEFAULT_CTX_HTML===null){
+    const m=document.getElementById('ctx');
+    if(m) DEFAULT_CTX_HTML=m.innerHTML;
+  }
+}
+function resetCtxMenuDefault(){
+  captureDefaultCtxHtml();
+  const m=document.getElementById('ctx');
+  if(m&&DEFAULT_CTX_HTML!==null) m.innerHTML=DEFAULT_CTX_HTML;
+}
+function ctxToggleSection(id,el){
+  const body=document.getElementById(id);
+  if(!body) return;
+  const willShow=!body.classList.contains('show');
+  document.querySelectorAll('.ctx-shape-grid.show,.ctx-group-list.show').forEach(b=>{ if(b!==body) b.classList.remove('show'); });
+  body.classList.toggle('show',willShow);
+  const chev=el.querySelector('.ck');
+  if(chev) chev.textContent=willShow?'▾':'▸';
+}
+let ctxTargetShapeId=null;
+function buildShapeCtxMenu(s){
+  captureDefaultCtxHtml();
+  ctxTargetShapeId=s.id;
+  const m=document.getElementById('ctx');
+  const shapeGrid=MAIN_SHAPES.map(ms=>
+    `<div class="ctx-shape-opt" onclick="ctxSwitchShape('${ms.type}')" title="${ms.label}">${ms.icon}<span>${ms.label}</span></div>`
+  ).join('');
+  const groupItems=['<div class="ctx-group-item'+(s.group==null?' active':'')+'" onclick="ctxAssignGroup(null)"><span class="dot" style="background:#7e8ba3"></span>— No group —</div>']
+    .concat(groups.map(g=>`<div class="ctx-group-item${s.group===g.id?' active':''}" onclick="ctxAssignGroup(${g.id})"><span class="dot" style="background:${g.color}"></span>${escHtml(g.code)} · ${escHtml(g.label)}</div>`))
+    .join('');
+  m.innerHTML=`
+    <div class="ci" onclick="ctxAct('edit')">Edit Text <span class="ck">F2</span></div>
+    <div class="csep"></div>
+    <div class="ci ci-expand" onclick="ctxToggleSection('ctx-switch-grid',this)">สลับรูปทรง <span class="ck">▸</span></div>
+    <div id="ctx-switch-grid" class="ctx-shape-grid">${shapeGrid}</div>
+    <div class="ci ci-expand" onclick="ctxToggleSection('ctx-group-list',this)">กำหนดกลุ่ม <span class="ck">▸</span></div>
+    <div id="ctx-group-list" class="ctx-group-list">${groupItems}</div>
+    <div class="csep"></div>
+    <div class="ci" onclick="ctxAct('copy')">Copy <span class="ck">Ctrl+C</span></div>
+    <div class="ci" onclick="ctxAct('paste')">Paste <span class="ck">Ctrl+V</span></div>
+    <div class="ci" onclick="ctxAct('copy-style')">Copy Style</div>
+    <div class="ci" onclick="ctxAct('paste-style')">Paste Style</div>
+    <div class="csep"></div>
+    <div class="ci" onclick="ctxAct('front')">Bring to Front</div>
+    <div class="ci" onclick="ctxAct('back')">Send to Back</div>
+    <div class="csep"></div>
+    <div class="ci red" onclick="ctxAct('del')">Delete <span class="ck">Del</span></div>
+  `;
+}
+function ctxSwitchShape(newType){
+  const s=shapes.find(x=>x.id===ctxTargetShapeId);
+  if(!s) return;
+  s.type=newType; // connections follow automatically — ports are computed
+                   // from the shape's bounding box, not its type, so every
+                   // arrow attached to this shape stays connected as-is.
+  pushH(); render(); syncProps();
+  closeCtx();
+  toast('เปลี่ยนรูปทรงแล้ว');
+}
+function ctxAssignGroup(gid){
+  const s=shapes.find(x=>x.id===ctxTargetShapeId);
+  if(!s) return;
+  sel.clear(); sel.add(s.id);
+  assignGroupToSelection(gid);
+  closeCtx();
+}
+let ctxCanvasPt=null;
+function buildCanvasCtxMenu(px,py){
+  captureDefaultCtxHtml();
+  ctxCanvasPt={x:px,y:py};
+  const m=document.getElementById('ctx');
+  const shapeGrid=MAIN_SHAPES.map(ms=>
+    `<div class="ctx-shape-opt" onclick="ctxInsertShape('${ms.type}')" title="${ms.label}">${ms.icon}<span>${ms.label}</span></div>`
+  ).join('');
+  m.innerHTML=`
+    <div class="ph" style="padding:4px 8px 3px">เพิ่มกล่อง</div>
+    <div class="ctx-shape-grid show">${shapeGrid}</div>
+    <div class="csep"></div>
+    <div class="ci" onclick="ctxAct('paste')">Paste <span class="ck">Ctrl+V</span></div>
+  `;
+}
+function ctxInsertShape(type){
+  if(!ctxCanvasPt) return;
+  addShape(type,ctxCanvasPt.x,ctxCanvasPt.y);
+  closeCtx();
+}
+
+// ===================================================================
 //  KEYBOARD
 // ===================================================================
 document.addEventListener('keydown',e=>{
   if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
   const mod=e.ctrlKey||e.metaKey;
+  const key=e.key.length===1 ? e.key.toLowerCase() : e.key; // tolerate Caps Lock / Shift
 
   if(e.key==='Delete'||e.key==='Backspace'){deleteSelected();e.preventDefault();}
-  if(mod&&e.key==='z'){e.preventDefault();doUndo();}
-  if(mod&&(e.key==='y'||e.key==='Y')){e.preventDefault();doRedo();}
-  if(mod&&e.key==='a'){e.preventDefault();shapes.forEach(s=>sel.add(s.id));render();syncProps();}
-  if(mod&&e.key==='c'){e.preventDefault();doCopy();}
-  if(mod&&e.key==='v'){e.preventDefault();doPaste();}
-  if(mod&&e.key==='='){e.preventDefault();zoomIn();}
-  if(mod&&e.key==='-'){e.preventDefault();zoomOut();}
-  if(mod&&e.key==='0'){e.preventDefault();resetZoom();}
+  if(mod&&key==='z'){e.preventDefault();doUndo();}
+  if(mod&&key==='y'){e.preventDefault();doRedo();}
+  if(mod&&key==='a'){e.preventDefault();shapes.forEach(s=>sel.add(s.id));render();syncProps();}
+  if(mod&&key==='c'){e.preventDefault();doCopy();}
+  if(mod&&key==='v'){e.preventDefault();doPaste();}
+  if(mod&&key==='='){e.preventDefault();zoomIn();}
+  if(mod&&key==='-'){e.preventDefault();zoomOut();}
+  if(mod&&key==='0'){e.preventDefault();resetZoom();}
 
   if(!mod){
-    if(e.key==='v'||e.key==='V')setTool('select');
-    if(e.key==='c'||e.key==='C')setTool('connect');
-    if(e.key==='h'||e.key==='H')setTool('hand');
+    if(key==='v')setTool('select');
+    if(key==='c')setTool('connect');
+    if(key==='h')setTool('hand');
     if(e.key==='Escape'){
       sel.clear(); gt.innerHTML=''; gguides.innerHTML=''; drag=null; closeInlineEdit(true);
       focusGroupId=null;
@@ -3234,12 +3806,61 @@ FILE FORMATS
 // ===================================================================
 //  THEME PRESETS (chrome only — shape colors are untouched)
 // ===================================================================
+const THEME_PALETTES={
+  dark:      {label:'Dark',      short:'Dark',  bg:'#13151a', panel:'#22262f', border:'#404a5c', accent:'#5b8ef0'},
+  soft:      {label:'Soft',      short:'Soft',  bg:'#f4f2fb', panel:'#f1eefb', border:'#c9bdec', accent:'#8a6fd8'},
+  natural:   {label:'Natural',   short:'Natural',bg:'#f3f6ee', panel:'#eef3e4', border:'#aec98e', accent:'#5c8a3a'},
+  earthtone: {label:'Earthtone', short:'Earth', bg:'#f2ebe0', panel:'#ece0cc', border:'#b99968', accent:'#8a5a2b'},
+};
+let currentTheme='dark';
 function setTheme(name){
+  if(!THEME_PALETTES[name]) return;
   document.body.classList.remove('theme-soft','theme-natural','theme-earthtone','theme-dark');
   document.body.classList.add('theme-'+name);
-  const sel2=document.getElementById('theme-select');
-  if(sel2) sel2.value=name;
+  currentTheme=name;
+  const lbl=document.getElementById('btn-theme-label');
+  if(lbl) lbl.textContent=THEME_PALETTES[name].short;
+  if(document.getElementById('theme-panel')?.classList.contains('show')) renderThemePanel();
 }
+function renderThemePanel(){
+  const box=document.getElementById('theme-panel');
+  if(!box) return;
+  box.innerHTML='<div class="theme-panel-hd">ธีมสีพื้นหลัง</div>';
+  Object.entries(THEME_PALETTES).forEach(([key,p])=>{
+    const opt=document.createElement('div');
+    opt.className='theme-opt'+(currentTheme===key?' active':'');
+    opt.innerHTML=`
+      <div class="theme-swatch-row">
+        <span style="background:${p.bg}"></span>
+        <span style="background:${p.panel}"></span>
+        <span style="background:${p.border}"></span>
+        <span style="background:${p.accent}"></span>
+      </div>
+      <div class="theme-opt-label"><span>${p.label}${key==='dark'?' <span style=\"color:var(--text3);font-size:10px\">(ค่าเริ่มต้น)</span>':''}</span>${currentTheme===key?'<span class="theme-check">✓</span>':''}</div>
+    `;
+    opt.onclick=()=>{ setTheme(key); toggleThemePanel(); };
+    box.appendChild(opt);
+  });
+}
+function toggleThemePanel(e){
+  e&&e.stopPropagation();
+  const p=document.getElementById('theme-panel');
+  const willShow=!p.classList.contains('show');
+  closeCtx();
+  document.getElementById('groups-panel')?.classList.remove('show');
+  if(willShow){
+    const btn=document.getElementById('btn-theme');
+    const r=btn.getBoundingClientRect();
+    p.style.left=Math.min(r.left,window.innerWidth-232)+'px';
+    p.style.top=(r.bottom+6)+'px';
+    renderThemePanel();
+    p.classList.add('show');
+  }else p.classList.remove('show');
+}
+document.addEventListener('mousedown',e=>{
+  const p=document.getElementById('theme-panel');
+  if(p&&p.classList.contains('show')&&!e.target.closest('#theme-panel')&&!e.target.closest('#btn-theme')) p.classList.remove('show');
+});
 
 // ===================================================================
 //  COMPACT TOOLBAR MODE
@@ -3577,12 +4198,13 @@ const s4=mkS('process', 160,460,'Show Error','none','#000000');
 const s5=mkS('process', 440,460,'Process Data','none','#000000');
 const s6=mkS('terminal',300,570,'End','none','#000000');
 groups.push(
-  {id:gIdN++, code:'A', label:'ทีมตรวจสอบ (QA)', color:'#5b8ef0', counter:0, textColor:'#ffffff'},
-  {id:gIdN++, code:'B', label:'ทีมดำเนินการ (Ops)', color:'#3dd68c', counter:0, textColor:'#ffffff'}
+  {id:gIdN++, code:'A', label:'ทีมตรวจสอบ (QA)', color:'#5b8ef0', counter:0, textColor:'#ffffff', style:defaultGroupStyle()},
+  {id:gIdN++, code:'B', label:'ทีมดำเนินการ (Ops)', color:'#3dd68c', counter:0, textColor:'#ffffff', style:defaultGroupStyle()}
 );
-s2.group=groups[0].id; s2.gcode=nextGroupCode(groups[0]);
-s3.group=groups[0].id; s3.gcode=nextGroupCode(groups[0]);
-s5.group=groups[1].id; s5.gcode=nextGroupCode(groups[1]);
+s2.group=groups[0].id; s2.gorder=1; s2.gcode=groups[0].code+1;
+s3.group=groups[0].id; s3.gorder=2; s3.gcode=groups[0].code+2;
+s5.group=groups[1].id; s5.gorder=1; s5.gcode=groups[1].code+1;
+groups[0].counter=2; groups[1].counter=1;
 
 shapes.push(s1,s2,s3,s4,s5,s6);
 conns.push(
